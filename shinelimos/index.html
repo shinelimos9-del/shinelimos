@@ -26,6 +26,13 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Syncopate:wght@700&family=Orbitron:wght@700;900&display=swap" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Syncopate:wght@700&family=Orbitron:wght@700;900&display=swap" /></noscript>
 
+  <!-- Preload the first hero image (item 19): it is the PageHero
+       background on /booking and the first Home showcase slide, and
+       as a CSS background it otherwise only starts downloading after
+       the JS renders the hero — one reason the hero began as a
+       black/blank box. -->
+  <link rel="preload" as="image" href="/images/pexels-photo-5288741.webp" />
+
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E" />
   <title>Shine Limos | Premium Black Car & Chauffeur Service in Washington DC</title>
