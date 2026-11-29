@@ -15,6 +15,20 @@ html, body, #root {
   scroll-behavior: smooth;
 }
 
+/* Fixed-header clearance (item 27): anchor/scroll jumps land below
+   the fixed header instead of tucking content underneath it. */
+html {
+  scroll-padding-top: 110px;
+}
+
+/* Opaque header once scrolled (item 27): the glass bar is
+   translucent (rgba(0,0,0,0.6)), so form labels scrolling
+   underneath showed through it and read as overlapping. Solid
+   once the page moves. Unlayered so it wins over .glass-dark. */
+.navbar-scrolled {
+  background: rgba(0, 0, 0, 0.94);
+}
+
 * { box-sizing: border-box; }
 
 /* Nest Hub (1024x600) – short viewport fix: hero should not exceed viewport height */

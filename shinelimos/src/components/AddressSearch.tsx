@@ -86,7 +86,11 @@ export default function AddressSearch({ value, onChange, placeholder, className,
   };
 
   const handleSelect = async (suggestion: any) => {
+    // Dismiss the list on selection and drop the stale suggestions
+    // (item 26): the list must never linger over the field below
+    // (e.g. Comments) after a pick.
     setShowDropdown(false);
+    setSuggestions([]);
 
     if (suggestion.isGeocodingV5 && suggestion.featureData) {
       const feature = suggestion.featureData;
@@ -95,8 +99,18 @@ export default function AddressSearch({ value, onChange, placeholder, className,
       const regionContext = context.find((c: any) => c.id?.startsWith("region"))?.short_code?.replace("US-", "") || context.find((c: any) => c.id?.startsWith("region"))?.text || "";
       const postcodeContext = context.find((c: any) => c.id?.startsWith("postcode"))?.text || "";
 
+      // Same place-name rule as the Searchbox path (item 26):
+      // place_name usually already starts with the POI name, but
+      // never show a bare street address when a name exists.
+      const poiName = feature.text || "";
+      const placeName = feature.place_name || poiName;
+      const displayAddress =
+        poiName && placeName && !placeName.toLowerCase().startsWith(poiName.toLowerCase())
+          ? `${poiName}, ${placeName}`
+          : placeName;
       const details = {
-        full_address: feature.place_name || feature.text,
+        full_address: displayAddress,
+        name: poiName,
         city: placeContext,
         state: regionContext,
         postal_code: postcodeContext,
@@ -123,8 +137,20 @@ export default function AddressSearch({ value, onChange, placeholder, className,
       );
 
       const feature = response.data.features[0];
+      // Keep the place name visible (item 26): for a POI the
+      // Searchbox `full_address` is only the street address
+      // ("1 Saarinen Circle…"), so the visitor could not tell
+      // "Main Terminal Arrivals" from the generic airport address.
+      // Show "Name, street address" when the name is distinct.
+      const poiName = feature.properties.name || "";
+      const streetAddress = feature.properties.full_address || poiName;
+      const displayAddress =
+        poiName && streetAddress && !streetAddress.toLowerCase().startsWith(poiName.toLowerCase())
+          ? `${poiName}, ${streetAddress}`
+          : streetAddress;
       const details = {
-        full_address: feature.properties.full_address || feature.properties.name,
+        full_address: displayAddress,
+        name: poiName,
         city: feature.properties.context?.place?.name || "",
         state: feature.properties.context?.region?.region_code || "",
         postal_code: feature.properties.context?.postcode?.name || "",
@@ -151,6 +177,7 @@ export default function AddressSearch({ value, onChange, placeholder, className,
   };
 
   const handleManualBlur = () => {
+    setShowDropdown(false);
     if (query && query !== value) {
       onChange(query, {
         full_address: query,

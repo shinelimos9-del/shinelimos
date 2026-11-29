@@ -4,7 +4,7 @@ import { PageHero, GoldButton, GoldDivider } from "../components/ui";
 import FareBreakdown from "../components/FareBreakdown";
 import SectionBackground from "../components/SectionBackground";
 import TimePicker, { formatTimeWithAmPm } from "../components/TimePicker";
-import { initiateBooking, finalizeBooking, requestPayment, ADMIN_BASE_URL } from "../utils/api";
+import { initiateBooking, finalizeBooking, requestPayment, getQuote, ADMIN_BASE_URL } from "../utils/api";
 import AddressSearch from "../components/AddressSearch";
 
 const BG = "/images/pexels-photo-8605325.webp";
@@ -116,11 +116,21 @@ export default function Booking() {
   const [activeFlightSegmentId, setActiveFlightSegmentId] = useState<number | null>(null);
   const [paymentRequested, setPaymentRequested] = useState(false);
   const [requestingPayment, setRequestingPayment] = useState(false);
+  // Step 1 indicative fare (item 22): the cheapest vehicle from a
+  // quote-only request (POST /bookings/quote — creates no Booking
+  // row, sends no email), shown on Step 1 once the trip is complete
+  // enough to price. Cleared whenever the trip changes.
+  const [step1Quote, setStep1Quote] = useState<{ fromPrice: string; vehicleName: string; vehicleCount: number } | null>(null);
+  const [step1QuoteLoading, setStep1QuoteLoading] = useState(false);
+  // Trip key of the last Step 1 quote, so the same trip is never
+  // quoted twice; and whether any step-0 quote has already run this
+  // session (item 25 — see next()).
+  const step1QuoteKey = useRef("");
+  const hasQuotedOnce = useRef(false);
 
-  // use loading to avoid unused-variable warning
-  if (loading) {
-    // no-op
-  }
+  // `loading` drives the Continue/Confirm button feedback (item 20):
+  // while a quote or confirmation is in flight the buttons show a
+  // spinner and are disabled, so a tap always gets instant feedback.
 
   const initialData: BookingData = {
     type: (params.get("type") || "one-way") as string,
@@ -207,6 +217,32 @@ export default function Booking() {
     setData((prev) => ({ ...prev, vehicle_id: vehicle._id, vehicle_details: vehicle } as BookingData));
   };
   
+  // The trip shape the backend prices (POST /bookings and POST
+  // /bookings/quote share it, so quote prices always match booking
+  // prices). Used by step 0 Continue (initiateBooking) and by the
+  // Step 1 indicative fare (getQuote, item 22).
+  const buildTripDetails = () => {
+    return data.segments.map((s: Segment) => ({
+      trip_type: data.type === "hourly" ? "Hourly" : data.type === "round-trip" ? "Round Trip" : "One Way",
+      occasion: data.occasion || "Business",
+      total_passengers: s.total_passengers || String(data.pax),
+      total_luggage: s.total_luggage || String(data.bags),
+      date: s.date,
+      start_time: s.time,
+      duration: s.duration,
+      pickup_location: s.pickup,
+      pickup_details: s.pickup_details,
+      stops: (s.stops || []).filter(st => st.address.trim() !== "").map(st => ({
+        location: st.address,
+        details: st.details
+      })),
+      dropoff_location: s.dropoff,
+      dropoff_details: s.dropoff_details,
+      comment: s.comments || "",
+      flight_details: s.flight_info || { international: false, domestic: false, departure: false, arrival: false, airline_flight_no: "", meet_and_greet: false },
+    }));
+  };
+
   const next = async () => {
     if (step === 0) {
       if (!data.type) {
@@ -229,25 +265,7 @@ export default function Booking() {
       setError(null);
       setLoading(true);
       try {
-        const tripDetails = data.segments.map((s: Segment) => ({
-          trip_type: data.type === "hourly" ? "Hourly" : data.type === "round-trip" ? "Round Trip" : "One Way",
-          occasion: data.occasion || "Business",
-          total_passengers: s.total_passengers || String(data.pax),
-          total_luggage: s.total_luggage || String(data.bags),
-          date: s.date,
-          start_time: s.time,
-          duration: s.duration,
-          pickup_location: s.pickup,
-          pickup_details: s.pickup_details,
-          stops: (s.stops || []).filter(st => st.address.trim() !== "").map(st => ({
-            location: st.address,
-            details: st.details
-          })),
-          dropoff_location: s.dropoff,
-          dropoff_details: s.dropoff_details,
-          comment: s.comments || "",
-          flight_details: s.flight_info || { international: false, domestic: false, departure: false, arrival: false, airline_flight_no: "", meet_and_greet: false },
-        }));
+        const tripDetails = buildTripDetails();
 
         const result = await initiateBooking(tripDetails);
         if (!result.success) {
@@ -273,11 +291,18 @@ export default function Booking() {
           vehicle_id: preselected ? preselected._id : "",
           vehicle_details: preselected || null,
         }));
-        if (preselected) {
+        // Auto-jump straight to Contact Info only on the FIRST quote
+        // of the session (the homepage quick-quote arrival, where the
+        // vehicle was preselected from the URL). On any later re-quote
+        // the visitor has edited the trip after a vehicle was priced,
+        // so always land on Vehicle Selection with the new totals
+        // (item 25) instead of jumping past it.
+        if (preselected && !hasQuotedOnce.current) {
           setStep(2);
         } else {
           setStep((s: number) => Math.min(STEPS.length - 1, s + 1));
         }
+        hasQuotedOnce.current = true;
       } catch (err: any) {
         setError(err?.response?.data?.message || err?.message || "Could not connect to the booking service.");
       } finally {
@@ -322,6 +347,79 @@ export default function Booking() {
     void next();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Step 1 indicative fare (item 22): once the first segment is
+  // complete enough to price (pickup + drop-off picked from the
+  // list, date, time), fetch a quote-only price and show the
+  // cheapest vehicle as "from $X". Debounced so typing never fires
+  // a request per keystroke; quote-only creates no Booking row and
+  // sends no email. Requiring a selected address (lat/lng present)
+  // means a half-typed address can never show a wrong price.
+  useEffect(() => {
+    if (step !== 0) return;
+    // Quote arrivals (?vehicle=) price through initiateBooking in
+    // the auto-advance above — never double-quote them here.
+    if (params.get("vehicle")) return;
+    const seg = data.segments[0];
+    const isHourly = data.type === "hourly";
+    const ready =
+      data.type &&
+      seg?.date &&
+      seg?.time &&
+      seg?.pickup &&
+      seg.pickup_details?.lat != null &&
+      (isHourly || (seg?.dropoff && seg.dropoff_details?.lat != null)) &&
+      seg.date >= new Date().toLocaleDateString("en-CA");
+    if (!ready) {
+      step1QuoteKey.current = "";
+      setStep1Quote(null);
+      return;
+    }
+    // Price-relevant fields only (occasion affects airport pricing,
+    // stops and luggage affect the total).
+    const key = JSON.stringify([
+      data.type,
+      data.occasion,
+      seg.date,
+      seg.time,
+      seg.duration,
+      seg.pickup,
+      seg.dropoff,
+      seg.total_passengers,
+      seg.total_luggage,
+      seg.pickup_details?.lat,
+      seg.pickup_details?.lng,
+      seg.dropoff_details?.lat,
+      seg.dropoff_details?.lng,
+      (seg.stops || []).map((st: StopLocation) => st.address),
+    ]);
+    if (key === step1QuoteKey.current) return;
+    const t = setTimeout(async () => {
+      setStep1QuoteLoading(true);
+      try {
+        const result = await getQuote(buildTripDetails());
+        if (!result.success || !result.available_vehicles?.length) {
+          setStep1Quote(null);
+          return;
+        }
+        const cheapest = result.available_vehicles.reduce((a: any, b: any) =>
+          Number(a.estimated_price) <= Number(b.estimated_price) ? a : b
+        );
+        step1QuoteKey.current = key;
+        setStep1Quote({
+          fromPrice: Number(cheapest.estimated_price).toFixed(2),
+          vehicleName: cheapest.vehicle_name,
+          vehicleCount: result.available_vehicles.length,
+        });
+      } catch {
+        setStep1Quote(null);
+      } finally {
+        setStep1QuoteLoading(false);
+      }
+    }, 700);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, data.type, data.segments]);
   
   const prev = () => {
     setError(null);
@@ -569,7 +667,7 @@ export default function Booking() {
           <div class="section">
             <h2>Estimated Price</h2>
             ${invFareRows}
-            <p style="font-size:12px; color:#888; margin-top:10px;">Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.</p>
+            <p style="font-size:12px; color:#888; margin-top:10px;">Your fixed fare is quoted before you book and includes gratuity. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.</p>
           </div>
 
           <div class="footer">
@@ -690,14 +788,16 @@ export default function Booking() {
 
           <div className="glass-dark rounded-3xl p-6 md:p-10 min-h-[520px]">
             {step === 0 && (
-              <Step1 
-                data={data} 
-                update={update} 
-                onOpenFlightInfo={(id) => setActiveFlightSegmentId(id)} 
+              <Step1
+                data={data}
+                update={update}
+                onOpenFlightInfo={(id) => setActiveFlightSegmentId(id)}
+                indicativeFare={step1Quote}
+                indicativeFareLoading={step1QuoteLoading}
               />
             )}
             {step === 1 && <Step2 data={data} availableVehicles={availableVehicles} onSelectVehicle={selectVehicle} />}
-            {step === 2 && <Step4Contact data={data} update={update} />}
+            {step === 2 && <Step4Contact data={data} update={update} vehicle={selectedVehicle} />}
             {step === 3 && <Step3Summary data={data} vehicle={selectedVehicle} />}
 
             {error && (
@@ -710,16 +810,16 @@ export default function Booking() {
             {/* Nav */}
             <div className="mt-10 pt-8 border-t border-white/10 flex items-center justify-between">
               {step > 0 ? (
-                <button onClick={prev} className="text-sm text-white/60 hover:text-gold flex items-center gap-2 tracking-widest uppercase">
+                <button onClick={prev} disabled={loading} className="text-sm text-white/60 hover:text-gold flex items-center gap-2 tracking-widest uppercase disabled:opacity-40 disabled:pointer-events-none">
                   <ArrowLeft className="h-4 w-4" /> Back
                 </button>
               ) : <span />}
               {step < STEPS.length - 1 ? (
-                <GoldButton onClick={next}>
+                <GoldButton onClick={next} disabled={loading} loading={loading}>
                   Continue <ArrowRight className="h-4 w-4" />
                 </GoldButton>
               ) : (
-                <GoldButton onClick={submit}>
+                <GoldButton onClick={submit} disabled={loading} loading={loading}>
                   Confirm Reservation <CheckCircle className="h-4 w-4" />
                 </GoldButton>
               )}
@@ -763,6 +863,41 @@ function inputCls() {
   return "w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold/60 focus:bg-gold/5 transition-all";
 }
 
+// Date input (item 23): the native date control stays, but a
+// dedicated calendar button opens the picker programmatically
+// (showPicker) so the calendar is always reachable even when the
+// native indicator is covered — and a hint says typing works too.
+// The button sits over the native indicator (same calendar glyph),
+// so the field looks unchanged.
+function DateField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <div>
+      <div className="relative">
+        <input
+          ref={inputRef}
+          type="date"
+          min={new Date().toLocaleDateString("en-CA")}
+          className={`${inputCls()} pr-11`}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          style={{ colorScheme: "dark" }}
+        />
+        <button
+          type="button"
+          aria-label="Open calendar"
+          title="Open calendar"
+          onClick={() => inputRef.current?.showPicker?.()}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gold hover:text-white transition-colors"
+        >
+          <Calendar className="h-4 w-4" />
+        </button>
+      </div>
+      <p className="text-[10px] text-white/40 mt-1 pl-1">Type the date (MM/DD/YYYY) or tap the calendar icon.</p>
+    </div>
+  );
+}
+
 // Airport pickup/drop-off detection for the inline flight-number field.
 // AddressSearch details carry no POI category, so match on the address text:
 // the three DMV airport codes, "Dulles", or the word "airport" (covers the
@@ -775,7 +910,7 @@ function isAirportAddress(address: string): boolean {
   return a.includes("dulles") || a.includes("airport");
 }
 
-function Step1({ data, update, onOpenFlightInfo }: { data: BookingData; update: (k: keyof BookingData, v: any) => void; onOpenFlightInfo: (id: number) => void }) {
+function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareLoading }: { data: BookingData; update: (k: keyof BookingData, v: any) => void; onOpenFlightInfo: (id: number) => void; indicativeFare: { fromPrice: string; vehicleName: string; vehicleCount: number } | null; indicativeFareLoading: boolean }) {
   const addSegment = () => {
     update("segments", [
       ...data.segments,
@@ -804,6 +939,18 @@ function Step1({ data, update, onOpenFlightInfo }: { data: BookingData; update: 
 
   const updateSegment = (id: number, key: keyof Segment, value: any) => {
     update("segments", data.segments.map((s: Segment) => s.id === id ? { ...s, [key]: value } : s));
+  };
+
+  // Any itinerary change invalidates the priced vehicle selection
+  // (item 25): the selected car's price belongs to the old trip, so
+  // the visitor must re-see Vehicle Selection with the new totals
+  // instead of jumping straight to Contact with a stale price.
+  // No-op before the first quote, when nothing is selected yet.
+  const invalidateVehicleSelection = () => {
+    if (data.vehicle_id || data.vehicle_details) {
+      update("vehicle_id", "");
+      update("vehicle_details", null);
+    }
   };
 
   const addReverseRoute = () => {
@@ -915,14 +1062,14 @@ function Step1({ data, update, onOpenFlightInfo }: { data: BookingData; update: 
             <div className="p-5 space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <Field icon={Calendar} label="Date *">
-                  <input type="date" min={new Date().toLocaleDateString("en-CA")} className={inputCls()} value={seg.date} onChange={(e) => updateSegment(seg.id, "date", e.target.value)} style={{ colorScheme: "dark" }} />
+                  <DateField value={seg.date} onChange={(v) => updateSegment(seg.id, "date", v)} />
                 </Field>
                 <Field icon={Clock} label="Start Time *">
                   <TimePicker className={inputCls()} value={seg.time} onChange={(v) => updateSegment(seg.id, "time", v)} />
                 </Field>
                 <Field icon={Clock} label="Duration">
                   <div className="flex gap-2">
-                    <select className={inputCls()} value={seg.duration} onChange={(e) => updateSegment(seg.id, "duration", e.target.value)}>
+                    <select className={inputCls()} value={seg.duration} onChange={(e) => { invalidateVehicleSelection(); updateSegment(seg.id, "duration", e.target.value); }}>
                       <option className="bg-[#1a1a1a]" value="">— Select duration —</option>
                       {data.type !== "hourly" && (
                         <option className="bg-[#1a1a1a]" value="1 hour">1 Hour</option>
@@ -1087,6 +1234,7 @@ function Step1({ data, update, onOpenFlightInfo }: { data: BookingData; update: 
             <select className={inputCls()} value={data.type} onChange={(e) => {
               const v = e.target.value;
               update("type", v);
+              invalidateVehicleSelection();
               if (v === "hourly") {
                 update("segments", data.segments.map((s: Segment) => (s.duration ? s : { ...s, duration: "2 hours" })));
               }
@@ -1136,6 +1284,35 @@ function Step1({ data, update, onOpenFlightInfo }: { data: BookingData; update: 
           )}
         </div>
       </div>
+
+      {/* Indicative fare (item 22): the quote-only price appears on
+          Step 1 as soon as the trip is complete enough to price —
+          the visitor no longer has to finish the whole itinerary
+          before seeing any price. */}
+      {(indicativeFare || indicativeFareLoading) && (
+        <div className="mt-6 glass-gold rounded-xl p-4 flex items-center justify-between gap-3">
+          {indicativeFareLoading ? (
+            <span className="flex items-center gap-2 text-sm text-white/70">
+              <Loader2 className="h-4 w-4 animate-spin text-gold" /> Calculating your fare…
+            </span>
+          ) : indicativeFare ? (
+            <>
+              <span className="text-sm text-white/80">
+                Estimated fare from{" "}
+                <strong className="text-gold font-mono text-base">${indicativeFare.fromPrice}</strong>
+                <span className="block text-xs text-white/50 mt-0.5">
+                  {indicativeFare.vehicleName} · {indicativeFare.vehicleCount} vehicles priced
+                </span>
+              </span>
+              <span className="text-[11px] text-white/50 text-right shrink-0">
+                Final price shown
+                <br />
+                at vehicle selection
+              </span>
+            </>
+          ) : null}
+        </div>
+      )}
     </>
   );
 }
@@ -1301,7 +1478,7 @@ function Step3Summary({ data, vehicle }: any) {
       </div>
       <FareBreakdown breakdown={vehicle?.price_breakdown} defaultOpen />
       <p className="mt-3 text-xs text-white/50 leading-relaxed font-light px-1">
-        Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
+        Your fixed fare is quoted before you book and includes gratuity. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
       </p>
     </>
   );
@@ -1315,7 +1492,7 @@ function formatPhoneNumber(value: string) {
   return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
 }
 
-function Step4Contact({ data, update }: { data: BookingData; update: (k: keyof BookingData, v: any) => void }) {
+function Step4Contact({ data, update, vehicle }: { data: BookingData; update: (k: keyof BookingData, v: any) => void; vehicle: Vehicle | null }) {
   const handlePhoneChange = (key: keyof BookingData, value: string) => {
     // Only allow digits to be processed
     const digits = value.replace(/\D/g, "").slice(0, 10);
@@ -1507,9 +1684,28 @@ function Step4Contact({ data, update }: { data: BookingData; update: (k: keyof B
         <textarea className={inputCls()} rows={3} value={data.notes} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => update("notes", e.target.value)} placeholder="Comments" />
       </div>
 
+      {/* Your fare (item 18): the all-in total stays visible at the
+          exact moment contact details are asked for — the visitor no
+          longer has to remember it from Step 2. */}
       <div className="mt-6 glass-gold rounded-xl p-4 text-sm text-white/80">
-        <strong className="text-gold">Your fare:</strong> Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare.
-        Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
+        <div className="flex items-baseline justify-between gap-3">
+          <strong className="text-gold">Your fare:</strong>
+          {vehicle && (
+            <span className="text-right shrink-0">
+              <span className="block text-[10px] tracking-[0.2em] text-white/50 uppercase">Estimated total</span>
+              <span className="text-xl font-semibold text-gold font-mono">
+                ${Number(vehicle.price_breakdown?.grandTotal ?? vehicle.estimated_price ?? 0).toFixed(2)}
+              </span>
+            </span>
+          )}
+        </div>
+        {vehicle?.price_breakdown && (
+          <FareBreakdown breakdown={vehicle.price_breakdown} defaultOpen />
+        )}
+        <p className="mt-2 text-xs leading-relaxed text-white/60">
+          Your fixed fare is quoted before you book and includes gratuity.
+          Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
+        </p>
       </div>
     </>
   );

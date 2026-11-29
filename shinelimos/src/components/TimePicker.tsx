@@ -84,6 +84,18 @@ export default function TimePicker({ value, onChange, className }: { value: stri
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Escape closes the picker (item 24): previously only a click
+  // outside dismissed it, so the picker could sit open over the
+  // pickup field with no keyboard way out.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const emitTime = (hour: number, minute: number, pm: boolean) => {
     const safeH = hour || 12;
     const safeM = (minute !== null && minute !== undefined && !isNaN(minute)) ? minute : 0;
@@ -107,9 +119,20 @@ export default function TimePicker({ value, onChange, className }: { value: stri
 
   return (
     <div className="relative w-full" ref={ref}>
-      <div 
-        className={`${className} cursor-pointer flex items-center select-none`} 
+      <div
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className={`${className} cursor-pointer flex items-center select-none`}
         onClick={() => setOpen(!open)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen((o) => !o);
+          }
+          if (e.key === "Escape") setOpen(false);
+        }}
       >
         {displayVal || <span className="text-white/30">Select time</span>}
       </div>
