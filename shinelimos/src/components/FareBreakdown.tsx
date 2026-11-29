@@ -100,7 +100,7 @@ export default function FareBreakdown({
             <span className="font-semibold text-gold font-mono">{money(breakdown.grandTotal)}</span>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-white/50">
-            Tolls are added on top of the fare. Free cancellation up to 24 hours before pickup.
+            Free cancellation up to 24 hours before pickup.
           </p>
         </div>
       )}

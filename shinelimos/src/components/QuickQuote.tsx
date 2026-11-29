@@ -349,7 +349,7 @@ export default function QuickQuote() {
             ))}
           </div>
           <p className="mt-4 text-[11px] leading-relaxed text-white/50 text-center">
-            Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare. Airport
+            Your fixed fare is quoted before you book and includes gratuity. Airport
             pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No
             charge will be made until 24 hours before pickup.
           </p>
