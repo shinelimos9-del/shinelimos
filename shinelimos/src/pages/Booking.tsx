@@ -667,7 +667,7 @@ export default function Booking() {
           <div class="section">
             <h2>Estimated Price</h2>
             ${invFareRows}
-            <p style="font-size:12px; color:#888; margin-top:10px;">Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.</p>
+            <p style="font-size:12px; color:#888; margin-top:10px;">Your fixed fare is quoted before you book and includes gratuity. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.</p>
           </div>
 
           <div class="footer">
@@ -1478,7 +1478,7 @@ function Step3Summary({ data, vehicle }: any) {
       </div>
       <FareBreakdown breakdown={vehicle?.price_breakdown} defaultOpen />
       <p className="mt-3 text-xs text-white/50 leading-relaxed font-light px-1">
-        Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
+        Your fixed fare is quoted before you book and includes gratuity. Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
       </p>
     </>
   );
@@ -1703,7 +1703,7 @@ function Step4Contact({ data, update, vehicle }: { data: BookingData; update: (k
           <FareBreakdown breakdown={vehicle.price_breakdown} defaultOpen />
         )}
         <p className="mt-2 text-xs leading-relaxed text-white/60">
-          Your fixed fare is quoted before you book and includes gratuity. Tolls are added on top of the fare.
+          Your fixed fare is quoted before you book and includes gratuity.
           Airport pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No charge will be made until 24 hours before pickup.
         </p>
       </div>
