@@ -540,7 +540,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "One-way airport transfers from IAD \u2014 from rates",
-        note: "Fixed rates, quoted before you book. All rates below are shown plus a 20% chauffeur gratuity. Prices shown on the website at booking include the gratuity and a 3% card fee (base \u00d7 1.20 \u00d7 1.03). Free cancellation up to 24 hours before pickup; your card is charged 24 hours before pickup. Mercedes S-Class airport transfers are available; your quote shows the fare before you book. Tolls are added on top of your quoted fare.",
+        note: "Fixed rates, quoted before you book. All rates below are shown plus a 20% chauffeur gratuity. Prices shown on the website at booking include the gratuity and a 3% card fee (base \u00d7 1.20 \u00d7 1.03). Free cancellation up to 24 hours before pickup; your card is charged 24 hours before pickup. Mercedes S-Class airport transfers are available; your quote shows the fare before you book.",
         headers: ["Vehicle", "From rate", "Plus 20% gratuity", "All-in website price (from)"],
         rows: [
           ["Executive Sedan", "from $99", "$118.80", "$122.36"],
