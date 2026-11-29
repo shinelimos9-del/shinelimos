@@ -8,9 +8,13 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import { HelmetProvider } from "react-helmet-async";
 import React, { Suspense } from "react";
 import { Loader2 } from "lucide-react";
+import Home from "./pages/Home";
+import Booking from "./pages/Booking";
 
-// Code Split Pages
-const Home = React.lazy(() => import("./pages/Home"));
+// Code Split Pages — Home and Booking are NOT lazy (item 19): they
+// are the ad landing pages, and a lazy chunk + the black PageLoader
+// fallback is the black screen + spinner visitors saw for seconds on
+// first paint. Every other page stays code-split.
 const About = React.lazy(() => import("./pages/About"));
 const Fleet = React.lazy(() => import("./pages/Fleet"));
 const FleetDetail = React.lazy(() => import("./pages/FleetDetail"));
@@ -19,7 +23,6 @@ const ServiceDetail = React.lazy(() => import("./pages/ServiceDetail"));
 const Locations = React.lazy(() => import("./pages/Locations"));
 const LocationDetail = React.lazy(() => import("./pages/LocationDetail"));
 const Contact = React.lazy(() => import("./pages/Contact"));
-const Booking = React.lazy(() => import("./pages/Booking"));
 const PaymentSuccess = React.lazy(() => import("./pages/PaymentSuccess"));
 const Terms = React.lazy(() => import("./pages/Terms"));
 const Privacy = React.lazy(() => import("./pages/Privacy"));
