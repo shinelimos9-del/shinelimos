@@ -24,9 +24,14 @@ html {
 /* Opaque header once scrolled (item 27): the glass bar is
    translucent (rgba(0,0,0,0.6)), so form labels scrolling
    underneath showed through it and read as overlapping. Solid
-   once the page moves. Unlayered so it wins over .glass-dark. */
+   once the page moves. Unlayered so it wins over .glass-dark.
+   Fully opaque (round 2): 0.94 still let bright form text read
+   through, and the glass backdrop blur smeared it — solid black
+   with the blur switched off. */
 .navbar-scrolled {
-  background: rgba(0, 0, 0, 0.94);
+  background: #000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 * { box-sizing: border-box; }

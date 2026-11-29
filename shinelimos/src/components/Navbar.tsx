@@ -46,7 +46,12 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-1.5 sm:py-2" : "py-2.5 sm:py-4"
+        // The opaque class goes on the header itself (round 2), not
+        // just the nav pill: the fixed header's transparent strips
+        // above/below the pill and at the sides let page text show
+        // through while scrolling. At the top the header stays
+        // transparent over the hero.
+        scrolled ? "py-1.5 sm:py-2 navbar-scrolled" : "py-2.5 sm:py-4"
       }`}
     >
       {/* Glass bar */}

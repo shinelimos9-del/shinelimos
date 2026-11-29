@@ -205,9 +205,13 @@ export default function Booking() {
   }, [step, done]);
 
   const selectedVehicle: Vehicle | null = data.vehicle_details ?? availableVehicles.find((v) => v._id === data.vehicle_id) ?? null;
+  // `update` accepts a plain value or an updater function. Segment
+  // edits (round 2) use the updater form so an address lookup that
+  // resolves after a later edit can never clobber it with stale
+  // segments — each edit maps over the latest state.
   const update = (k: keyof BookingData, v: any) => {
     setError(null);
-    setData((prev) => ({ ...prev, [k]: v } as BookingData));
+    setData((prev) => ({ ...prev, [k]: typeof v === "function" ? v((prev as any)[k]) : v } as BookingData));
   };
 
   // Picking a vehicle just selects it — hourly duration is already
@@ -264,6 +268,10 @@ export default function Booking() {
 
       setError(null);
       setLoading(true);
+      // Minimum visible feedback (item 20, round 2): the Continue
+      // button must show its spinner long enough to be seen — a fast
+      // quote used to resolve before the loading state ever painted.
+      const loadingSince = Date.now();
       try {
         const tripDetails = buildTripDetails();
 
@@ -306,6 +314,8 @@ export default function Booking() {
       } catch (err: any) {
         setError(err?.response?.data?.message || err?.message || "Could not connect to the booking service.");
       } finally {
+        const elapsed = Date.now() - loadingSince;
+        if (elapsed < 600) await new Promise((r) => setTimeout(r, 600 - elapsed));
         setLoading(false);
       }
       return;
@@ -356,7 +366,10 @@ export default function Booking() {
   // sends no email. Requiring a selected address (lat/lng present)
   // means a half-typed address can never show a wrong price.
   useEffect(() => {
-    if (step !== 0) return;
+    if (step !== 0) {
+      setStep1QuoteLoading(false);
+      return;
+    }
     // Quote arrivals (?vehicle=) price through initiateBooking in
     // the auto-advance above — never double-quote them here.
     if (params.get("vehicle")) return;
@@ -373,6 +386,7 @@ export default function Booking() {
     if (!ready) {
       step1QuoteKey.current = "";
       setStep1Quote(null);
+      setStep1QuoteLoading(false);
       return;
     }
     // Price-relevant fields only (occasion affects airport pricing,
@@ -394,11 +408,15 @@ export default function Booking() {
       (seg.stops || []).map((st: StopLocation) => st.address),
     ]);
     if (key === step1QuoteKey.current) return;
+    // Show the "Calculating your fare…" box at once (round 2): the
+    // 700ms debounce + API round-trip used to leave Step 1 with no
+    // price and no loading state at all.
+    setStep1QuoteLoading(true);
     const t = setTimeout(async () => {
-      setStep1QuoteLoading(true);
       try {
         const result = await getQuote(buildTripDetails());
         if (!result.success || !result.available_vehicles?.length) {
+          console.warn("Step 1 indicative quote returned no vehicles:", result?.message);
           setStep1Quote(null);
           return;
         }
@@ -411,7 +429,10 @@ export default function Booking() {
           vehicleName: cheapest.vehicle_name,
           vehicleCount: result.available_vehicles.length,
         });
-      } catch {
+      } catch (err) {
+        // Log instead of swallowing (round 2): a failed Step 1 quote
+        // used to leave no price and no trace of why.
+        console.warn("Step 1 indicative quote failed:", err);
         setStep1Quote(null);
       } finally {
         setStep1QuoteLoading(false);
@@ -938,7 +959,7 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
   };
 
   const updateSegment = (id: number, key: keyof Segment, value: any) => {
-    update("segments", data.segments.map((s: Segment) => s.id === id ? { ...s, [key]: value } : s));
+    update("segments", (prevSegments: Segment[]) => prevSegments.map((s: Segment) => s.id === id ? { ...s, [key]: value } : s));
   };
 
   // Any itinerary change invalidates the priced vehicle selection
@@ -975,20 +996,30 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
   };
 
   const updateSegmentLocation = (id: number, type: 'pickup' | 'dropoff', address: string, details: any) => {
-    update("segments", data.segments.map((s: Segment) => {
+    // Functional update (round 2): the address lookup resolves
+    // asynchronously, so map over the latest segments — a pick that
+    // lands after a later edit must not wipe that edit. And never let
+    // a blur/manual entry that carries no coordinates wipe the
+    // coordinates of the place already picked: the Step 1 fare box
+    // (item 22) only prices a picked address (lat/lng present), and
+    // the backend mis-prices a bare place name, so coordinates stay
+    // until the field is emptied.
+    update("segments", (prevSegments: Segment[]) => prevSegments.map((s: Segment) => {
       if (s.id === id) {
         const detailsKey = type === 'pickup' ? 'pickup_details' : 'dropoff_details';
         return {
           ...s,
           [type]: address,
-          [detailsKey]: {
-            ...s[detailsKey],
-            city: details?.city || "",
-            state: details?.state || "",
-            postal_code: details?.postal_code || "",
-            lat: details?.lat || undefined,
-            lng: details?.lng || undefined
-          }
+          [detailsKey]: address
+            ? {
+                ...s[detailsKey],
+                city: details?.city || s[detailsKey]?.city || "",
+                state: details?.state || s[detailsKey]?.state || "",
+                postal_code: details?.postal_code || s[detailsKey]?.postal_code || "",
+                lat: details?.lat ?? s[detailsKey]?.lat,
+                lng: details?.lng ?? s[detailsKey]?.lng
+              }
+            : { flat_no: "", area: "", landmark: "", postal_code: "", city: "", state: "" }
         };
       }
       return s;
@@ -1020,21 +1051,26 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
   };
 
   const updateStopLocation = (segmentId: number, stopId: number, address: string, details: any) => {
-    update("segments", data.segments.map((s: Segment) => {
+    // Same functional update + coordinate preservation as
+    // updateSegmentLocation (round 2) — stops use the same
+    // asynchronous address lookup.
+    update("segments", (prevSegments: Segment[]) => prevSegments.map((s: Segment) => {
       if (s.id === segmentId) {
         const updatedStops = (s.stops || []).map(st => {
           if (st.id === stopId) {
             return {
               ...st,
               address,
-              details: {
-                ...st.details,
-                city: details?.city || "",
-                state: details?.state || "",
-                postal_code: details?.postal_code || "",
-                lat: details?.lat || undefined,
-                lng: details?.lng || undefined
-              }
+              details: address
+                ? {
+                    ...st.details,
+                    city: details?.city || st.details?.city || "",
+                    state: details?.state || st.details?.state || "",
+                    postal_code: details?.postal_code || st.details?.postal_code || "",
+                    lat: details?.lat ?? st.details?.lat,
+                    lng: details?.lng ?? st.details?.lng
+                  }
+                : { flat_no: "", area: "", landmark: "", postal_code: "", city: "", state: "" }
             };
           }
           return st;
@@ -1235,8 +1271,16 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
               const v = e.target.value;
               update("type", v);
               invalidateVehicleSelection();
+              // Duration belongs to the trip type (round 2): an hourly
+              // "2 hours" carried into a One Way / Round Trip is priced
+              // as a 2-hour hire (about double the distance fare), so
+              // reset it to the fresh-trip default ("") when leaving
+              // hourly; set the 2-hour default when entering it. A
+              // duration can still be picked manually afterwards.
               if (v === "hourly") {
-                update("segments", data.segments.map((s: Segment) => (s.duration ? s : { ...s, duration: "2 hours" })));
+                update("segments", (prev: Segment[]) => prev.map((s: Segment) => (s.duration ? s : { ...s, duration: "2 hours" })));
+              } else if (v) {
+                update("segments", (prev: Segment[]) => prev.map((s: Segment) => (s.duration ? { ...s, duration: "" } : s)));
               }
             }}>
               <option className="bg-[#1a1a1a]" value="">— Trip Type —</option>

@@ -137,13 +137,21 @@ export default function AddressSearch({ value, onChange, placeholder, className,
       );
 
       const feature = response.data.features[0];
-      // Keep the place name visible (item 26): for a POI the
-      // Searchbox `full_address` is only the street address
-      // ("1 Saarinen Circle…"), so the visitor could not tell
-      // "Main Terminal Arrivals" from the generic airport address.
-      // Show "Name, street address" when the name is distinct.
-      const poiName = feature.properties.name || "";
-      const streetAddress = feature.properties.full_address || poiName;
+      // Keep the place name visible (item 26, round 2): for a POI the
+      // retrieve's `full_address` is the parent place ("Dulles
+      // International Airport"), not the street — the street lives in
+      // the suggestion's `full_address` (the dropdown already shows
+      // "1 Saarinen Circle, Dulles, VA 20166, USA") and in
+      // `properties.address`. Compose "Name, street address" from
+      // those, so the field reads "Main Terminal Arrivals,
+      // 1 Saarinen Circle…". Coordinates still come from the retrieve
+      // geometry below — the label never changes them.
+      const poiName = feature.properties.name || suggestion.name || "";
+      const streetAddress =
+        suggestion.full_address ||
+        feature.properties.address ||
+        feature.properties.full_address ||
+        poiName;
       const displayAddress =
         poiName && streetAddress && !streetAddress.toLowerCase().startsWith(poiName.toLowerCase())
           ? `${poiName}, ${streetAddress}`
@@ -236,6 +244,11 @@ export default function AddressSearch({ value, onChange, placeholder, className,
             <button
               key={s.mapbox_id || s.name}
               type="button"
+              // Keep the input focused on mousedown (round 2): without
+              // this the input blurs first, the dropdown unmounts, and
+              // the click can land on nothing — the pick silently never
+              // registers and no coordinates are stored.
+              onMouseDown={(e) => e.preventDefault()}
               onClick={() => handleSelect(s)}
               className="w-full text-left px-5 py-3 text-sm text-white hover:bg-gold/20 transition-colors border-b border-white/10 last:border-0 group"
             >
