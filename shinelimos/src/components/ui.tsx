@@ -75,8 +75,14 @@ export function GoldButton({
   if (href) return <a href={href} className={cls}>{children}</a>;
   return (
     <button type={type} onClick={onClick} disabled={busy} className={cls}>
-      {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-      {children}
+      {loading ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+          <span>Loading…</span>
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }
