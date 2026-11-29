@@ -11,7 +11,10 @@ import Parallax from "../components/Parallax";
 import SectionBackground from "../components/SectionBackground";
 import { getVehicles } from "../utils/api";
 
-const QuickQuote = React.lazy(() => import("../components/QuickQuote"));
+// QuickQuote is NOT lazy (item 19): it is the hero's quote form on
+// the ad landing page, so it must paint with the first render
+// instead of popping in after its own chunk loads.
+import QuickQuote from "../components/QuickQuote";
 const Carousel = React.lazy(() => import("../components/Carousel"));
 const FleetCarousel3D = React.lazy(() => import("../components/FleetCarousel3D"));
 import { SERVICES, LOCATIONS, TESTIMONIALS, COMPANY } from "../data";
