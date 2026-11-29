@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Loader2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useRef } from "react";
 import gsap from "gsap";
@@ -44,6 +45,8 @@ export function GoldButton({
   className = "",
   onClick,
   type,
+  disabled,
+  loading,
 }: {
   to?: string;
   href?: string;
@@ -52,6 +55,11 @@ export function GoldButton({
   className?: string;
   onClick?: () => void;
   type?: "button" | "submit";
+  // Immediate tap feedback (item 20): while an action is in flight
+  // the button shows a spinner and is disabled, so it never looks
+  // dead while the next step loads.
+  disabled?: boolean;
+  loading?: boolean;
 }) {
   const base =
     "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium tracking-[0.15em] uppercase transition-all duration-300 hover:scale-105";
@@ -59,13 +67,15 @@ export function GoldButton({
     variant === "solid"
       ? "bg-white text-black shadow-lg shadow-white/10 hover:shadow-white/30"
       : "glass border border-white/40 text-white hover:bg-white/10";
+  const busy = disabled || loading;
 
-  const cls = `${base} ${styles} ${className}`;
+  const cls = `${base} ${styles} ${busy ? "opacity-60 pointer-events-none hover:scale-100" : ""} ${className}`;
 
   if (to) return <Link to={to} className={cls}>{children}</Link>;
   if (href) return <a href={href} className={cls}>{children}</a>;
   return (
-    <button type={type} onClick={onClick} className={cls}>
+    <button type={type} onClick={onClick} disabled={busy} className={cls}>
+      {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
     </button>
   );

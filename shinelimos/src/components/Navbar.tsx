@@ -41,7 +41,7 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const navLinkBase =
-    "nav-underline text-sm tracking-[0.18em] uppercase font-light text-white/85 hover:text-white transition-colors";
+    "nav-underline text-sm tracking-[0.15em] 2xl:tracking-[0.18em] uppercase font-light text-white/85 hover:text-white transition-colors whitespace-nowrap";
 
   return (
     <header
@@ -57,15 +57,17 @@ export default function Navbar() {
       >
         <nav
           className={`glass-dark rounded-2xl px-5 sm:px-7 py-3 flex items-center justify-between transition-all ${
-            scrolled ? "shadow-2xl shadow-black/60" : ""
+            scrolled ? "shadow-2xl shadow-black/60 navbar-scrolled" : ""
           }`}
         >
           <Link to="/" aria-label="Home" className="shrink-0">
             <Logo />
           </Link>
 
-          {/* Desktop nav */}
-          <ul className="hidden xl:flex items-center gap-8 ml-4 xl:ml-12">
+          {/* Desktop nav — gaps tightened at xl so the header phone
+              number (item 21) fits without overlapping BLOG at wide
+              desktop widths; nothing here may shrink or wrap. */}
+          <ul className="hidden xl:flex items-center gap-5 xl:gap-6 2xl:gap-8 ml-2 xl:ml-4 2xl:ml-12 shrink-0">
             <li>
               <NavLink to="/" className={({ isActive }) => `${navLinkBase} ${isActive ? "active text-gold" : ""}`}>
                 Home
@@ -171,33 +173,38 @@ export default function Navbar() {
             </li>
           </ul>
 
-          {/* Right CTAs */}
-          <div className="hidden xl:flex items-center gap-4">
+          {/* Right CTAs — the phone number is shown as text next to
+              the icon (item 21), tap-to-call. */}
+          <div className="hidden xl:flex items-center gap-3 2xl:gap-4 shrink-0">
             <a
               href={`tel:${COMPANY.phoneRaw}`}
-              className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md hover:scale-105"
+              className="flex h-[42px] items-center justify-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md hover:scale-105 whitespace-nowrap"
               aria-label={`Call ${COMPANY.phone}`}
               title={`Call ${COMPANY.phone}`}
             >
               <Phone className="h-4 w-4 shrink-0 fill-gold/20" />
+              <span className="text-[13px] font-medium tracking-wide">{COMPANY.phone}</span>
             </a>
             <button
               onClick={scrollToQuote}
-              className="relative flex h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa7c11] px-6 text-xs font-bold tracking-[0.15em] uppercase text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(212,175,55,0.6)] pulse-gold cursor-pointer"
+              className="relative flex h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa7c11] px-5 2xl:px-6 text-xs font-bold tracking-[0.15em] uppercase text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(212,175,55,0.6)] pulse-gold cursor-pointer whitespace-nowrap"
             >
               Quote & Book
             </button>
           </div>
 
-          {/* Mobile Right Controls */}
-          <div className="flex xl:hidden items-center gap-2.5">
+          {/* Mobile Right Controls — the number is shown as text
+              from 380px up (item 21), so it is visible and
+              tap-to-call on phones; below that only the icon shows. */}
+          <div className="flex xl:hidden items-center gap-2.5 shrink-0">
             <a
               href={`tel:${COMPANY.phoneRaw}`}
-              className="flex items-center justify-center rounded-full bg-gold/15 border border-gold/40 p-2.5 text-gold hover:bg-gold hover:text-black transition-all active:scale-95 shadow-[0_0_12px_rgba(212,175,55,0.3)]"
+              className="flex items-center justify-center gap-1.5 rounded-full bg-gold/15 border border-gold/40 px-3 py-2.5 text-gold hover:bg-gold hover:text-black transition-all active:scale-95 shadow-[0_0_12px_rgba(212,175,55,0.3)] whitespace-nowrap"
               aria-label={`Call ${COMPANY.phone}`}
               title={`Call ${COMPANY.phone}`}
             >
-              <Phone className="h-5 w-5 fill-gold/20" />
+              <Phone className="h-5 w-5 shrink-0 fill-gold/20" />
+              <span className="hidden min-[380px]:inline text-xs font-medium tracking-wide">{COMPANY.phone}</span>
             </a>
             <button
               onClick={() => setOpen((v) => !v)}
@@ -224,7 +231,7 @@ export default function Navbar() {
               className="glass rounded-xl py-3 text-center text-sm text-white"
             >
               <Phone className="inline h-4 w-4 mr-2 text-gold" />
-              Call
+              Call {COMPANY.phone}
             </a>
             <button
               onClick={() => {
