@@ -653,7 +653,7 @@ export const LOCATIONS: Location[] = [
     slug: "rockville-md",
     city: "Rockville MD",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/rockville md.webp",
     intro:
       "Rockville is the seat of Montgomery County and the commercial heart of the I-270 corridor, and Shine Limos is the Rockville MD limo service its executives, families, and wedding parties rely on. Our professional chauffeurs cover Rockville Town Square, Glenview Mansion, and the Rockville Pike hotel and meeting corridor with luxury black car service, airport transfers, and hourly charters — every ride fixed-priced before you book, with flight tracking and 60 minutes of free airport waiting.",
     highlights: [
@@ -739,7 +739,7 @@ export const LOCATIONS: Location[] = [
     slug: "gaithersburg-md",
     city: "Gaithersburg MD",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/gaithersburg md.webp",
     intro:
       "Gaithersburg anchors Montgomery County's biotech corridor — home to the National Institute of Standards and Technology (NIST) and AstraZeneca's Gaithersburg R&D campus — and Shine Limos is the Gaithersburg MD limo service its scientists, executives, and wedding parties book first. Our professional chauffeurs serve the RIO Washingtonian Center lakefront, Kentlands Mansion, and the I-270 corridor with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
     highlights: [
@@ -825,7 +825,7 @@ export const LOCATIONS: Location[] = [
     slug: "germantown-md",
     city: "Germantown MD",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/germantown md.webp",
     intro:
       "Germantown is Montgomery County's upcounty hub — home to the U.S. Department of Energy's Germantown campus, BlackRock Center for the Arts, and the Maryland SoccerPlex — and Shine Limos is the Germantown MD limo service its federal teams, performers, and tournament families rely on. Our professional chauffeurs cover the I-270 corridor with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book, with flight tracking and 60 minutes of free airport waiting.",
     highlights: [
@@ -911,7 +911,7 @@ export const LOCATIONS: Location[] = [
     slug: "derwood-md",
     city: "Derwood MD",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/derwood md.webp",
     intro:
       "Derwood is a quiet Montgomery County community just north of Rockville, off MD-355 and Redland Road near I-270 — and Shine Limos is the Derwood MD limo service its residents book for airport runs, weddings, and I-270 corridor travel. Our professional chauffeurs serve Derwood's Agricultural History Farm Park and Lake Needwood, and the Rockville and Gaithersburg hotels and venues minutes away, with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
     highlights: [
@@ -997,7 +997,7 @@ export const LOCATIONS: Location[] = [
     slug: "boyds-md",
     city: "Boyds MD",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/boyds md.webp",
     intro:
       "Boyds is a small rural community in Montgomery County's Agricultural Reserve, west of I-270 — and Shine Limos is the Boyds MD limo service its farm-wedding couples, distillery visitors, and SoccerPlex families book first. Our professional chauffeurs serve Black Hill Regional Park on Little Seneca Lake, Song Dog Farm Distillery, and the Maryland SoccerPlex with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
     highlights: [
@@ -1083,7 +1083,7 @@ export const LOCATIONS: Location[] = [
     slug: "burtonsville-md",
     city: "Burtonsville MD",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/burtonsville md.webp",
     intro:
       "Burtonsville is a Montgomery County community where US-29 meets MD-198, between Silver Spring and Laurel — and Shine Limos is the Burtonsville MD limo service its families, Johns Hopkins APL travelers, and event guests rely on. Our professional chauffeurs serve Fairland Recreational Park, the Praisner Community Recreation Center, and Burtonsville Town Square with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
     highlights: [
@@ -1169,7 +1169,7 @@ export const LOCATIONS: Location[] = [
     slug: "laurel-md",
     city: "Laurel MD",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/laurel md.webp",
     intro:
       "Laurel sits between Washington and Baltimore on the Baltimore–Washington Parkway — and Shine Limos is the Laurel MD limo service its Johns Hopkins APL teams, wedding parties, and race-day guests book first. Our professional chauffeurs serve Montpelier Mansion, Laurel Park, and the DoubleTree by Hilton with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book, with flight tracking and 60 minutes of free airport waiting.",
     highlights: [
@@ -1255,7 +1255,7 @@ export const LOCATIONS: Location[] = [
     slug: "columbia-md",
     city: "Columbia MD",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/columbia md.webp",
     intro:
       "Columbia is Howard County's planned community, sitting between Baltimore and Washington, DC — and Shine Limos is its local limo and black car service. Our professional chauffeurs run airport transfers to BWI, Reagan National and Dulles, plus hourly charters for concerts, weddings and corporate travel across Town Center and the Route 29 corridor.",
     highlights: [
@@ -1342,7 +1342,7 @@ export const LOCATIONS: Location[] = [
     slug: "greenbelt-md",
     city: "Greenbelt MD",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/greenbelt md.webp",
     intro:
       "Greenbelt is Prince George's County's planned community and the home of NASA's Goddard Space Flight Center — and Shine Limos is its local limo and black car service. Our professional chauffeurs run airport transfers to Reagan National, BWI and Dulles, plus hourly charters for NASA visitors, federal contractors and families across Greenbelt and the Baltimore–Washington Parkway corridor.",
     highlights: [
@@ -1428,7 +1428,7 @@ export const LOCATIONS: Location[] = [
     slug: "adelphi-md",
     city: "Adelphi MD",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/adelphi md.webp",
     intro:
       "Adelphi is Prince George's County's quiet academic community — home to the University of Maryland Global Campus and the Army Research Laboratory's Adelphi Laboratory Center, minutes from the University of Maryland in College Park. Shine Limos is its local limo and black car service, with professional chauffeurs for airport transfers to DCA, BWI and Dulles, and hourly charters for campus and federal travel.",
     highlights: [
@@ -1514,7 +1514,7 @@ export const LOCATIONS: Location[] = [
     slug: "college-park-md",
     city: "College Park MD",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/college park md.webp",
     intro:
       "College Park is Maryland's college town — home to the University of Maryland, the state's flagship university — and Shine Limos is its local limo and black car service. Our professional chauffeurs run airport transfers to Reagan National, BWI and Dulles, plus hourly charters for game days, graduations, recruiting visits and campus events.",
     highlights: [
@@ -1600,7 +1600,7 @@ export const LOCATIONS: Location[] = [
     slug: "baltimore-md",
     city: "Baltimore MD",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/baltimore md.webp",
     intro:
       "Baltimore is Maryland's port city — the Inner Harbor, the National Aquarium, two stadiums and a world-class hospital cluster — and Shine Limos is its black car service for the whole metro. Our professional chauffeurs run airport transfers to BWI, Reagan National and Dulles, plus hourly charters for conventions, games, weddings and corporate travel.",
     highlights: [
@@ -1686,7 +1686,7 @@ export const LOCATIONS: Location[] = [
     slug: "fort-belvoir-va",
     city: "Fort Belvoir VA",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/fort belvoir va.webp",
     intro:
       "Fort Belvoir is a U.S. Army installation on the Potomac in Fairfax County, about 20 miles south of Washington, DC — home to the Defense Logistics Agency, the Defense Acquisition University and the National Museum of the United States Army. Shine Limos serves pickups at and around the base as a limo and black car service, with professional chauffeurs for airport transfers and hourly charters.",
     highlights: [
@@ -1772,7 +1772,7 @@ export const LOCATIONS: Location[] = [
     slug: "mount-vernon-va",
     city: "Mount Vernon VA",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/mount vernon va.webp",
     intro:
       "Mount Vernon is one of America's most visited historic places — George Washington's home on the Potomac, just south of Alexandria — and Shine Limos is its limo and black car service. Our professional chauffeurs run airport transfers to Reagan National, Dulles and BWI, plus hourly charters for estate visits, weddings and day trips from Washington, DC.",
     highlights: [
@@ -1858,7 +1858,7 @@ export const LOCATIONS: Location[] = [
     slug: "leesburg-va",
     city: "Leesburg VA",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/leesburg va.webp",
     intro:
       "Leesburg is the county seat of Loudoun County and the gateway to Virginia wine country — and Shine Limos serves it daily. We provide chauffeured Leesburg limo service for airport transfers, winery tours, weddings, and corporate travel across Loudoun County. Book a Leesburg limo or black car and your chauffeur handles the driving while you enjoy the ride.",
     highlights: [
@@ -1945,7 +1945,7 @@ export const LOCATIONS: Location[] = [
     slug: "ashburn-va",
     city: "Ashburn VA",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/ashburn va.webp",
     intro:
       "Ashburn is the Data Center Capital of the World — home to Amazon Web Services, Google, and Verizon campuses — and Shine Limos keeps its people moving. We provide Ashburn limo and black car service for airport transfers, corporate roadshows, and nights out at One Loudoun and Topgolf. Your chauffeur arrives on time, every time, with a fixed fare quoted before you book.",
     highlights: [
@@ -2032,7 +2032,7 @@ export const LOCATIONS: Location[] = [
     slug: "woodbridge-va",
     city: "Woodbridge VA",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/woodbridge va.webp",
     intro:
       "Woodbridge sits on the Occoquan and Potomac rivers in Prince William County, about 20 miles south of Washington, DC — and Shine Limos serves it daily. We provide Woodbridge limo and black car service for airport transfers, weddings, and corporate travel along the I-95 corridor. Your chauffeur knows the I-95 and Beltway rhythms and plans around them.",
     highlights: [
@@ -2119,7 +2119,7 @@ export const LOCATIONS: Location[] = [
     slug: "clifton-va",
     city: "Clifton VA",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/clifton va.webp",
     intro:
       "Clifton is a tiny historic town of a few hundred people in southwestern Fairfax County — and Shine Limos knows its winding country roads. We provide Clifton limo and black car service for airport transfers, winery weddings, and evenings out. Your chauffeur meets you at your door, even where the streets were laid out for horse-and-buggy traffic.",
     highlights: [
@@ -2206,7 +2206,7 @@ export const LOCATIONS: Location[] = [
     slug: "oakton-va",
     city: "Oakton VA",
     region: "Limo Service",
-    hero: "/location car/car.jpg.jpeg",
+    hero: "/location car/oakton va.webp",
     intro:
       "Oakton is a quiet, wooded community of about 35,000 in Fairfax County, tucked between Vienna, Fairfax, and Tysons. We provide Oakton limo and black car service for airport transfers, school and wedding runs, and evenings at Wolf Trap. Your chauffeur knows the neighborhood streets and the fastest way to every airport.",
     highlights: [
@@ -2293,7 +2293,7 @@ export const LOCATIONS: Location[] = [
     slug: "lorton-va",
     city: "Lorton VA",
     region: "Limo Service",
-    hero: "/location car/car 2.jpg.jpeg",
+    hero: "/location car/lorton va.webp",
     intro:
       "Lorton is a Fairfax County community of about 20,000 on the I-95 corridor, roughly 18 miles south of Washington, DC — home to the Amtrak Auto Train and the Workhouse Arts Center. We provide Lorton limo and black car service for airport transfers, Auto Train drop-offs, and events. Your chauffeur covers Lorton 24/7, from early DCA runs to late Auto Train arrivals.",
     highlights: [
