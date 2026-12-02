@@ -648,7 +648,1734 @@ export const LOCATIONS: Location[] = [
     seoTitle: "Bethesda MD Limo & Black Car Service | Shine Limos",
     seoDesc:
       "Premium chauffeur and limo service in Bethesda, Maryland. NIH transfers, corporate accounts, airport runs, and special events."
-  }
+  },
+  {
+    slug: "rockville-md",
+    city: "Rockville MD",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Rockville is the seat of Montgomery County and the commercial heart of the I-270 corridor, and Shine Limos is the Rockville MD limo service its executives, families, and wedding parties rely on. Our professional chauffeurs cover Rockville Town Square, Glenview Mansion, and the Rockville Pike hotel and meeting corridor with luxury black car service, airport transfers, and hourly charters — every ride fixed-priced before you book, with flight tracking and 60 minutes of free airport waiting.",
+    highlights: [
+      "County-seat corporate travel on the I-270 corridor",
+      "Wedding specialists at Glenview Mansion & Rockville Town Square",
+      "Direct Rockville airport transfers with flight tracking",
+      "Hourly charters for roadshows, meetings & nights out"
+    ],
+    landmarks: ["Rockville Town Square", "Glenview Mansion", "Hilton Washington DC/Rockville Hotel & Executive Meeting Center", "Rock Creek Regional Park", "Montgomery College — Rockville Campus", "The Music Center at Strathmore"],
+    seoTitle: "Rockville MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Professional Rockville MD limo and black car service — airport transfers to DCA, IAD & BWI, weddings, and corporate charters with experienced chauffeurs. Fixed fares, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Rockville at a glance",
+        paragraphs: [
+          "Rockville is the seat of Montgomery County and the anchor of the I-270 biotech and life-sciences corridor, home to county government offices and a dense cluster of life-sciences and technology employers. Downtown revolves around Rockville Town Square — a walkable plaza with restaurants, shops, a public library, a Regal cinema, and free summer concerts — while Rockville Pike carries the city's hotel and meeting corridor, led by the Hilton Washington DC/Rockville Hotel & Executive Meeting Center.",
+          "Weddings gather at Glenview Mansion, the 1920s mansion in Rockville Civic Center Park, and evenings end at the Music Center at Strathmore, the 2,000-seat concert hall just south of the city in North Bethesda. Montgomery College's Rockville Campus brings students and visiting faculty through town year-round, and Rock Creek Regional Park — with Lake Needwood for boating and fishing — gives Rockville a green edge most county seats do not have."
+        ]
+      },
+      {
+        heading: "Airport transfers from Rockville",
+        paragraphs: [
+          "Rockville sits well placed for all three airports: Dulles (IAD) is typically 35–55 minutes via I-270 South and the Dulles Toll Road, Reagan National (DCA) 35–50 minutes via the Beltway and the George Washington Parkway, and BWI 45–70 minutes via the Beltway and the Baltimore–Washington Parkway. Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Rockville",
+        paragraphs: [
+          "Rockville runs on hourly charters: weddings at Glenview Mansion, corporate roadshows up and down the I-270 corridor, evenings at Rockville Town Square and Strathmore, and multi-stop days between the Pike, downtown, and the county offices. Sedans and SUVs cover couples and small executive groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Rockville",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 16–18 miles", "30–45 min", "I-270 South → I-495 → Wisconsin Ave / Connecticut Ave"],
+          ["Reagan National (DCA)", "About 19–22 miles", "35–50 min", "I-270 South → I-495 South → George Washington Parkway"],
+          ["Dulles International (IAD)", "About 24–28 miles", "35–55 min", "I-270 South → I-495 West → VA-267 West (Dulles Toll Road)"],
+          ["Baltimore/Washington (BWI)", "About 35–42 miles", "45–70 min", "I-270 South → I-495 East → MD-295 North (BW Parkway)"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Rockville to Dulles Airport?",
+        a: "About 24–28 miles, typically 35–55 minutes outside rush hour via I-270 South and the Dulles Toll Road. Weekday mornings on I-270 can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "Do you provide child car seats?",
+        a: "Yes — a child car seat is available for $20. Mention it when you book so dispatch sends a vehicle with the seat fitted."
+      }
+    ]
+  },
+  {
+    slug: "gaithersburg-md",
+    city: "Gaithersburg MD",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Gaithersburg anchors Montgomery County's biotech corridor — home to the National Institute of Standards and Technology (NIST) and AstraZeneca's Gaithersburg R&D campus — and Shine Limos is the Gaithersburg MD limo service its scientists, executives, and wedding parties book first. Our professional chauffeurs serve the RIO Washingtonian Center lakefront, Kentlands Mansion, and the I-270 corridor with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
+    highlights: [
+      "NIST & AstraZeneca corporate travel specialists",
+      "RIO Washingtonian Center evenings & lakefront dining arrivals",
+      "Wedding chauffeurs at Kentlands Mansion",
+      "Direct Gaithersburg airport transfers with flight tracking"
+    ],
+    landmarks: ["National Institute of Standards and Technology (NIST)", "AstraZeneca — Gaithersburg Campus", "Gaithersburg Marriott Washingtonian Center", "RIO Washingtonian Center", "Kentlands Mansion", "Seneca Creek State Park"],
+    seoTitle: "Gaithersburg MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Gaithersburg MD limo and black car service for NIST, AstraZeneca, and RIO Washingtonian Center — airport transfers, weddings, and corporate charters with professional chauffeurs.",
+    guideSections: [
+      {
+        heading: "Gaithersburg at a glance",
+        paragraphs: [
+          "Gaithersburg is Montgomery County's science city. The National Institute of Standards and Technology (NIST) has its headquarters on Bureau Drive, and AstraZeneca's Gaithersburg campus — one of its six strategic R&D centers, with more than 4,600 professionals — anchors the I-270 biotech corridor. That concentration of federal labs and life-sciences employers makes Gaithersburg one of the busiest corporate chauffeur markets in Maryland.",
+          "Evenings belong to RIO Washingtonian Center, the lakefront dining, shopping, and entertainment district with its AMC cinema, boardwalk, and paddle boats, and to Kentlands Mansion, the historic Georgian mansion that hosts weddings and receptions for up to about 150 guests. Seneca Creek State Park — 6,300 acres along Seneca Creek, with 90-acre Clopper Lake, 50-plus miles of trails, and the Winter Lights festival — is the city's green escape, and the Gaithersburg Marriott Washingtonian Center anchors the lakefront hotel scene."
+        ]
+      },
+      {
+        heading: "Airport transfers from Gaithersburg",
+        paragraphs: [
+          "Gaithersburg reaches all three airports on I-270: Dulles (IAD) is typically 35–50 minutes via the Beltway and the Dulles Toll Road, Reagan National (DCA) 38–60 minutes via the Beltway and the George Washington Parkway, and BWI 46–75 minutes via I-370, the Intercounty Connector (MD-200), and I-95. Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Gaithersburg",
+        paragraphs: [
+          "Gaithersburg charters run from Kentlands Mansion weddings to NIST and AstraZeneca roadshows, RIO Washingtonian Center evenings, and multi-stop days across the I-270 corridor. Sedans and SUVs cover couples and small executive groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Gaithersburg",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 23–26 miles", "33–50 min", "I-270 South → I-495 → Connecticut Ave"],
+          ["Reagan National (DCA)", "About 26–30 miles", "38–60 min", "I-270 South → I-495 South → George Washington Parkway"],
+          ["Dulles International (IAD)", "About 27–33 miles", "35–50 min", "I-270 South → I-495 → VA-267 West (Dulles Toll Road)"],
+          ["Baltimore/Washington (BWI)", "About 39–45 miles", "46–75 min", "I-370 East → MD-200 East (ICC) → I-95 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Gaithersburg to Dulles Airport?",
+        a: "About 27–33 miles, typically 35–50 minutes outside rush hour via I-270 South and the Dulles Toll Road. Weekday mornings on I-270 can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "How far in advance should I book?",
+        a: "As soon as your flights are set — especially around holidays, early-morning departures, and major DC events. Same-day bookings are welcome with at least 1 hour's advance notice; call dispatch at (202) 951-7172 and we will confirm on the spot."
+      }
+    ]
+  },
+  {
+    slug: "germantown-md",
+    city: "Germantown MD",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Germantown is Montgomery County's upcounty hub — home to the U.S. Department of Energy's Germantown campus, BlackRock Center for the Arts, and the Maryland SoccerPlex — and Shine Limos is the Germantown MD limo service its federal teams, performers, and tournament families rely on. Our professional chauffeurs cover the I-270 corridor with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book, with flight tracking and 60 minutes of free airport waiting.",
+    highlights: [
+      "U.S. Department of Energy campus travel",
+      "BlackRock Center for the Arts evenings",
+      "Maryland SoccerPlex tournament & team transport",
+      "Direct Germantown airport transfers with flight tracking"
+    ],
+    landmarks: ["Spark by Hilton Germantown Washington DC North", "BlackRock Center for the Arts", "Maryland SoccerPlex", "U.S. Department of Energy — Germantown Campus", "Montgomery College — Germantown Campus", "Seneca Creek State Park"],
+    seoTitle: "Germantown MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Germantown MD limo and black car service — airport transfers to DCA, IAD & BWI, DOE campus travel, weddings, and group charters with professional chauffeurs.",
+    guideSections: [
+      {
+        heading: "Germantown at a glance",
+        paragraphs: [
+          "Germantown grew up around federal science and suburban scale. The U.S. Department of Energy's Germantown campus — one of the department's two administrative headquarters, at 19901 Germantown Road — is the town's largest employer, and Montgomery College's Germantown Campus, with its Pinkney Innovation Complex for Science and Technology, keeps a steady flow of students, faculty, and visiting researchers moving through town.",
+          "Culture and sport fill the calendar: BlackRock Center for the Arts, a 30,000-plus-square-foot venue with two theaters, two galleries, and an outdoor stage, and the Maryland SoccerPlex in South Germantown Recreational Park, with 24 outdoor fields and a lighted 3,200-seat championship stadium that hosts youth tournaments all year. Seneca Creek State Park borders the town to the south, and the Spark by Hilton Germantown Washington DC North serves the I-270 corridor."
+        ]
+      },
+      {
+        heading: "Airport transfers from Germantown",
+        paragraphs: [
+          "Germantown reaches all three airports down I-270: Dulles (IAD) is typically 36–50 minutes via the Beltway and the Dulles Toll Road, Reagan National (DCA) 40–50 minutes via the Beltway and the George Washington Parkway, and BWI 50–60 minutes via the Intercounty Connector (MD-200) and I-95. Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Germantown",
+        paragraphs: [
+          "Germantown charters cover SoccerPlex tournament weekends — the Executive Sprinter carries whole teams and their gear — DOE campus roadshows, BlackRock evenings, and weddings across upcounty Montgomery. Sedans and SUVs cover couples and small executive groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Germantown",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 26–31 miles", "40–45 min", "I-270 South → I-495 South"],
+          ["Reagan National (DCA)", "About 30–33 miles", "40–50 min", "I-270 South → I-495 South → George Washington Parkway"],
+          ["Dulles International (IAD)", "About 33–37 miles", "36–50 min", "I-270 South → I-495 West → VA-267 West (Dulles Toll Road)"],
+          ["Baltimore/Washington (BWI)", "About 44–50 miles", "50–60 min", "I-270 South → MD-200 East (ICC) → I-95 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Germantown to Dulles Airport?",
+        a: "About 33–37 miles, typically 36–50 minutes outside rush hour via I-270 South and the Dulles Toll Road. Weekday mornings on I-270 can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "Do you provide child car seats?",
+        a: "Yes — a child car seat is available for $20. Mention it when you book so dispatch sends a vehicle with the seat fitted."
+      }
+    ]
+  },
+  {
+    slug: "derwood-md",
+    city: "Derwood MD",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Derwood is a quiet Montgomery County community just north of Rockville, off MD-355 and Redland Road near I-270 — and Shine Limos is the Derwood MD limo service its residents book for airport runs, weddings, and I-270 corridor travel. Our professional chauffeurs serve Derwood's Agricultural History Farm Park and Lake Needwood, and the Rockville and Gaithersburg hotels and venues minutes away, with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
+    highlights: [
+      "Quiet Derwood pickups with Rockville–Gaithersburg reach",
+      "Lake Needwood & farm-park weddings and events",
+      "Direct Derwood airport transfers with flight tracking",
+      "Hourly charters for I-270 corridor roadshows"
+    ],
+    landmarks: ["Agricultural History Farm Park", "Rock Creek Regional Park — Lake Needwood", "Adventist HealthCare Shady Grove Medical Center", "National Institute of Standards and Technology (NIST)", "Hilton Washington DC/Rockville Hotel & Executive Meeting Center", "Kentlands Mansion"],
+    seoTitle: "Derwood MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Derwood MD limo and black car service — airport transfers to DCA, IAD & BWI, weddings, and corporate charters with professional chauffeurs. Fixed fares, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Derwood at a glance",
+        paragraphs: [
+          "Derwood is a small unincorporated community (ZIP 20855) tucked between Rockville and Gaithersburg, and its two best-known places are both parks: Agricultural History Farm Park, a 455-acre Montgomery Parks farm park with a historic farmstead, animals, trails, and events, and Rock Creek Regional Park, whose 75-acre Lake Needwood offers boat rentals, 13 miles of trails, and Needwood Golf Course.",
+          "Everything else Derwood needs is minutes away in the neighboring cities: Adventist HealthCare Shady Grove Medical Center and the Hilton Washington DC/Rockville Hotel & Executive Meeting Center in Rockville, and the National Institute of Standards and Technology (NIST) and Kentlands Mansion in Gaithersburg. There is no hotel inside Derwood itself, so guests usually stay in Rockville or Gaithersburg — and our chauffeurs cover the whole triangle."
+        ]
+      },
+      {
+        heading: "Airport transfers from Derwood",
+        paragraphs: [
+          "Derwood sits right on the I-270 corridor, so all three airports are straightforward: Dulles (IAD) is typically 35–40 minutes via I-270 South and the Dulles Toll Road, Reagan National (DCA) 30–37 minutes via the Beltway and the George Washington Parkway, and BWI about 45–55 minutes via the Intercounty Connector (MD-200) and I-95. Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Derwood",
+        paragraphs: [
+          "Derwood charters run from farm-park weddings and Lake Needwood gatherings to Shady Grove hospital visits and I-270 corridor roadshows. Sedans and SUVs cover couples and small groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Derwood",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 21–22 miles", "35–40 min", "I-270 South → I-495 → Wisconsin Ave / Connecticut Ave"],
+          ["Reagan National (DCA)", "About 23 miles", "30–37 min", "I-270 South → I-495 South → George Washington Parkway"],
+          ["Dulles International (IAD)", "About 30 miles", "35–40 min", "I-270 South → I-495 West → VA-267 West (Dulles Toll Road)"],
+          ["Baltimore/Washington (BWI)", "About 37–40 miles", "45–55 min", "MD-200 East (ICC) → I-95 North → I-195 East"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Derwood to Dulles Airport?",
+        a: "About 30 miles, typically 35–40 minutes outside rush hour via I-270 South and the Dulles Toll Road. Weekday mornings on I-270 can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "How far in advance should I book?",
+        a: "As soon as your flights are set — especially around holidays, early-morning departures, and major DC events. Same-day bookings are welcome with at least 1 hour's advance notice; call dispatch at (202) 951-7172 and we will confirm on the spot."
+      }
+    ]
+  },
+  {
+    slug: "boyds-md",
+    city: "Boyds MD",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Boyds is a small rural community in Montgomery County's Agricultural Reserve, west of I-270 — and Shine Limos is the Boyds MD limo service its farm-wedding couples, distillery visitors, and SoccerPlex families book first. Our professional chauffeurs serve Black Hill Regional Park on Little Seneca Lake, Song Dog Farm Distillery, and the Maryland SoccerPlex with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
+    highlights: [
+      "Agricultural Reserve weddings & farm venues",
+      "Black Hill Regional Park & Little Seneca Lake outings",
+      "Maryland SoccerPlex team & tournament transport",
+      "Direct Boyds airport transfers with flight tracking"
+    ],
+    landmarks: ["Black Hill Regional Park", "Maryland SoccerPlex", "Song Dog Farm Distillery", "Boyds Negro School", "Fairfield by Marriott Inn & Suites Germantown Gaithersburg", "Little Bennett Golf Course"],
+    seoTitle: "Boyds MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Boyds MD limo and black car service — airport transfers to DCA, IAD & BWI, farm weddings, and group charters with professional chauffeurs. Fixed fares, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Boyds at a glance",
+        paragraphs: [
+          "Boyds keeps Montgomery County's rural character. Black Hill Regional Park covers more than 2,000 acres on the 505-acre Little Seneca Lake, with trails, boat rentals, picnic shelters, and a Discovery Center, and Song Dog Farm Distillery — a farm-to-bottle distillery and tasting room on a 29-acre farm — opened in October 2025. The Boyds Negro School, a one-room schoolhouse from 1896, is a Maryland Historic Site restored by the Boyds Historical Society.",
+          "Tournament weekends belong to the Maryland SoccerPlex, the 24-field complex in South Germantown Recreational Park that carries a Boyds mailing address, and golfers head to Little Bennett Golf Course in nearby Clarksburg. There is no hotel in Boyds itself — the nearest is the Fairfield by Marriott Inn & Suites in Germantown, about four miles east — and our chauffeurs cover the whole Boyds–Germantown–Clarksburg triangle."
+        ]
+      },
+      {
+        heading: "Airport transfers from Boyds",
+        paragraphs: [
+          "Boyds reaches the airports via MD-117 east to I-270 South: Dulles (IAD) is typically 45–55 minutes via the Dulles Toll Road, Reagan National (DCA) 45–60 minutes via the Beltway and the George Washington Parkway, and BWI 55–65 minutes via the Beltway and I-95, or the Intercounty Connector (MD-200). Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Boyds",
+        paragraphs: [
+          "Boyds charters run from farm weddings and distillery tastings to SoccerPlex tournament weekends — the Executive Sprinter carries whole teams and their gear — and golf outings at Little Bennett. Sedans and SUVs cover couples and small groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Boyds",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 28–30 miles", "40–50 min", "MD-117 East → I-270 South → I-495"],
+          ["Reagan National (DCA)", "About 31–35 miles", "45–60 min", "MD-117 East → I-270 South → I-495 South → George Washington Parkway"],
+          ["Dulles International (IAD)", "About 38–39 miles", "45–55 min", "MD-117 East → I-270 South → VA-267 West (Dulles Toll Road)"],
+          ["Baltimore/Washington (BWI)", "About 46 miles", "55–65 min", "MD-117 East → I-270 South → I-495 East → I-95 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Boyds to Dulles Airport?",
+        a: "About 38–39 miles, typically 45–55 minutes outside rush hour via MD-117 east to I-270 South and the Dulles Toll Road. Weekday mornings on I-270 can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "Do you provide child car seats?",
+        a: "Yes — a child car seat is available for $20. Mention it when you book so dispatch sends a vehicle with the seat fitted."
+      }
+    ]
+  },
+  {
+    slug: "burtonsville-md",
+    city: "Burtonsville MD",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Burtonsville is a Montgomery County community where US-29 meets MD-198, between Silver Spring and Laurel — and Shine Limos is the Burtonsville MD limo service its families, Johns Hopkins APL travelers, and event guests rely on. Our professional chauffeurs serve Fairland Recreational Park, the Praisner Community Recreation Center, and Burtonsville Town Square with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book.",
+    highlights: [
+      "Fairland Park & community-center event transport",
+      "Johns Hopkins APL & Laurel-area corporate travel",
+      "Direct Burtonsville airport transfers with flight tracking",
+      "Hourly charters for US-29 corridor roadshows"
+    ],
+    landmarks: ["Fairland Recreational Park", "Marilyn J. Praisner Community Recreation Center", "Burtonsville Town Square", "National Capital Trolley Museum", "Johns Hopkins University Applied Physics Laboratory", "Brookside Gardens"],
+    seoTitle: "Burtonsville MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Burtonsville MD limo and black car service — airport transfers to BWI, DCA & IAD, corporate travel, and group charters with professional chauffeurs.",
+    guideSections: [
+      {
+        heading: "Burtonsville at a glance",
+        paragraphs: [
+          "Burtonsville sits at the crossroads of US-29 (Columbia Pike) and MD-198 (Sandy Spring Road) in eastern Montgomery County. Fairland Recreational Park — a 322-acre county park with trails, sports fields, playgrounds, and a mountain-bike skills park — is the community's backyard, and the Marilyn J. Praisner Community Recreation Center hosts fitness, classes, and events. Burtonsville Town Square, anchored by Giant Food, is the local shopping hub.",
+          "The big draws are just beyond town: the National Capital Trolley Museum in Colesville, about five miles away, runs historic streetcars with rides; Johns Hopkins University Applied Physics Laboratory (APL) in Laurel, about four to five miles east, employs more than 8,800 people; and Brookside Gardens in Wheaton/Silver Spring, about seven to eight miles southwest, is a 54-acre public botanical garden. Burtonsville has no hotel of its own — guests usually stay in Silver Spring (White Oak) or Laurel, both minutes away."
+        ]
+      },
+      {
+        heading: "Airport transfers from Burtonsville",
+        paragraphs: [
+          "Burtonsville is the closest town in this batch to BWI: the airport is typically 25–40 minutes via the Intercounty Connector (MD-200) and I-95, while Reagan National (DCA) is 35–50 minutes via US-29 and the Beltway, and Dulles (IAD) 45–60 minutes via the Intercounty Connector, I-270 South, and the Dulles Toll Road. Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Burtonsville",
+        paragraphs: [
+          "Burtonsville charters run from APL roadshows and Fairland Park tournaments — the Executive Sprinter carries whole teams — to Trolley Museum outings, Brookside Gardens visits, and weddings in nearby Laurel and Silver Spring. Sedans and SUVs cover couples and small groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Burtonsville",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 17–18 miles", "30–35 min", "US-29 South → I-495"],
+          ["Reagan National (DCA)", "About 21–24 miles", "35–50 min", "US-29 South → I-495 → I-395 / George Washington Parkway"],
+          ["Dulles International (IAD)", "About 32–40 miles", "45–60 min", "MD-200 West (ICC) → I-270 South → VA-267 West (Dulles Toll Road)"],
+          ["Baltimore/Washington (BWI)", "About 20–25 miles", "25–40 min", "MD-200 East (ICC) → I-95 North → MD-295 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Burtonsville to Dulles Airport?",
+        a: "About 32–40 miles, typically 45–60 minutes outside rush hour via the Intercounty Connector (MD-200) and I-270 South, then the Dulles Toll Road. Weekday mornings can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "How far in advance should I book?",
+        a: "As soon as your flights are set — especially around holidays, early-morning departures, and major DC events. Same-day bookings are welcome with at least 1 hour's advance notice; call dispatch at (202) 951-7172 and we will confirm on the spot."
+      }
+    ]
+  },
+  {
+    slug: "laurel-md",
+    city: "Laurel MD",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Laurel sits between Washington and Baltimore on the Baltimore–Washington Parkway — and Shine Limos is the Laurel MD limo service its Johns Hopkins APL teams, wedding parties, and race-day guests book first. Our professional chauffeurs serve Montpelier Mansion, Laurel Park, and the DoubleTree by Hilton with luxury black car service, airport transfers, and hourly charters, every ride fixed-priced before you book, with flight tracking and 60 minutes of free airport waiting.",
+    highlights: [
+      "Johns Hopkins APL corporate travel",
+      "Laurel Park & Montpelier Mansion event chauffeurs",
+      "Closest limo service to BWI from the DC side",
+      "Direct Laurel airport transfers with flight tracking"
+    ],
+    landmarks: ["Laurel Park", "Montpelier Mansion", "Johns Hopkins University Applied Physics Laboratory", "DoubleTree by Hilton Hotel Laurel", "Patuxent Research Refuge — National Wildlife Visitor Center", "Laurel Museum"],
+    seoTitle: "Laurel MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Laurel MD limo and black car service — BWI in 20–30 minutes, plus DCA and IAD transfers, APL corporate travel, and weddings with professional chauffeurs.",
+    guideSections: [
+      {
+        heading: "Laurel at a glance",
+        paragraphs: [
+          "Laurel is the Parkway city: halfway between Washington and Baltimore, built on the Baltimore–Washington Parkway and the MARC line. Its anchor employer is the Johns Hopkins University Applied Physics Laboratory (APL), a Navy-sponsored research center with more than 8,800 employees on Johns Hopkins Road, and its grandest address is Montpelier Mansion, a Georgian plantation house from about 1781–1785 and a National Historic Landmark that hosts weddings and events on 70 acres.",
+          "Laurel Park is Maryland thoroughbred racing's historic home — the track opened in 1911 — and the DoubleTree by Hilton Hotel Laurel, with 208 rooms and meeting space for up to 300, anchors the I-95 corridor hotel scene. The Patuxent Research Refuge's National Wildlife Visitor Center opens 12,841 acres of trails, lakes, and exhibits, and the Laurel Museum, in an 1840s mill house on Main Street, tells the city's story."
+        ]
+      },
+      {
+        heading: "Airport transfers from Laurel",
+        paragraphs: [
+          "Laurel is the closest town in this batch to BWI: the airport is typically 20–30 minutes via the Baltimore–Washington Parkway (MD-295) North, while Reagan National (DCA) is 35–50 minutes via the Parkway and the Beltway, and Dulles (IAD) 45–60 minutes via I-95 South, the Beltway, and the Dulles Access Road. Your chauffeur tracks your flight in real time and adjusts automatically if you are delayed, at no extra charge, and every airport pickup includes 60 minutes of complimentary waiting counted from your flight's actual arrival.",
+          "Meet & greet inside the terminal — your chauffeur waiting with a name sign and helping with luggage — is available for $20. Your exact fare is quoted instantly before you book and fixed when you book, so traffic never changes what you pay. Shine Limos has no office or counter inside any airport; your chauffeur meets you at the terminal as arranged with dispatch. Book online, call (202) 951-7172, or email booking@shinelimos.com — your card is charged 24 hours before pickup, and cancellation is free up to 24 hours before pickup."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Laurel",
+        paragraphs: [
+          "Laurel charters run from Montpelier Mansion weddings and Laurel Park events to APL roadshows, DoubleTree conferences, and Patuxent Research Refuge outings. Sedans and SUVs cover couples and small groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Laurel",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 20 miles", "27–35 min", "MD-295 South (BW Parkway) → I-495"],
+          ["Reagan National (DCA)", "About 24–27 miles", "35–50 min", "MD-295 South (BW Parkway) → I-495 → I-395 / George Washington Parkway"],
+          ["Dulles International (IAD)", "About 38–45 miles", "45–60 min", "I-95 South → I-495 West → Dulles Access Road"],
+          ["Baltimore/Washington (BWI)", "About 14–15 miles", "20–30 min", "MD-295 North (BW Parkway)"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Laurel to Dulles Airport?",
+        a: "About 38–45 miles, typically 45–60 minutes outside rush hour via I-95 South, the Capital Beltway, and the Dulles Access Road. Weekday mornings can add 20–40 minutes, so we plan your pickup with that in mind. Your fare is fixed when you book — traffic does not change what you pay."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included at the airport?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      },
+      {
+        q: "Do you provide child car seats?",
+        a: "Yes — a child car seat is available for $20. Mention it when you book so dispatch sends a vehicle with the seat fitted."
+      }
+    ]
+  },
+  {
+    slug: "columbia-md",
+    city: "Columbia MD",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Columbia is Howard County's planned community, sitting between Baltimore and Washington, DC — and Shine Limos is its local limo and black car service. Our professional chauffeurs run airport transfers to BWI, Reagan National and Dulles, plus hourly charters for concerts, weddings and corporate travel across Town Center and the Route 29 corridor.",
+    highlights: [
+      "BWI just 15 miles away — 20–30 minutes",
+      "Concert nights at Merriweather Post Pavilion",
+      "Corporate & hotel pickups across Town Center",
+      "24/7 dispatch for early flights & late arrivals"
+    ],
+    landmarks: ["Merriweather Post Pavilion", "The Mall in Columbia", "Merriweather Lakehouse", "Lake Kittamaqundi", "DoubleTree by Hilton Columbia", "Toby's Dinner Theatre"],
+    seoTitle: "Columbia MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Columbia MD limo and black car service — airport transfers to BWI, DCA and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "Columbia MD at a glance",
+        paragraphs: [
+          "Columbia is a planned community built in the 1960s in Howard County, halfway between Baltimore and Washington, DC. Its Town Center gathers the area's hotels, restaurants and offices around Lake Kittamaqundi, with Merriweather Post Pavilion — one of the region's best-known outdoor concert venues — drawing crowds all summer. Corporate campuses line the Route 29 and I-95 corridor, and the Mall in Columbia anchors shopping for the whole county.",
+          "Our chauffeurs know Columbia's villages, hotels and office parks by name, from the Merriweather Lakehouse on the lake to the DoubleTree and the hotels along Little Patuxent Parkway. Whether you are heading to a concert, a wedding, a client meeting or the airport, your car arrives early, your chauffeur handles the bags, and your fare is fixed before you book."
+        ]
+      },
+      {
+        heading: "Airport transfers from Columbia MD",
+        paragraphs: [
+          "BWI is Columbia's home airport — about 15 miles away, typically 20–30 minutes via MD-175 and I-95. Reagan National is about 37 miles, usually 45–60 minutes down I-95 and the Beltway, and Dulles is about 48 miles, typically 55–65 minutes. Your chauffeur tracks your flight in real time, so an early arrival or a delay changes nothing on your end.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Columbia MD",
+        paragraphs: [
+          "Book a chauffeur by the hour for concert nights at Merriweather Post Pavilion, weddings at Town Center hotels, and corporate roadshows across Howard County. Hourly charters start at 2 hours, and an Executive Sprinter or party bus carries larger groups in one vehicle. Your chauffeur stays with you between stops, so nobody waits for a rideshare at the end of the night.",
+          "Tell us your plan when you book — venues, times, and headcount — and we will match the vehicle to the day. Sedans suit couples and solo travelers; the Luxury SUV and Mercedes S-Class suit executives; the Sprinter suits wedding parties and teams."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Columbia MD",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 31 miles", "45–55 min", "I-95 South → MD-295 South"],
+          ["Reagan National (DCA)", "About 37 miles", "45–60 min", "I-95 South → I-495 South → MD-295 South"],
+          ["Dulles International (IAD)", "About 48 miles", "55–65 min", "I-95 South → I-495 West → VA-267 West"],
+          ["Baltimore/Washington (BWI)", "About 15 miles", "20–30 min", "MD-175 East → I-95 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Columbia to BWI Airport?",
+        a: "About 15 miles — typically 20–30 minutes via MD-175 and I-95 outside rush hour. BWI is the closest of the three major airports to Columbia; Reagan National is about 37 miles (45–60 minutes) and Dulles is about 48 miles (55–65 minutes)."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      },
+      {
+        q: "Do you provide child seats?",
+        a: "Yes — a child seat is available for $20. Mention it when you book so your chauffeur brings the right seat."
+      }
+    ]
+  },
+  {
+    slug: "greenbelt-md",
+    city: "Greenbelt MD",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Greenbelt is Prince George's County's planned community and the home of NASA's Goddard Space Flight Center — and Shine Limos is its local limo and black car service. Our professional chauffeurs run airport transfers to Reagan National, BWI and Dulles, plus hourly charters for NASA visitors, federal contractors and families across Greenbelt and the Baltimore–Washington Parkway corridor.",
+    highlights: [
+      "NASA Goddard & federal contractor travel",
+      "DCA 17 miles away — 30–45 minutes",
+      "Greenbelt Metro station pickups",
+      "24/7 dispatch for early flights & late arrivals"
+    ],
+    landmarks: ["NASA Goddard Space Flight Center", "Greenbelt Park", "Greenbelt Metro station", "Hilton Garden Inn Washington DC/Greenbelt", "Holiday Inn Washington DC–Greenbelt", "Beltway Plaza Mall"],
+    seoTitle: "Greenbelt MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Greenbelt MD limo and black car service — airport transfers to DCA, BWI and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "Greenbelt MD at a glance",
+        paragraphs: [
+          "Greenbelt is one of America's first planned communities, built in the 1930s between Washington and Baltimore, and it still feels like it: garden apartments, wooded trails and a historic town center around Roosevelt Center. Its anchor is NASA's Goddard Space Flight Center, whose scientists, engineers and visiting researchers keep a steady flow of business travel through the city — along with the federal contractors and offices along the Baltimore–Washington Parkway.",
+          "Greenbelt Park, a wooded national park on the city's edge, and the Greenbelt Metro station on the Green Line put downtown DC within easy reach, while hotels like the Hilton Garden Inn and the Holiday Inn Washington DC–Greenbelt host visitors year-round. Our chauffeurs cover the whole city — Goddard, the Metro station, the hotels on Greenbelt Road and the neighborhoods off the Parkway."
+        ]
+      },
+      {
+        heading: "Airport transfers from Greenbelt MD",
+        paragraphs: [
+          "Reagan National is Greenbelt's closest airport — about 17 miles, typically 30–45 minutes down the Baltimore–Washington Parkway. BWI is about 21 miles north, usually 25–35 minutes, and Dulles is about 38 miles west, typically 45–60 minutes across the Beltway. Your chauffeur tracks your flight in real time, so delays and early arrivals are handled before you land.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Greenbelt MD",
+        paragraphs: [
+          "Book a chauffeur by the hour for NASA and contractor visits, university events at the nearby University of Maryland, weddings and family celebrations. Hourly charters start at 2 hours, and an Executive Sprinter carries teams and larger groups in one vehicle. Your chauffeur stays with you between stops, so a multi-stop day runs on your schedule, not a rideshare's."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Greenbelt MD",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 13 miles", "25–35 min", "MD-295 South → US-50 West"],
+          ["Reagan National (DCA)", "About 17 miles", "30–45 min", "MD-295 South → I-295 South"],
+          ["Dulles International (IAD)", "About 38 miles", "45–60 min", "I-495 West → VA-267 West"],
+          ["Baltimore/Washington (BWI)", "About 21 miles", "25–35 min", "MD-295 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Greenbelt to Reagan National Airport?",
+        a: "About 17 miles — typically 30–45 minutes via the Baltimore–Washington Parkway outside rush hour. BWI is about 21 miles (25–35 minutes) and Dulles is about 38 miles (45–60 minutes)."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      },
+      {
+        q: "Do you provide child seats?",
+        a: "Yes — a child seat is available for $20. Mention it when you book so your chauffeur brings the right seat."
+      }
+    ]
+  },
+  {
+    slug: "adelphi-md",
+    city: "Adelphi MD",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Adelphi is Prince George's County's quiet academic community — home to the University of Maryland Global Campus and the Army Research Laboratory's Adelphi Laboratory Center, minutes from the University of Maryland in College Park. Shine Limos is its local limo and black car service, with professional chauffeurs for airport transfers to DCA, BWI and Dulles, and hourly charters for campus and federal travel.",
+    highlights: [
+      "University of Maryland Global Campus pickups",
+      "Adelphi Laboratory Center & federal travel",
+      "Minutes from UMD College Park",
+      "DCA 14 miles away — 25–35 minutes"
+    ],
+    landmarks: ["University of Maryland Global Campus", "Adelphi Laboratory Center (Army Research Laboratory)", "National Archives at College Park", "U.S. Food and Drug Administration headquarters", "University of Maryland (College Park)", "College Park Marriott Hotel & Conference Center"],
+    seoTitle: "Adelphi MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Adelphi MD limo and black car service — airport transfers to DCA, BWI and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "Adelphi MD at a glance",
+        paragraphs: [
+          "Adelphi is a quiet, mostly residential community in Prince George's County, just northeast of Washington, DC — and one of the most academic corners of the metro. It is home to the University of Maryland Global Campus, headquartered at 3501 University Boulevard East, and to the Adelphi Laboratory Center, the Army Research Laboratory's campus on Powder Mill Road. The National Archives at College Park and the Food and Drug Administration headquarters sit just next door.",
+          "The University of Maryland's main campus in College Park is minutes away, so Adelphi sees a steady flow of visiting scholars, conference guests and families on campus business. Our chauffeurs cover Adelphi's neighborhoods, the UMGC campus, the laboratory center and the hotels along University Boulevard and in College Park — with downtown DC about 10 miles away."
+        ]
+      },
+      {
+        heading: "Airport transfers from Adelphi MD",
+        paragraphs: [
+          "Reagan National is Adelphi's closest airport — about 14 miles, typically 25–35 minutes via University Boulevard and the Beltway. BWI is about 27 miles north, usually 30–40 minutes up the Baltimore–Washington Parkway, and Dulles is about 34 miles west, typically 45–60 minutes across the Beltway. Your chauffeur tracks your flight in real time, so delays and early arrivals are handled before you land.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Adelphi MD",
+        paragraphs: [
+          "Book a chauffeur by the hour for campus visits, graduations and conferences at UMGC and the University of Maryland, meetings at the Adelphi Laboratory Center, and evenings in downtown DC or Silver Spring. Hourly charters start at 2 hours, and an Executive Sprinter carries visiting teams and larger groups in one vehicle. Your chauffeur stays with you between stops, so a full day of meetings runs on your schedule."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Adelphi MD",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 10 miles", "20–35 min", "MD-650 South → US-50 West"],
+          ["Reagan National (DCA)", "About 14 miles", "25–35 min", "University Blvd East → I-495 South → I-395 South"],
+          ["Dulles International (IAD)", "About 34 miles", "45–60 min", "I-495 West → VA-267 West"],
+          ["Baltimore/Washington (BWI)", "About 27 miles", "30–40 min", "MD-295 North → I-195 West"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Adelphi to Reagan National Airport?",
+        a: "About 14 miles — typically 25–35 minutes via University Boulevard and the Beltway outside rush hour. BWI is about 27 miles (30–40 minutes) and Dulles is about 34 miles (45–60 minutes)."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      },
+      {
+        q: "Do you provide child seats?",
+        a: "Yes — a child seat is available for $20. Mention it when you book so your chauffeur brings the right seat."
+      }
+    ]
+  },
+  {
+    slug: "college-park-md",
+    city: "College Park MD",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "College Park is Maryland's college town — home to the University of Maryland, the state's flagship university — and Shine Limos is its local limo and black car service. Our professional chauffeurs run airport transfers to Reagan National, BWI and Dulles, plus hourly charters for game days, graduations, recruiting visits and campus events.",
+    highlights: [
+      "University of Maryland campus pickups",
+      "Game days at Xfinity Center & SECU Stadium",
+      "The Hotel at UMD & College Park Marriott",
+      "DCA 14 miles away — 25–45 minutes"
+    ],
+    landmarks: ["University of Maryland", "Xfinity Center", "The Hotel at the University of Maryland", "College Park Airport", "College Park Aviation Museum", "Clarice Smith Performing Arts Center"],
+    seoTitle: "College Park MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "College Park MD limo and black car service — airport transfers to DCA, BWI and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "College Park MD at a glance",
+        paragraphs: [
+          "College Park is built around the University of Maryland, the state's flagship public research university and the largest university in Maryland. On game days, the Xfinity Center and SECU Stadium fill with Terrapins fans; the rest of the year, the campus draws visiting scholars, recruiters, families and conference guests. The Clarice Smith Performing Arts Center hosts concerts, theatre and dance year-round, and College Park Airport — the world's oldest continually operating airport — sits beside its own aviation museum.",
+          "The Hotel at the University of Maryland and the College Park Marriott Hotel & Conference Center anchor the city's hotels, and the Discovery District research park is bringing more offices and labs to Route 1. Our chauffeurs know the campus, the hotels and the Metro station by heart — and downtown DC is only about 9 miles away."
+        ]
+      },
+      {
+        heading: "Airport transfers from College Park MD",
+        paragraphs: [
+          "Reagan National is College Park's closest airport — about 14 miles, typically 25–45 minutes down the Baltimore–Washington Parkway. BWI is about 25 miles north, usually 35–45 minutes, and Dulles is about 36 miles west, typically 45–60 minutes across the Beltway. Your chauffeur tracks your flight in real time, so delays and early arrivals are handled before you land.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in College Park MD",
+        paragraphs: [
+          "Book a chauffeur by the hour for graduations, move-in weekends, recruiting visits and campus tours — the days when parking near the university is hardest and a car waiting at the curb matters most. Hourly charters start at 2 hours, and an Executive Sprinter carries teams, families and wedding parties in one vehicle. Your chauffeur stays with you between stops, from the stadium to dinner on Route 1 and back to the hotel."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from College Park MD",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 9 miles", "20–30 min", "US-1 South → MD-295 South"],
+          ["Reagan National (DCA)", "About 14 miles", "25–45 min", "MD-295 South → I-295 South"],
+          ["Dulles International (IAD)", "About 36 miles", "45–60 min", "I-495 West → VA-267 West"],
+          ["Baltimore/Washington (BWI)", "About 25 miles", "35–45 min", "MD-295 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from College Park to Reagan National Airport?",
+        a: "About 14 miles — typically 25–45 minutes via the Baltimore–Washington Parkway outside rush hour. BWI is about 25 miles (35–45 minutes) and Dulles is about 36 miles (45–60 minutes)."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      },
+      {
+        q: "Do you provide child seats?",
+        a: "Yes — a child seat is available for $20. Mention it when you book so your chauffeur brings the right seat."
+      }
+    ]
+  },
+  {
+    slug: "baltimore-md",
+    city: "Baltimore MD",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Baltimore is Maryland's port city — the Inner Harbor, the National Aquarium, two stadiums and a world-class hospital cluster — and Shine Limos is its black car service for the whole metro. Our professional chauffeurs run airport transfers to BWI, Reagan National and Dulles, plus hourly charters for conventions, games, weddings and corporate travel.",
+    highlights: [
+      "BWI is the closest airport — 10 miles, 15–25 minutes",
+      "Inner Harbor, stadiums & convention center",
+      "Johns Hopkins Hospital & medical travel",
+      "24/7 dispatch for early flights & late arrivals"
+    ],
+    landmarks: ["Inner Harbor", "National Aquarium", "Oriole Park at Camden Yards", "M&T Bank Stadium", "The Johns Hopkins Hospital", "Baltimore Convention Center"],
+    seoTitle: "Baltimore MD Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Baltimore MD limo and black car service — airport transfers to BWI, DCA and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "Baltimore MD at a glance",
+        paragraphs: [
+          "Baltimore is Maryland's largest city and one of the East Coast's great port towns, built around the Inner Harbor — home to the National Aquarium, the Maryland Science Center and a waterfront of restaurants and hotels. Oriole Park at Camden Yards and M&T Bank Stadium anchor its sports calendar, and the Baltimore Convention Center draws meetings and trade shows year-round. The Johns Hopkins Hospital and the city's medical campus bring patients and visiting clinicians from around the world.",
+          "Beyond downtown, Baltimore is a city of distinct neighborhoods — Fells Point, Mount Vernon, Canton, Federal Hill — each with its own hotels, restaurants and venues. Our chauffeurs serve the whole metro, from Inner Harbor hotels to weddings in the county and corporate travel to the business district, with downtown DC about 40 miles down the Baltimore–Washington Parkway."
+        ]
+      },
+      {
+        heading: "Airport transfers from Baltimore MD",
+        paragraphs: [
+          "BWI is Baltimore's hometown airport — about 10 miles, typically 15–25 minutes — and the closest airport to the city. Reagan National is about 43 miles southwest, usually 50–75 minutes, and Dulles is about 61 miles west, typically 1 hour 10 minutes to 1 hour 30 minutes. Your chauffeur tracks your flight in real time, so delays and early arrivals are handled before you land.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Baltimore MD",
+        paragraphs: [
+          "Book a chauffeur by the hour for conventions at the Baltimore Convention Center, weddings across the city and county, Orioles and Ravens game days, and evenings in Fells Point and the Inner Harbor. Hourly charters start at 2 hours, and an Executive Sprinter or party bus carries wedding parties, convention groups and bachelor weekends in one vehicle. Your chauffeur stays with you between stops, so the whole evening runs on your schedule."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Baltimore MD",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 40 miles", "55–75 min", "MD-295 South → US-50 West"],
+          ["Reagan National (DCA)", "About 43 miles", "50–75 min", "I-95 South → MD-295 South"],
+          ["Dulles International (IAD)", "About 61 miles", "1 hr 10 min–1 hr 30 min", "I-95 South → I-495 West → VA-267 West"],
+          ["Baltimore/Washington (BWI) — closest airport", "About 10 miles", "15–25 min", "MD-295 South → I-195 West"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Baltimore to BWI Airport?",
+        a: "About 10 miles — typically 15–25 minutes. BWI is Baltimore's closest airport. Reagan National is about 43 miles (50–75 minutes) and Dulles is about 61 miles (1 hour 10 minutes to 1 hour 30 minutes)."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      },
+      {
+        q: "Do you provide child seats?",
+        a: "Yes — a child seat is available for $20. Mention it when you book so your chauffeur brings the right seat."
+      }
+    ]
+  },
+  {
+    slug: "fort-belvoir-va",
+    city: "Fort Belvoir VA",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Fort Belvoir is a U.S. Army installation on the Potomac in Fairfax County, about 20 miles south of Washington, DC — home to the Defense Logistics Agency, the Defense Acquisition University and the National Museum of the United States Army. Shine Limos serves pickups at and around the base as a limo and black car service, with professional chauffeurs for airport transfers and hourly charters.",
+    highlights: [
+      "Pickups at & around the base",
+      "National Museum of the U.S. Army",
+      "DCA 18 miles away — 25–35 minutes",
+      "Official travel & visiting families"
+    ],
+    landmarks: ["National Museum of the United States Army", "Fort Belvoir Officers' Club", "Alexander T. Augusta Military Medical Center", "Defense Logistics Agency headquarters", "Defense Acquisition University", "Fort Belvoir Golf Club"],
+    seoTitle: "Fort Belvoir VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Fort Belvoir VA limo and black car service — airport transfers to DCA, IAD and BWI with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "Fort Belvoir VA at a glance",
+        paragraphs: [
+          "Fort Belvoir is an 8,656-acre U.S. Army installation on the Potomac River, about 20 miles south of downtown Washington, DC — the largest employer in Fairfax County. It is home to the Defense Logistics Agency, the National Geospatial-Intelligence Agency, the Defense Threat Reduction Agency, U.S. Army Intelligence and Security Command, and the Defense Acquisition University. The National Museum of the United States Army, which opened in November 2020, sits just outside the main gate and draws visitors from across the country.",
+          "The base also serves military families, retirees and civilian employees — the Alexander T. Augusta Military Medical Center, the Fort Belvoir Officers' Club and the Fort Belvoir Golf Club are all on post. Our chauffeurs pick up at and around the base for official travel, museum visits, family occasions and airport runs — for the 20-minute drive up the George Washington Parkway into DC, or a quiet evening in Old Town Alexandria."
+        ]
+      },
+      {
+        heading: "Airport transfers from Fort Belvoir VA",
+        paragraphs: [
+          "Reagan National is Fort Belvoir's closest airport — about 18 miles, typically 25–35 minutes up the George Washington Parkway. Dulles is about 33 miles northwest, usually 45–60 minutes around the Beltway, and BWI is about 48 miles north, typically 1 hour to 1 hour 15 minutes. Your chauffeur tracks your flight in real time, so delays and early arrivals are handled before you land.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Fort Belvoir VA",
+        paragraphs: [
+          "Book a chauffeur by the hour for official visits and meetings on and around the base, family gatherings and ceremonies, and trips into Washington, DC or Old Town Alexandria. Hourly charters start at 2 hours, and an Executive Sprinter carries visiting teams and larger groups in one vehicle. Your chauffeur stays with you between stops, so a full day of meetings and appointments runs on your schedule."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Fort Belvoir VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 20 miles", "30–40 min", "I-95 North → I-395 North"],
+          ["Reagan National (DCA)", "About 18 miles", "25–35 min", "GW Parkway North"],
+          ["Dulles International (IAD)", "About 33 miles", "45–60 min", "I-495 North → VA-267 West"],
+          ["Baltimore/Washington (BWI)", "About 48 miles", "1 hr–1 hr 15 min", "I-495 North → I-95 North → I-195 East"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Fort Belvoir to Reagan National Airport?",
+        a: "About 18 miles — typically 25–35 minutes up the George Washington Parkway outside rush hour. Dulles is about 33 miles (45–60 minutes) and BWI is about 48 miles (1 hour to 1 hour 15 minutes)."
+      },
+      {
+        q: "Can Shine Limos pick me up on Fort Belvoir?",
+        a: "Yes — we serve pickups at and around the base. Share your gate and arrival details when you book, and arrange your own visitor access with the base in advance. Your chauffeur will meet you at the gate you name. Shine Limos has no military affiliation and no special base-access privileges."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      }
+    ]
+  },
+  {
+    slug: "mount-vernon-va",
+    city: "Mount Vernon VA",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Mount Vernon is one of America's most visited historic places — George Washington's home on the Potomac, just south of Alexandria — and Shine Limos is its limo and black car service. Our professional chauffeurs run airport transfers to Reagan National, Dulles and BWI, plus hourly charters for estate visits, weddings and day trips from Washington, DC.",
+    highlights: [
+      "George Washington's Mount Vernon estate",
+      "Day trips from DC & Old Town Alexandria",
+      "Weddings at Woodlawn & River Farm",
+      "DCA 18 miles away — 30–40 minutes"
+    ],
+    landmarks: ["George Washington's Mount Vernon", "Woodlawn & Pope-Leighey House", "River Farm", "Fort Hunt Park", "Mount Vernon Country Club", "George Washington's Gristmill & Distillery"],
+    seoTitle: "Mount Vernon VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Mount Vernon VA limo and black car service — airport transfers to DCA, IAD and BWI with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    guideSections: [
+      {
+        heading: "Mount Vernon VA at a glance",
+        paragraphs: [
+          "Mount Vernon is the historic district along the Potomac in Fairfax County, anchored by George Washington's Mount Vernon — the estate, gardens and museum that draw visitors from around the world, most spending 3–5 hours on the grounds. Nearby, Woodlawn & Pope-Leighey House pairs an 1805 mansion with a Frank Lloyd Wright home, and River Farm — headquarters of the American Horticultural Society — opens its gardens to the public. Fort Hunt Park offers picnic groves and river views along the Mount Vernon Trail.",
+          "The neighborhood itself is quiet and residential, a short drive from Old Town Alexandria and about 15 miles south of downtown DC. Our chauffeurs serve estate visitors, wedding guests at Woodlawn and River Farm, members at the Mount Vernon Country Club, and families staying in the area — with the George Washington Parkway running the whole scenic length of the district."
+        ]
+      },
+      {
+        heading: "Airport transfers from Mount Vernon VA",
+        paragraphs: [
+          "Reagan National is Mount Vernon's closest airport — about 18 miles, typically 30–40 minutes up the George Washington Parkway. Dulles is about 34 miles northwest, usually 45–60 minutes, and BWI is about 45 miles north, typically 1 hour to 1 hour 15 minutes. Your chauffeur tracks your flight in real time, so delays and early arrivals are handled before you land.",
+          "Every airport pickup includes 60 minutes of free waiting from your actual arrival, then $1 per minute after that. Add a meet & greet for $20 and your chauffeur will be waiting inside the terminal with a name sign. Your exact fare is quoted instantly when you book — fixed pricing, no surge, and no change for traffic."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Mount Vernon VA",
+        paragraphs: [
+          "Book a chauffeur by the hour for a full day at the estate — most visitors spend 3–5 hours at Mount Vernon, so a 4–6 hour charter covers the estate, lunch in Old Town Alexandria and the drive back. Hourly charters start at 2 hours, and an Executive Sprinter carries families and wedding parties in one vehicle. Your chauffeur stays with you between stops, so the day runs on your schedule, not a tour bus's."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Mount Vernon VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 15 miles", "30–45 min", "GW Parkway North"],
+          ["Reagan National (DCA)", "About 18 miles", "30–40 min", "GW Parkway North"],
+          ["Dulles International (IAD)", "About 34 miles", "45–60 min", "GW Parkway North → I-495 West → VA-267 West"],
+          ["Baltimore/Washington (BWI)", "About 45 miles", "1 hr–1 hr 15 min", "GW Parkway North → I-495 North → I-95 North → I-195 East"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Mount Vernon to Reagan National Airport?",
+        a: "About 18 miles — typically 30–40 minutes up the George Washington Parkway outside rush hour. Dulles is about 34 miles (45–60 minutes) and BWI is about 45 miles (1 hour to 1 hour 15 minutes)."
+      },
+      {
+        q: "Can I book a car for a day trip to Mount Vernon from DC?",
+        a: "Yes — book an hourly charter, which starts at 2 hours. Most visitors spend 3–5 hours at the estate, so a 4–6 hour charter covers the estate, lunch in Old Town Alexandria and the drive back. Your chauffeur stays with you between stops."
+      },
+      {
+        q: "What happens if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delay costs you nothing extra. Just share your flight number when you book, and we follow your actual arrival."
+      },
+      {
+        q: "How long will my chauffeur wait at the airport?",
+        a: "Airport pickups include 60 minutes of free waiting from your actual arrival. After that, waiting is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "You can cancel or change free of charge up to 24 hours before pickup. Your card is charged 24 hours before pickup. To change a booking, call (202) 951-7172 or email booking@shinelimos.com."
+      }
+    ]
+  },
+  {
+    slug: "leesburg-va",
+    city: "Leesburg VA",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Leesburg is the county seat of Loudoun County and the gateway to Virginia wine country — and Shine Limos serves it daily. We provide chauffeured Leesburg limo service for airport transfers, winery tours, weddings, and corporate travel across Loudoun County. Book a Leesburg limo or black car and your chauffeur handles the driving while you enjoy the ride.",
+    highlights: [
+      "Dulles (IAD) only 20–25 minutes away",
+      "Winery tour specialists across Loudoun County",
+      "Weddings at Morven Park, Lansdowne & local wineries",
+      "Fixed fares quoted instantly before you book"
+    ],
+    landmarks: ["Historic Downtown Leesburg", "Morven Park", "Stone Tower Winery", "Tarara Winery", "Leesburg Premium Outlets", "Lansdowne Resort"],
+    seoTitle: "Leesburg VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Chauffeured Leesburg VA limo and black car service — airport transfers to Dulles (IAD), Reagan National (DCA) and BWI, winery tours, weddings and corporate travel. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Leesburg VA at a glance",
+        paragraphs: [
+          "Leesburg is the county seat of Loudoun County and one of the few Northern Virginia towns with a real walkable old town: brick sidewalks, a 19th-century courthouse, and King Street lined with independent shops and restaurants. Lansdowne Resort and the Village at Leesburg draw conferences, weddings, and weekend visitors, while Leesburg Premium Outlets brings shoppers from across the region.",
+          "Leesburg is also the gateway to Virginia wine country, with some of Loudoun County's best-known wineries — Stone Tower and Tarara among them — a short drive from downtown. There is no Metro in town; the nearest Silver Line station is in Ashburn, about 15 minutes east, and Leesburg Executive Airport sits in town for private aviation."
+        ]
+      },
+      {
+        heading: "Airport transfers from Leesburg VA",
+        paragraphs: [
+          "Dulles (IAD) is the closest airport to Leesburg by far — about 16 miles, usually 20–25 minutes via the Dulles Greenway (VA-267). Reagan National (DCA) is about 38 miles and typically 50–70 minutes, and Baltimore/Washington (BWI) is about 65 miles at 75–90 minutes. Your exact fare is quoted instantly when you book, with fixed pricing — traffic never changes what you pay.",
+          "Every airport pickup includes real-time flight tracking and 60 minutes of complimentary waiting from your flight's actual arrival, so a delayed landing costs you nothing extra. Meet & greet inside the terminal — your chauffeur waiting with a name sign — is available for $20. Tell us your flight number when you book and dispatch handles the rest."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Leesburg VA",
+        paragraphs: [
+          "Leesburg is built for chauffeured days out. Book an hourly charter for a winery tour across Loudoun County — your chauffeur drives, waits at each tasting room, and gets everyone home safely — or for a wedding at Morven Park, Lansdowne Resort, or one of the local wineries. For groups, the Executive Sprinter carries the whole party together.",
+          "Corporate groups use hourly charters for conferences at Lansdowne Resort and multi-stop days between downtown Leesburg, the outlets, and the wineries. Charters start at 2 hours, and your chauffeur stays with you between stops, so the day runs on your schedule, not a rideshare queue."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Leesburg VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 38 miles", "50–60 min", "Dulles Greenway (VA-267) → I-66 East"],
+          ["Reagan National (DCA)", "About 38 miles", "50–70 min", "Dulles Greenway (VA-267) → I-66 East"],
+          ["Dulles International (IAD)", "About 16 miles", "20–25 min", "Dulles Greenway (VA-267) East"],
+          ["Baltimore/Washington (BWI)", "About 65 miles", "75–90 min", "Dulles Greenway → I-495 → I-95 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Leesburg to Dulles Airport?",
+        a: "About 16 miles, usually 20–25 minutes via the Dulles Greenway (VA-267). It is the closest airport to Leesburg by far — Reagan National (DCA) is about 38 miles and 50–70 minutes, and BWI is about 65 miles and 75–90 minutes. Leave extra time on fall weekends, when wine-country traffic adds to Route 7 and the Leesburg Bypass."
+      },
+      {
+        q: "Do you offer winery tours in Leesburg?",
+        a: "Yes — hourly charters are ideal for Loudoun wine country. Your chauffeur drives between tasting rooms like Stone Tower and Tarara, waits while you taste, and gets everyone home safely. Book the Executive Sprinter for groups so the whole party rides together, and tell dispatch which wineries are on your list when you book."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      }
+    ]
+  },
+  {
+    slug: "ashburn-va",
+    city: "Ashburn VA",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Ashburn is the Data Center Capital of the World — home to Amazon Web Services, Google, and Verizon campuses — and Shine Limos keeps its people moving. We provide Ashburn limo and black car service for airport transfers, corporate roadshows, and nights out at One Loudoun and Topgolf. Your chauffeur arrives on time, every time, with a fixed fare quoted before you book.",
+    highlights: [
+      "Dulles (IAD) only 15–20 minutes away",
+      "Corporate roadshows for data-center & tech campuses",
+      "Silver Line Ashburn Station pickups & drop-offs",
+      "Fixed fares quoted instantly before you book"
+    ],
+    landmarks: ["One Loudoun", "Topgolf Loudoun", "Ashburn Ice House", "Brambleton Town Center", "Ashburn Station (Silver Line)", "GWU Virginia Science & Technology Campus"],
+    seoTitle: "Ashburn VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Chauffeured Ashburn VA limo and black car service — Dulles (IAD) airport transfers in 15–20 minutes, corporate roadshows, Silver Line station runs and nights out. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Ashburn VA at a glance",
+        paragraphs: [
+          "Ashburn is the Data Center Capital of the World, home to Amazon Web Services, Google, and Verizon campuses along Data Center Alley, and to the George Washington University Virginia Science & Technology Campus. Around 50,000 people live in this fast-growing Loudoun County community, and thousands more fly in every week for the tech corridor.",
+          "Off the clock, Ashburn runs on One Loudoun — its walkable downtown of restaurants, shops, and a movie theater — plus Brambleton Town Center, Topgolf Loudoun, and the Ashburn Ice House. Since November 2022, Ashburn Station has been the western terminus of Metro's Silver Line, with a one-seat ride to Dulles in about 10 minutes and to downtown DC in under an hour."
+        ]
+      },
+      {
+        heading: "Airport transfers from Ashburn VA",
+        paragraphs: [
+          "Dulles (IAD) is the closest airport to Ashburn — about 9 miles, usually 15–20 minutes via Loudoun County Parkway and Route 28. Reagan National (DCA) is about 32 miles and typically 40–55 minutes, and Baltimore/Washington (BWI) is about 60 miles at 70–90 minutes. Your exact fare is quoted instantly when you book, with fixed pricing — traffic never changes what you pay.",
+          "Every airport pickup includes real-time flight tracking and 60 minutes of complimentary waiting from your flight's actual arrival, so a delayed landing costs you nothing extra. Meet & greet inside the terminal — your chauffeur waiting with a name sign — is available for $20. Tell us your flight number when you book and dispatch handles the rest."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Ashburn VA",
+        paragraphs: [
+          "Ashburn runs on hourly charters: corporate roadshows between data-center campuses, vendor and auditor visits, and team moves between the office, the airport, and dinner. A 15–20 minute run to Dulles makes same-day fly-in, fly-out visits realistic, and your chauffeur waits between meetings so the day never stalls on a rideshare queue.",
+          "Evenings out work the same way — a team night at Topgolf Loudoun, dinner at One Loudoun, or a group outing that starts at Brambleton Town Center. Book the Executive Sprinter for teams, and the whole group rides together with room for bags, laptops, and event gear."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Ashburn VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 32 miles", "45–60 min", "Dulles Toll Road (VA-267) → I-66 East"],
+          ["Reagan National (DCA)", "About 32 miles", "40–55 min", "Dulles Toll Road (VA-267) → I-66 East"],
+          ["Dulles International (IAD)", "About 9 miles", "15–20 min", "Loudoun County Pkwy → Route 28 South"],
+          ["Baltimore/Washington (BWI)", "About 60 miles", "70–90 min", "Dulles Toll Road (VA-267) → I-495 → I-95 North"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Ashburn to Dulles Airport?",
+        a: "About 9 miles, usually 15–20 minutes via Loudoun County Parkway and Route 28 South. Dulles is one of the closest airport connections in the region, which makes same-day fly-in, fly-out visits realistic. Reagan National (DCA) is about 32 miles and 40–55 minutes, and BWI is about 60 miles and 70–90 minutes."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "How far in advance should I book?",
+        a: "As soon as your flights are set — especially around holidays, early-morning departures, and major DC events. Same-day bookings are welcome with at least 1 hour's advance notice; call dispatch at (202) 951-7172 and we will confirm on the spot."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      }
+    ]
+  },
+  {
+    slug: "woodbridge-va",
+    city: "Woodbridge VA",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Woodbridge sits on the Occoquan and Potomac rivers in Prince William County, about 20 miles south of Washington, DC — and Shine Limos serves it daily. We provide Woodbridge limo and black car service for airport transfers, weddings, and corporate travel along the I-95 corridor. Your chauffeur knows the I-95 and Beltway rhythms and plans around them.",
+    highlights: [
+      "Reagan National (DCA) is the closest airport — 30–45 min",
+      "Two VRE stations: Woodbridge & Rippon",
+      "Weddings & events along the Occoquan riverfront",
+      "Fixed fares quoted instantly before you book"
+    ],
+    landmarks: ["Potomac Mills", "Stonebridge at Potomac Town Center", "Leesylvania State Park", "Historic Occoquan", "Sentara Northern Virginia Medical Center", "Northern Virginia Community College — Woodbridge Campus"],
+    seoTitle: "Woodbridge VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Chauffeured Woodbridge VA limo and black car service — airport transfers to Reagan National (DCA), Dulles (IAD) and BWI, weddings, VRE station runs and corporate travel. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Woodbridge VA at a glance",
+        paragraphs: [
+          "Woodbridge is a Prince William County community of about 44,668 people (2020 census), bounded by the Occoquan River to the north and the Potomac River to the east, roughly 20 miles south of Washington, DC. Potomac Mills — one of Northern Virginia's largest shopping centers — and the open-air Stonebridge at Potomac Town Center anchor the I-95 retail corridor.",
+          "Two VRE stations, Woodbridge and Rippon, connect the area to Union Station, and the federal workforce between Fort Belvoir and Quantico drives much of the local economy. On the water, Leesylvania State Park and the Occoquan Bay National Wildlife Refuge line the Potomac, and Sentara Northern Virginia Medical Center serves the county from Opitz Boulevard."
+        ]
+      },
+      {
+        heading: "Airport transfers from Woodbridge VA",
+        paragraphs: [
+          "Reagan National (DCA) is the closest airport to Woodbridge — about 24 miles, usually 30–45 minutes via I-95 North. Dulles (IAD) is about 33 miles and typically 45–60 minutes, and Baltimore/Washington (BWI) is about 55 miles at 70–90 minutes. Your exact fare is quoted instantly when you book, with fixed pricing — traffic never changes what you pay.",
+          "Every airport pickup includes real-time flight tracking and 60 minutes of complimentary waiting from your flight's actual arrival, so a delayed landing costs you nothing extra. Meet & greet inside the terminal — your chauffeur waiting with a name sign — is available for $20. Tell us your flight number when you book and dispatch handles the rest."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Woodbridge VA",
+        paragraphs: [
+          "Woodbridge books hourly charters for weddings along the Occoquan riverfront and at Leesylvania State Park, group shopping days at Potomac Mills and Stonebridge, and corporate days along the I-95 corridor between Fort Belvoir and Quantico. The Executive Sprinter carries wedding parties and work teams together, with room for luggage and gear.",
+          "Charters start at 2 hours, and your chauffeur stays with you between stops — the park, the reception, the restaurant — so the day runs on your schedule. For airport days, an hourly charter also covers a VRE station pickup followed by stops around town before the flight home."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Woodbridge VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 22 miles", "30–45 min", "I-95 North → I-395 North"],
+          ["Reagan National (DCA)", "About 24 miles", "30–45 min", "I-95 North → I-395 North"],
+          ["Dulles International (IAD)", "About 33 miles", "45–60 min", "I-95 North → I-495 West → Dulles Toll Road (VA-267)"],
+          ["Baltimore/Washington (BWI)", "About 55 miles", "70–90 min", "I-95 North → Baltimore-Washington Pkwy (MD-295)"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Which airport is closest to Woodbridge?",
+        a: "Reagan National (DCA) — about 24 miles, usually 30–45 minutes via I-95 North. Dulles (IAD) is about 33 miles and 45–60 minutes, and BWI is about 55 miles and 70–90 minutes. Most Woodbridge trips use DCA unless the flight or fare points elsewhere."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Do you provide child car seats?",
+        a: "Yes — a child car seat is available for $20. Mention it when you book so dispatch sends a vehicle with the seat fitted."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      }
+    ]
+  },
+  {
+    slug: "clifton-va",
+    city: "Clifton VA",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Clifton is a tiny historic town of a few hundred people in southwestern Fairfax County — and Shine Limos knows its winding country roads. We provide Clifton limo and black car service for airport transfers, winery weddings, and evenings out. Your chauffeur meets you at your door, even where the streets were laid out for horse-and-buggy traffic.",
+    highlights: [
+      "Dulles (IAD) is the closest airport — 25–35 min",
+      "Weddings at Paradise Springs Winery",
+      "Small-town pickups on quiet country roads",
+      "Fixed fares quoted instantly before you book"
+    ],
+    landmarks: ["Historic Downtown Clifton", "Paradise Springs Winery", "Hemlock Overlook Regional Park", "Burke Lake Park", "Fairfax Station Railroad Museum", "Clifton Farmers Market"],
+    seoTitle: "Clifton VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Chauffeured Clifton VA limo and black car service — airport transfers to Dulles (IAD), Reagan National (DCA) and BWI, winery weddings and evenings out. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Clifton VA at a glance",
+        paragraphs: [
+          "Clifton is a tiny incorporated town of a few hundred people on Popes Head Creek, built around the old Orange & Alexandria Railroad depot at the heart of a 42-acre historic district of picket fences and Main Street porches. Less than 30 miles from Washington, DC, it feels a world away — horse farms, wooded lanes, and a pace the rest of Fairfax County left behind.",
+          "Clifton has no highway frontage of its own: every trip starts on Clifton Road (Route 645), a two-lane road through the historic district, before reaching Route 28. Just outside town, Paradise Springs Winery — the first winery in Fairfax County and the closest winery to Washington, DC — anchors weddings and tastings, and Hemlock Overlook Regional Park offers 400 acres of wooded trails on the Bull Run."
+        ]
+      },
+      {
+        heading: "Airport transfers from Clifton VA",
+        paragraphs: [
+          "Dulles (IAD) is the closest airport to Clifton — about 18 miles, usually 25–35 minutes via Clifton Road and Route 28 (Sully Road) North. Reagan National (DCA) is about 28 miles and typically 40–55 minutes, and Baltimore/Washington (BWI) is about 62 miles at 75–105 minutes. Your exact fare is quoted instantly when you book, with fixed pricing — traffic never changes what you pay.",
+          "Every airport pickup includes real-time flight tracking and 60 minutes of complimentary waiting from your flight's actual arrival, so a delayed landing costs you nothing extra. Meet & greet inside the terminal — your chauffeur waiting with a name sign — is available for $20. The slow start on Clifton's two-lane roads is built into your pickup time, so you are never rushed out of the historic district."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Clifton VA",
+        paragraphs: [
+          "Clifton books hourly charters for weddings at Paradise Springs Winery — which seats up to 150 guests across three indoor and outdoor spaces — and for events at Hemlock Overlook, Main Street gatherings, and Saturday mornings at the Clifton Farmers Market. The Executive Sprinter carries the whole wedding party together, and your chauffeur handles the winding country roads.",
+          "Charters start at 2 hours, and your chauffeur stays with you between stops, so a winery afternoon or a wedding day runs on your schedule. For evenings out, an hourly charter covers dinner in Fairfax or Vienna and the ride home without anyone in the party needing to drive."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Clifton VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 25 miles", "35–45 min", "Fairfax County Pkwy → I-66 East"],
+          ["Reagan National (DCA)", "About 28 miles", "40–55 min", "Fairfax County Pkwy → I-66 East → GW Pkwy"],
+          ["Dulles International (IAD)", "About 18 miles", "25–35 min", "Clifton Road → Route 28 (Sully Road) North"],
+          ["Baltimore/Washington (BWI)", "About 62 miles", "75–105 min", "I-66 East → I-495 → Baltimore-Washington Pkwy (MD-295)"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Clifton to Dulles Airport?",
+        a: "About 18 miles, usually 25–35 minutes via Clifton Road and Route 28 (Sully Road) North. The first few miles are two-lane country roads through the historic district, so your chauffeur builds that slow start into the pickup time. Reagan National (DCA) is about 28 miles and 40–55 minutes, and BWI is about 62 miles and 75–105 minutes."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "How far in advance should I book?",
+        a: "As soon as your flights are set — especially around holidays, early-morning departures, and major DC events. Same-day bookings are welcome with at least 1 hour's advance notice; call dispatch at (202) 951-7172 and we will confirm on the spot."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      }
+    ]
+  },
+  {
+    slug: "oakton-va",
+    city: "Oakton VA",
+    region: "Limo Service",
+    hero: "/location car/car.jpg.jpeg",
+    intro:
+      "Oakton is a quiet, wooded community of about 35,000 in Fairfax County, tucked between Vienna, Fairfax, and Tysons. We provide Oakton limo and black car service for airport transfers, school and wedding runs, and evenings at Wolf Trap. Your chauffeur knows the neighborhood streets and the fastest way to every airport.",
+    highlights: [
+      "Dulles (IAD) is the closest airport — 20–30 min",
+      "Vienna/Fairfax-GMU Metro station minutes away",
+      "Weddings & events at Nottoway Park's Hunter House",
+      "Fixed fares quoted instantly before you book"
+    ],
+    landmarks: ["Oak Marr RECenter", "Nottoway Park", "Flint Hill School", "Oakton High School", "Vienna/Fairfax-GMU Metro Station", "Wolf Trap National Park"],
+    seoTitle: "Oakton VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Chauffeured Oakton VA limo and black car service — airport transfers to Dulles (IAD), Reagan National (DCA) and BWI, weddings, school runs and Wolf Trap nights. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Oakton VA at a glance",
+        paragraphs: [
+          "Oakton is an unincorporated community of about 35,000 in north-central Fairfax County, spanning the 22124 ZIP code between Vienna, Fairfax, and Tysons. It was called Flint Hill until 1883, when it was renamed for a giant oak at the corner of Chain Bridge Road and Hunter Mill Road — and the tall oaks are still the defining feature, on wooded lots of two acres or more.",
+          "Oakton is almost entirely residential, with no real downtown of its own — it borrows Vienna's Church Street, Tysons' offices, and Fairfax's shopping. The anchors are the Oak Marr RECenter and golf complex, Nottoway Park, Flint Hill School (K–12, founded 1956), and Oakton High School, with the Vienna/Fairfax-GMU Metro station sitting just east of town."
+        ]
+      },
+      {
+        heading: "Airport transfers from Oakton VA",
+        paragraphs: [
+          "Dulles (IAD) is the closest airport to Oakton — about 14 miles, usually 20–30 minutes via Route 123 and the Dulles Toll Road (VA-267). Reagan National (DCA) is about 20 miles and typically 30–40 minutes via I-66, and Baltimore/Washington (BWI) is about 50 miles at 60–75 minutes. Your exact fare is quoted instantly when you book, with fixed pricing — traffic never changes what you pay.",
+          "Every airport pickup includes real-time flight tracking and 60 minutes of complimentary waiting from your flight's actual arrival, so a delayed landing costs you nothing extra. Meet & greet inside the terminal — your chauffeur waiting with a name sign — is available for $20. Tell us your flight number when you book and dispatch handles the rest."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Oakton VA",
+        paragraphs: [
+          "Oakton books hourly charters for weddings at Hunter House in Nottoway Park — which holds 75 guests indoors and 150 outdoors — school events at Flint Hill and Oakton High, and evenings at Wolf Trap National Park just over the Vienna line. The Executive Sprinter carries the whole group, with room for instruments, gear, and picnic baskets.",
+          "Corporate days work the same way: an hourly charter covers a Tysons roadshow, a Fairfax meeting, and the airport run home, with your chauffeur waiting between stops. Charters start at 2 hours, and the day runs on your schedule, not a rideshare queue."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Oakton VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 18 miles", "30–40 min", "I-66 East"],
+          ["Reagan National (DCA)", "About 20 miles", "30–40 min", "I-66 East → GW Pkwy"],
+          ["Dulles International (IAD)", "About 14 miles", "20–30 min", "Route 123 → Dulles Toll Road (VA-267)"],
+          ["Baltimore/Washington (BWI)", "About 50 miles", "60–75 min", "I-66 East → I-495 → Baltimore-Washington Pkwy (MD-295)"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Oakton to Dulles Airport?",
+        a: "About 14 miles, usually 20–30 minutes via Route 123 and the Dulles Toll Road (VA-267). Dulles is the closer and usually faster option from Oakton. Reagan National (DCA) is about 20 miles and 30–40 minutes via I-66, and BWI is about 50 miles and 60–75 minutes."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "Do you provide child car seats?",
+        a: "Yes — a child car seat is available for $20. Mention it when you book so dispatch sends a vehicle with the seat fitted."
+      },
+      {
+        q: "How much waiting time is included?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      }
+    ]
+  },
+  {
+    slug: "lorton-va",
+    city: "Lorton VA",
+    region: "Limo Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro:
+      "Lorton is a Fairfax County community of about 20,000 on the I-95 corridor, roughly 18 miles south of Washington, DC — home to the Amtrak Auto Train and the Workhouse Arts Center. We provide Lorton limo and black car service for airport transfers, Auto Train drop-offs, and events. Your chauffeur covers Lorton 24/7, from early DCA runs to late Auto Train arrivals.",
+    highlights: [
+      "Reagan National (DCA) is the closest airport — 25–35 min",
+      "Amtrak Auto Train drop-offs & pickups",
+      "Events at the Workhouse Arts Center & Gunston Hall",
+      "Fixed fares quoted instantly before you book"
+    ],
+    landmarks: ["Workhouse Arts Center", "Gunston Hall", "Mason Neck State Park", "Pohick Bay Regional Park", "Laurel Hill Golf Club", "Amtrak Auto Train Station"],
+    seoTitle: "Lorton VA Limo & Black Car Service | Shine Limos",
+    seoDesc:
+      "Chauffeured Lorton VA limo and black car service — airport transfers to Reagan National (DCA), Dulles (IAD) and BWI, Amtrak Auto Train runs and events. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    guideSections: [
+      {
+        heading: "Lorton VA at a glance",
+        paragraphs: [
+          "Lorton is a Fairfax County community of about 20,000 on the I-95 corridor, roughly 18 miles south of Washington, DC. It is the northern terminus of Amtrak's Auto Train — where passengers and their cars board for Sanford, Florida — and it has its own VRE station on the Fredericksburg Line, with Fort Belvoir just next door.",
+          "West of I-95, the former Lorton Reformatory has been reborn as the Workhouse Arts Center, where suffragists were imprisoned in 1917 for picketing the White House. East of Route 1, the Mason Neck peninsula opens onto 6,000 acres of protected parkland: Mason Neck State Park, Pohick Bay Regional Park, and George Mason's Gunston Hall, home of the author of the Virginia Declaration of Rights."
+        ]
+      },
+      {
+        heading: "Airport transfers from Lorton VA",
+        paragraphs: [
+          "Reagan National (DCA) is the closest airport to Lorton — about 17 miles, usually 25–35 minutes via the Fairfax County Parkway and I-95. Dulles (IAD) is about 27 miles and typically 40–50 minutes, and Baltimore/Washington (BWI) is about 51 miles at 60–75 minutes. Your exact fare is quoted instantly when you book, with fixed pricing — traffic never changes what you pay.",
+          "Every airport pickup includes real-time flight tracking and 60 minutes of complimentary waiting from your flight's actual arrival, so a delayed landing costs you nothing extra. Meet & greet inside the terminal — your chauffeur waiting with a name sign — is available for $20. Tell us your flight number when you book and dispatch handles the rest."
+        ]
+      },
+      {
+        heading: "Hourly charters & events in Lorton VA",
+        paragraphs: [
+          "Lorton books hourly charters for weddings and events at the Workhouse Arts Center and Gunston Hall, group outings on the Mason Neck peninsula, and Fort Belvoir occasions. The Executive Sprinter carries the whole party together, with room for luggage, gear, and event supplies.",
+          "The Auto Train is a Lorton specialty: arriving passengers step off with their cars still on the train, and a chauffeur meets them at the station for the ride home — or drops a group at the station with time to spare. Charters start at 2 hours, and your chauffeur stays with you between stops."
+        ]
+      }
+    ],
+    infoTables: [
+      {
+        title: "Getting to the airports from Lorton VA",
+        note: "Typical drive times outside rush hour. Weekday rush hour (roughly 6:30–9:30 AM inbound, 3:30–7:00 PM outbound) can add 20–40 minutes. Your fare is fixed when you book — traffic does not change what you pay.",
+        headers: ["Destination", "Distance", "Typical drive", "Usual route"],
+        rows: [
+          ["Downtown Washington, DC", "About 19 miles", "30–40 min", "I-95 North → I-395 North"],
+          ["Reagan National (DCA)", "About 17 miles", "25–35 min", "Fairfax County Pkwy → I-95 North"],
+          ["Dulles International (IAD)", "About 27 miles", "40–50 min", "Fairfax County Pkwy → Dulles Toll Road (VA-267)"],
+          ["Baltimore/Washington (BWI)", "About 51 miles", "60–75 min", "I-95 North → I-495 → Baltimore-Washington Pkwy (MD-295)"]
+        ]
+      },
+      {
+        title: "Hourly charters — start at 2 hours",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
+        rows: [
+          ["Executive Sedan", "$75/hr", "$185.40"],
+          ["Luxury SUV", "$95/hr", "$234.84"],
+          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["Executive Sprinter", "$139/hr", "$343.61"]
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How long is the drive from Lorton to Reagan National Airport?",
+        a: "About 17 miles, usually 25–35 minutes via the Fairfax County Parkway and I-95 North. Reagan National is Lorton's closest airport. Dulles (IAD) is about 27 miles and 40–50 minutes, and BWI is about 51 miles and 60–75 minutes."
+      },
+      {
+        q: "Do you pick up from the Amtrak Auto Train station?",
+        a: "Yes — Lorton is the northern terminus of Amtrak's Auto Train, and we run drop-offs and pickups at the station daily. Your chauffeur meets arriving passengers at the station for the ride home, and for departures we time the pickup so you arrive with time to spare. Tell dispatch your train details when you book."
+      },
+      {
+        q: "What if my flight is delayed?",
+        a: "Your chauffeur tracks your flight in real time and adjusts automatically — a delayed landing does not leave you stranded, and you are not charged extra because your flight ran late. Just make sure your flight number is on the booking."
+      },
+      {
+        q: "How much waiting time is included?",
+        a: "60 minutes of complimentary waiting time on airport pickups, counted from your flight's actual arrival. That covers baggage claim and, for international arrivals, customs and immigration. After the complimentary hour, waiting time is $1 per minute."
+      },
+      {
+        q: "Can I cancel or change my booking?",
+        a: "Yes. Cancellation is free up to 24 hours before pickup, and your card is not charged until 24 hours before pickup. To change the date, time, or destination, call (202) 951-7172 or email booking@shinelimos.com and dispatch will adjust your booking."
+      }
+    ]
+  },
 ];
 
 export const TESTIMONIALS = [

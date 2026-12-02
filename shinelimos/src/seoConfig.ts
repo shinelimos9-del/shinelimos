@@ -144,5 +144,105 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     title: "Bethesda MD Limo & Black Car Service | Shine Limos",
     description: "Premium chauffeur and limo service in Bethesda, Maryland. NIH transfers, corporate accounts, airport runs, and special events.",
     keywords: "bethesda limo service, bethesda car service, nih chauffeur, chevy chase black car"
-  }
+  },
+  "rockville-md": {
+    title: "Rockville MD Limo & Black Car Service | Shine Limos",
+    description: "Rockville MD limo service — airport transfers to DCA, IAD & BWI, weddings at Glenview Mansion, and corporate charters with professional chauffeurs.",
+    keywords: "rockville limo, rockville md car service, rockville airport transfer, rockville black car, limo rockville md, rockville chauffeur"
+  },
+  "gaithersburg-md": {
+    title: "Gaithersburg MD Limo & Black Car Service | Shine Limos",
+    description: "Gaithersburg MD limo service for NIST, AstraZeneca, and RIO Washingtonian Center — airport transfers, weddings, and corporate charters.",
+    keywords: "gaithersburg limo, gaithersburg md car service, gaithersburg airport transfer, nist chauffeur, rio washingtonian limo, gaithersburg black car"
+  },
+  "germantown-md": {
+    title: "Germantown MD Limo & Black Car Service | Shine Limos",
+    description: "Germantown MD limo service — airport transfers to DCA, IAD & BWI, DOE campus travel, and group charters with professional chauffeurs.",
+    keywords: "germantown limo, germantown md car service, germantown airport transfer, maryland soccerplex limo, germantown black car"
+  },
+  "derwood-md": {
+    title: "Derwood MD Limo & Black Car Service | Shine Limos",
+    description: "Derwood MD limo service — airport transfers to DCA, IAD & BWI, farm-park weddings, and I-270 corridor charters with professional chauffeurs.",
+    keywords: "derwood limo, derwood md car service, derwood airport transfer, lake needwood limo, derwood black car"
+  },
+  "boyds-md": {
+    title: "Boyds MD Limo & Black Car Service | Shine Limos",
+    description: "Boyds MD limo service — airport transfers to DCA, IAD & BWI, Agricultural Reserve weddings, and SoccerPlex team transport.",
+    keywords: "boyds limo, boyds md car service, boyds airport transfer, black hill regional park limo, boyds black car"
+  },
+  "burtonsville-md": {
+    title: "Burtonsville MD Limo & Black Car Service | Shine Limos",
+    description: "Burtonsville MD limo service — airport transfers to BWI, DCA & IAD, APL corporate travel, and group charters with professional chauffeurs.",
+    keywords: "burtonsville limo, burtonsville md car service, burtonsville airport transfer, fairland park limo, burtonsville black car"
+  },
+  "laurel-md": {
+    title: "Laurel MD Limo & Black Car Service | Shine Limos",
+    description: "Laurel MD limo service — BWI in 20–30 minutes, plus DCA and IAD transfers, APL corporate travel, and Montpelier Mansion weddings.",
+    keywords: "laurel limo, laurel md car service, laurel airport transfer, laurel park limo, bwi to laurel car service, laurel black car"
+  },
+  "columbia-md": {
+    title: "Columbia MD Limo & Black Car Service | Shine Limos",
+    description: "Columbia MD limo and black car service — airport transfers to BWI, DCA and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "columbia md limo, columbia limo service, columbia md black car, columbia airport transfer, columbia to bwi limo, columbia to dulles, chauffeur columbia md, merriweather post pavilion limo"
+  },
+  "greenbelt-md": {
+    title: "Greenbelt MD Limo & Black Car Service | Shine Limos",
+    description: "Greenbelt MD limo and black car service — airport transfers to DCA, BWI and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "greenbelt md limo, greenbelt limo service, greenbelt md black car, greenbelt airport transfer, greenbelt to dca limo, greenbelt to bwi, chauffeur greenbelt md, nasa goddard limo"
+  },
+  "adelphi-md": {
+    title: "Adelphi MD Limo & Black Car Service | Shine Limos",
+    description: "Adelphi MD limo and black car service — airport transfers to DCA, BWI and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "adelphi md limo, adelphi limo service, adelphi md black car, adelphi airport transfer, adelphi to dca limo, adelphi to bwi, chauffeur adelphi md, umgc limo"
+  },
+  "college-park-md": {
+    title: "College Park MD Limo & Black Car Service | Shine Limos",
+    description: "College Park MD limo and black car service — airport transfers to DCA, BWI and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "college park md limo, college park limo service, college park black car, college park airport transfer, college park to dca limo, umd limo, university of maryland limo, chauffeur college park md"
+  },
+  "baltimore-md": {
+    title: "Baltimore MD Limo & Black Car Service | Shine Limos",
+    description: "Baltimore MD limo and black car service — airport transfers to BWI, DCA and Dulles with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "baltimore limo, baltimore md limo service, baltimore black car, baltimore airport transfer, baltimore to bwi limo, baltimore to dulles, inner harbor limo, chauffeur baltimore md"
+  },
+  "fort-belvoir-va": {
+    title: "Fort Belvoir VA Limo & Black Car Service | Shine Limos",
+    description: "Fort Belvoir VA limo and black car service — airport transfers to DCA, IAD and BWI with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "fort belvoir limo, fort belvoir black car, fort belvoir airport transfer, fort belvoir to dca, fort belvoir to dulles, fort belvoir chauffeur, national museum army limo"
+  },
+  "mount-vernon-va": {
+    title: "Mount Vernon VA Limo & Black Car Service | Shine Limos",
+    description: "Mount Vernon VA limo and black car service — airport transfers to DCA, IAD and BWI with a professional chauffeur. Fixed fares quoted instantly, 24/7.",
+    keywords: "mount vernon va limo, mount vernon limo service, mount vernon black car, mount vernon airport transfer, mount vernon to dca, mount vernon to dulles, george washington mount vernon limo, chauffeur mount vernon va"
+  },
+  "leesburg-va": {
+    title: "Leesburg VA Limo & Black Car Service | Shine Limos",
+    description: "Chauffeured Leesburg VA limo and black car service — Dulles (IAD), Reagan National (DCA) and BWI airport transfers, winery tours, weddings and corporate travel. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    keywords: "leesburg limo, leesburg va limo service, leesburg black car, leesburg chauffeur, leesburg to dulles airport, leesburg winery tour limo, loudoun county limo service"
+  },
+  "ashburn-va": {
+    title: "Ashburn VA Limo & Black Car Service | Shine Limos",
+    description: "Chauffeured Ashburn VA limo and black car service — Dulles (IAD) airport transfers in 15–20 minutes, corporate roadshows, Silver Line station runs and nights out. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    keywords: "ashburn limo, ashburn va limo service, ashburn black car, ashburn chauffeur, ashburn to dulles airport, ashburn corporate car service, one loudoun car service"
+  },
+  "woodbridge-va": {
+    title: "Woodbridge VA Limo & Black Car Service | Shine Limos",
+    description: "Chauffeured Woodbridge VA limo and black car service — Reagan National (DCA), Dulles (IAD) and BWI airport transfers, weddings, VRE station runs and corporate travel. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    keywords: "woodbridge limo, woodbridge va limo service, woodbridge black car, woodbridge chauffeur, woodbridge to dca airport, potomac mills car service, prince william county limo"
+  },
+  "clifton-va": {
+    title: "Clifton VA Limo & Black Car Service | Shine Limos",
+    description: "Chauffeured Clifton VA limo and black car service — Dulles (IAD), Reagan National (DCA) and BWI airport transfers, winery weddings and evenings out. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    keywords: "clifton limo, clifton va limo service, clifton black car, clifton chauffeur, clifton to dulles airport, paradise springs winery limo, fairfax county limo service"
+  },
+  "oakton-va": {
+    title: "Oakton VA Limo & Black Car Service | Shine Limos",
+    description: "Chauffeured Oakton VA limo and black car service — Dulles (IAD), Reagan National (DCA) and BWI airport transfers, weddings, school runs and Wolf Trap nights. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    keywords: "oakton limo, oakton va limo service, oakton black car, oakton chauffeur, oakton to dulles airport, vienna metro car service, wolf trap limo service"
+  },
+  "lorton-va": {
+    title: "Lorton VA Limo & Black Car Service | Shine Limos",
+    description: "Chauffeured Lorton VA limo and black car service — Reagan National (DCA), Dulles (IAD) and BWI airport transfers, Amtrak Auto Train runs and events. Fixed fares, flight tracking, 60 minutes free airport waiting.",
+    keywords: "lorton limo, lorton va limo service, lorton black car, lorton chauffeur, lorton to dca airport, amtrak auto train car service, workhouse arts center limo"
+  },
 };
