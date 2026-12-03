@@ -39,7 +39,11 @@ export default function LocationDetail() {
         image={loc.hero}
         eyebrow="Location"
         title={<>{loc.city}, <em className="text-white not-italic">{loc.region}</em></>}
-        subtitle={`Premier black car, limousine and chauffeur service in ${loc.city}.`}
+        subtitle={
+          loc.fromPrice
+            ? `Sedan airport transfers from $${loc.fromPrice.toFixed(2)}. Premier black car, limousine and chauffeur service in ${loc.city}.`
+            : `Premier black car, limousine and chauffeur service in ${loc.city}.`
+        }
       />
 
       <SectionBackground image="/images/pexels-photo-1545732.webp" overlay="dark" parallax className="py-20 px-6">
@@ -134,6 +138,45 @@ export default function LocationDetail() {
                   </Reveal>
                 ))}
               </>
+            )}
+
+            {loc.airportFares && (
+              <Reveal delay={120}>
+                <div className="mt-10">
+                  <h3 className="font-serif-lux text-2xl text-white mb-4">Sedan airport transfer fares from {loc.city}</h3>
+                  <p className="text-white/70 leading-relaxed text-sm mb-4">
+                    One-way Executive Sedan fares. The all-in total adds the 20% chauffeur gratuity and the 3% card fee to the base fare.
+                  </p>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-white/15">
+                          <th className="py-2 pr-4 font-semibold text-white whitespace-nowrap">Airport</th>
+                          <th className="py-2 pr-4 font-semibold text-white whitespace-nowrap">Sedan base fare</th>
+                          <th className="py-2 pr-4 font-semibold text-white whitespace-nowrap">All-in total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr className="border-b border-white/10">
+                          <td className="py-2 pr-4 text-white/70 align-top">Reagan National (DCA)</td>
+                          <td className="py-2 pr-4 text-white/70 align-top">${loc.airportFares.dca.base.toFixed(2)}</td>
+                          <td className="py-2 pr-4 text-white/70 align-top">${loc.airportFares.dca.allIn.toFixed(2)}</td>
+                        </tr>
+                        <tr className="border-b border-white/10">
+                          <td className="py-2 pr-4 text-white/70 align-top">Dulles International (IAD)</td>
+                          <td className="py-2 pr-4 text-white/70 align-top">${loc.airportFares.iad.base.toFixed(2)}</td>
+                          <td className="py-2 pr-4 text-white/70 align-top">${loc.airportFares.iad.allIn.toFixed(2)}</td>
+                        </tr>
+                        <tr className="border-b border-white/10">
+                          <td className="py-2 pr-4 text-white/70 align-top">Baltimore/Washington (BWI)</td>
+                          <td className="py-2 pr-4 text-white/70 align-top">${loc.airportFares.bwi.base.toFixed(2)}</td>
+                          <td className="py-2 pr-4 text-white/70 align-top">${loc.airportFares.bwi.allIn.toFixed(2)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </Reveal>
             )}
 
             {loc.faqs && (
