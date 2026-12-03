@@ -100,6 +100,11 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     description: "Premium car rental service, luxury car hire, executive car hire.",
     keywords: "embassy transportation, executive travel, high end transportation, premium chauffeur service, elite transportation, first class transportation"
   },
+  "dc-private-tour": {
+    title: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
+    description: "Private Washington, DC tour with a chauffeur in a Luxury SUV — 2 or 3 hours, White House, National Mall, Lincoln Memorial, Capitol, Georgetown. 2 hours $234.84 all-in, 3 hours $352.26 all-in.",
+    keywords: "private dc tour, washington dc private tour, dc monuments tour, dc sightseeing tour by car, private tour washington dc, hire car for dc tour"
+  },
   "washington-dc": {
     title: "Washington DC Transportation Service | Washington DC Limo Company",
     description: "Washington DC limo company, corporate transportation Washington DC, Georgetown car service.",

@@ -365,6 +365,29 @@ export const SERVICES: Service[] = [
     seoDesc:
       "Chauffeur-driven luxury car hire and executive car hire. Perfect for embassy transportation, executive travel, and high end transportation.",
     vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator"]
+  },
+  {
+    slug: "dc-private-tour",
+    title: "DC Private Tour",
+    short: "See Washington, DC, from a Luxury SUV — higher seating, big windows, room for the whole family. Private chauffeur, your own route, two or three hours.",
+    hero: "/images/cadillac-escalade-removebg.png",
+    intro:
+      "Washington, DC, is best seen from a car that waits for you — and the best seat in the city is the back of a Luxury SUV. You sit higher than the traffic, the windows are big enough for real photos, and there is room for the family, the bags, and the cameras. Your chauffeur drives the route; you get out and walk the sights at every stop, on your own schedule. Two hours covers the monuments and the Capitol. Three hours adds Georgetown and the Iwo Jima memorial, with the skyline behind it.",
+    highlights: [
+      "Luxury SUV recommended — high seating, big windows, room for family and cameras",
+      "Private chauffeur and vehicle for 2 or 3 hours",
+      "Photo stops at the White House, the Mall, and the Capitol",
+      "Your route, on your schedule — swap any stop",
+      "Complimentary bottled water, free WiFi, and phone chargers"
+    ],
+    benefits: [
+      { title: "No Tour Bus, No Schedule", body: "It is your car for two or three hours. Stay longer at the Lincoln Memorial, skip a stop, end at a restaurant — the route bends to you, not a timetable." },
+      { title: "The SUV Is the Point", body: "Higher seating over traffic, big windows for photos, and space for the whole family and their cameras. Sedans are the lower-priced option; Sprinters carry larger groups." },
+      { title: "Fixed Price Before You Book", body: "The all-in price includes the 20% chauffeur gratuity and the 3% card fee. A 2-hour SUV tour is $234.84 all-in; a 3-hour SUV tour is $352.26 all-in." }
+    ],
+    seoTitle: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
+    seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $234.84 all-in, 3 hours $352.26 all-in.",
+    vehicles: ["cadillac-escalade", "chevrolet-suburban", "lincoln-navigator", "s-class", "sprinter-van", "30-pax-bus", "50-pax-bus"]
   }
 ];
 
