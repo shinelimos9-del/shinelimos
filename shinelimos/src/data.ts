@@ -370,6 +370,17 @@ export const SERVICES: Service[] = [
 
 export type Location = {
   slug: string;
+  // Live-quoted sedan airport-transfer fares (Dec 2, 2026; one-way, Dec 10
+  // 10:00 AM, 2 passengers). fromPrice is the LOWEST sedan BASE fare across
+  // DCA/IAD/BWI — base only, 20% gratuity + 3% card fee on top. airportFares
+  // give the base + all-in total per airport. Optional: only the 20 new
+  // towns carry these; the 9 older pages are unchanged.
+  fromPrice?: number;
+  airportFares?: {
+    dca: { base: number; allIn: number };
+    iad: { base: number; allIn: number };
+    bwi: { base: number; allIn: number };
+  };
   city: string;
   region: string;
   hero: string;
@@ -651,6 +662,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "rockville-md",
+    fromPrice: 119.62,
+    airportFares: {
+      dca: { base: 119.62, allIn: 147.85 },
+      iad: { base: 127.21, allIn: 157.23 },
+      bwi: { base: 150.75, allIn: 186.33 },
+    },
     city: "Rockville MD",
     region: "Limo Service",
     hero: "/location car/rockville md.webp",
@@ -737,6 +754,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "gaithersburg-md",
+    fromPrice: 133.34,
+    airportFares: {
+      dca: { base: 133.34, allIn: 164.81 },
+      iad: { base: 140.93, allIn: 174.19 },
+      bwi: { base: 164.38, allIn: 203.18 },
+    },
     city: "Gaithersburg MD",
     region: "Limo Service",
     hero: "/location car/gaithersburg md.webp",
@@ -823,6 +846,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "germantown-md",
+    fromPrice: 141.06,
+    airportFares: {
+      dca: { base: 141.06, allIn: 174.35 },
+      iad: { base: 148.64, allIn: 183.72 },
+      bwi: { base: 172.10, allIn: 212.72 },
+    },
     city: "Germantown MD",
     region: "Limo Service",
     hero: "/location car/germantown md.webp",
@@ -909,6 +938,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "derwood-md",
+    fromPrice: 127.20,
+    airportFares: {
+      dca: { base: 127.20, allIn: 157.22 },
+      iad: { base: 134.79, allIn: 166.60 },
+      bwi: { base: 155.49, allIn: 192.19 },
+    },
     city: "Derwood MD",
     region: "Limo Service",
     hero: "/location car/derwood md.webp",
@@ -995,6 +1030,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "boyds-md",
+    fromPrice: 146.16,
+    airportFares: {
+      dca: { base: 146.16, allIn: 180.65 },
+      iad: { base: 153.75, allIn: 190.04 },
+      bwi: { base: 177.21, allIn: 219.03 },
+    },
     city: "Boyds MD",
     region: "Limo Service",
     hero: "/location car/boyds md.webp",
@@ -1081,6 +1122,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "burtonsville-md",
+    fromPrice: 114.86,
+    airportFares: {
+      dca: { base: 134.77, allIn: 166.57 },
+      iad: { base: 153.28, allIn: 189.46 },
+      bwi: { base: 114.86, allIn: 141.96 },
+    },
     city: "Burtonsville MD",
     region: "Limo Service",
     hero: "/location car/burtonsville md.webp",
@@ -1167,6 +1214,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "laurel-md",
+    fromPrice: 96.40,
+    airportFares: {
+      dca: { base: 123.93, allIn: 153.18 },
+      iad: { base: 164.07, allIn: 202.79 },
+      bwi: { base: 96.40, allIn: 119.15 },
+    },
     city: "Laurel MD",
     region: "Limo Service",
     hero: "/location car/laurel md.webp",
@@ -1253,6 +1306,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "columbia-md",
+    fromPrice: 103.07,
+    airportFares: {
+      dca: { base: 154.10, allIn: 190.47 },
+      iad: { base: 174.65, allIn: 215.87 },
+      bwi: { base: 103.07, allIn: 127.39 },
+    },
     city: "Columbia MD",
     region: "Limo Service",
     hero: "/location car/columbia md.webp",
@@ -1340,6 +1399,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "greenbelt-md",
+    fromPrice: 105.02,
+    airportFares: {
+      dca: { base: 105.02, allIn: 129.80 },
+      iad: { base: 155.28, allIn: 191.93 },
+      bwi: { base: 111.85, allIn: 138.25 },
+    },
     city: "Greenbelt MD",
     region: "Limo Service",
     hero: "/location car/greenbelt md.webp",
@@ -1426,6 +1491,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "adelphi-md",
+    fromPrice: 96.30,
+    airportFares: {
+      dca: { base: 96.30, allIn: 119.03 },
+      iad: { base: 142.15, allIn: 175.70 },
+      bwi: { base: 129.20, allIn: 159.69 },
+    },
     city: "Adelphi MD",
     region: "Limo Service",
     hero: "/location car/adelphi md.webp",
@@ -1512,6 +1583,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "college-park-md",
+    fromPrice: 103.79,
+    airportFares: {
+      dca: { base: 103.79, allIn: 128.29 },
+      iad: { base: 152.64, allIn: 188.67 },
+      bwi: { base: 132.03, allIn: 163.19 },
+    },
     city: "College Park MD",
     region: "Limo Service",
     hero: "/location car/college park md.webp",
@@ -1598,6 +1675,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "baltimore-md",
+    fromPrice: 94.00,
+    airportFares: {
+      dca: { base: 169.32, allIn: 209.28 },
+      iad: { base: 211.60, allIn: 261.54 },
+      bwi: { base: 94.00, allIn: 116.18 },
+    },
     city: "Baltimore MD",
     region: "Limo Service",
     hero: "/location car/baltimore md.webp",
@@ -1684,6 +1767,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "fort-belvoir-va",
+    fromPrice: 106.76,
+    airportFares: {
+      dca: { base: 106.76, allIn: 131.95 },
+      iad: { base: 147.28, allIn: 182.04 },
+      bwi: { base: 197.31, allIn: 243.87 },
+    },
     city: "Fort Belvoir VA",
     region: "Limo Service",
     hero: "/location car/fort belvoir va.webp",
@@ -1770,6 +1859,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "mount-vernon-va",
+    fromPrice: 95.89,
+    airportFares: {
+      dca: { base: 95.89, allIn: 118.52 },
+      iad: { base: 154.63, allIn: 191.13 },
+      bwi: { base: 181.46, allIn: 224.28 },
+    },
     city: "Mount Vernon VA",
     region: "Limo Service",
     hero: "/location car/mount vernon va.webp",
@@ -1856,6 +1951,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "leesburg-va",
+    fromPrice: 100.68,
+    airportFares: {
+      dca: { base: 164.86, allIn: 203.76 },
+      iad: { base: 100.68, allIn: 124.44 },
+      bwi: { base: 246.21, allIn: 304.31 },
+    },
     city: "Leesburg VA",
     region: "Limo Service",
     hero: "/location car/leesburg va.webp",
@@ -1943,6 +2044,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "ashburn-va",
+    fromPrice: 94.00,
+    airportFares: {
+      dca: { base: 150.54, allIn: 186.07 },
+      iad: { base: 94.00, allIn: 116.18 },
+      bwi: { base: 223.76, allIn: 276.57 },
+    },
     city: "Ashburn VA",
     region: "Limo Service",
     hero: "/location car/ashburn va.webp",
@@ -2030,6 +2137,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "woodbridge-va",
+    fromPrice: 109.69,
+    airportFares: {
+      dca: { base: 109.69, allIn: 135.58 },
+      iad: { base: 150.21, allIn: 185.66 },
+      bwi: { base: 200.24, allIn: 247.50 },
+    },
     city: "Woodbridge VA",
     region: "Limo Service",
     hero: "/location car/woodbridge va.webp",
@@ -2117,6 +2230,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "clifton-va",
+    fromPrice: 103.01,
+    airportFares: {
+      dca: { base: 135.99, allIn: 168.09 },
+      iad: { base: 103.01, allIn: 127.32 },
+      bwi: { base: 218.73, allIn: 270.35 },
+    },
     city: "Clifton VA",
     region: "Limo Service",
     hero: "/location car/clifton va.webp",
@@ -2204,6 +2323,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "oakton-va",
+    fromPrice: 94.00,
+    airportFares: {
+      dca: { base: 110.72, allIn: 136.85 },
+      iad: { base: 94.00, allIn: 116.18 },
+      bwi: { base: 193.46, allIn: 239.11 },
+    },
     city: "Oakton VA",
     region: "Limo Service",
     hero: "/location car/oakton va.webp",
@@ -2291,6 +2416,12 @@ export const LOCATIONS: Location[] = [
   },
   {
     slug: "lorton-va",
+    fromPrice: 100.76,
+    airportFares: {
+      dca: { base: 100.76, allIn: 124.54 },
+      iad: { base: 141.27, allIn: 174.61 },
+      bwi: { base: 191.31, allIn: 236.46 },
+    },
     city: "Lorton VA",
     region: "Limo Service",
     hero: "/location car/lorton va.webp",
