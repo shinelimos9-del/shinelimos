@@ -170,7 +170,7 @@ export default function FleetDetail() {
       <div
         className="relative pt-32 pb-16 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.98) 100%), url(${vehicle.images[0]})`,
+          backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.98) 100%), url("${vehicle.images[0]}")`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

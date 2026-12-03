@@ -58,7 +58,7 @@ export default function SectionBackground({
         data-section-bg
         className="absolute inset-0 ken-burns"
         style={{
-          backgroundImage: `url(${image})`,
+          backgroundImage: `url("${image}")`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           transform: parallax ? "scale(1.18)" : "scale(1.05)",
