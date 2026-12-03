@@ -11,7 +11,7 @@ const VEHICLE_RATES = {
     baseFare: 25.00,
     perMile: 3.25,
     perMinute: 0.75,
-    minimumFare: 95.00,
+    minimumFare: 76.05,
     hourlyRate: 75.00,
     minimumHours: 2,
     airportFee: 15.00,
