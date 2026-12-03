@@ -570,9 +570,19 @@ export default function Booking() {
       // Google Ads "Booking Request" conversion: fires once when the booking
       // request is finalized (confirmation screen). Draft creation at step 1
       // must never count: abandoned sessions are not leads.
+      //
+      // send_to MUST match the label Google Ads shows for the "Booking
+      // Request" action (ID 7907320982): Ads > Goals > Conversions >
+      // Booking Request > Tag setup. A wrong label is the #1 reason an
+      // event that fires in the browser never appears in Ads. The label
+      // below was recorded from that screen when the action was created
+      // Nov 17, 2026 (see google-ads-leads-campaign/build-spec.md).
+      // transaction_id dedupes: one booking can only ever count once
+      // (the action is Count One), even if the event is sent twice.
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
         window.gtag("event", "conversion", {
           send_to: "AW-17781178463/zyehCJbJwLodEN-A3Z5C",
+          transaction_id: bookingId,
         });
       }
     } catch (err: any) {
