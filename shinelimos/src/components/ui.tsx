@@ -185,7 +185,7 @@ export function PageHero({
           className="absolute inset-0 ken-burns"
           data-hero-media
           style={{
-            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.95) 100%), url(${image})`,
+            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.95) 100%), url("${image}")`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
