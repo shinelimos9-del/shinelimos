@@ -22,7 +22,7 @@ export const VEHICLE_RATES: Record<string, VehicleRates> = {
     baseFare: 25.00,
     perMile: 3.25,
     perMinute: 0.75,
-    minimumFare: 76.05,
+    minimumFare: 94.00,
     hourlyRate: 75.00,
     minimumHours: 2,
     airportFee: 15.00,
