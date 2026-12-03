@@ -31,6 +31,8 @@ export default function ServiceDetail() {
       "SUV chauffeur service starts at $95 per hour for a luxury SUV and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours. All rates are starting rates, plus 20% chauffeur gratuity.",
     "sprinter-van-rental":
       "Sprinter van chauffeur service starts at $125 per hour for an Executive Sprinter and $139 per hour for a Premium Sprinter. Hourly bookings start at 2 hours. All rates are starting rates, plus 20% chauffeur gratuity.",
+    "dc-private-tour":
+      "Private DC tours in a Luxury SUV start at $95 per hour — a 2-hour SUV tour is $234.84 all-in, a 3-hour SUV tour is $352.26 all-in. Sedans from $75 per hour (2 hours $185.40 all-in), Mercedes E-Class $89 per hour, Cadillac Escalade $105 per hour, Mercedes S-Class $115 per hour, Executive Sprinter $125 per hour, Premium Sprinter $139 per hour, Party Bus $199 per hour, Mini Coach $249 per hour. Tours are 2 or 3 hours. All rates are starting rates, plus 20% chauffeur gratuity.",
   };
 
   const serviceSchema = {
@@ -100,7 +102,7 @@ export default function ServiceDetail() {
                   <div className="font-serif-lux text-3xl text-white mt-1">Book in 60 seconds</div>
                   <p className="text-sm text-white/70 mt-2">Instant quote with no obligation.</p>
                   <div className="mt-4">
-                    <GoldButton to={`/booking?type=${service.slug.includes("airport") ? "airport" : "one-way"}`}>
+                    <GoldButton to={service.slug === "dc-private-tour" ? "/booking?type=hourly&duration=2%20hours" : `/booking?type=${service.slug.includes("airport") ? "airport" : "one-way"}`}>
                       Reserve Now <ArrowRight className="h-4 w-4" />
                     </GoldButton>
                   </div>
@@ -262,6 +264,210 @@ export default function ServiceDetail() {
                   </div>
                 </Reveal>
               </div>
+            </div>
+          </SectionBackground>
+        </>
+      )}
+
+      {/* Custom DC Private Tour Details Section */}
+      {service.slug === "dc-private-tour" && (
+        <>
+          <GoldDivider />
+          <SectionBackground image="/images/pexels-photo-8425047.webp" overlay="dark" parallax className="py-20 px-6">
+            <div className="mx-auto max-w-6xl">
+              <Reveal>
+                <SectionHeading
+                  eyebrow="Tour Itineraries"
+                  title={<>Two ways to see <em className="text-white not-italic">Washington</em></>}
+                  subtitle="Two hours covers the monuments and the Capitol. Three hours adds Georgetown and the Iwo Jima memorial, with the skyline behind it."
+                />
+              </Reveal>
+
+              <div className="mt-12 grid gap-6 lg:grid-cols-2">
+                {/* 2-hour tour */}
+                <Reveal delay={60}>
+                  <div className="glass rounded-2xl p-6 border border-white/10 h-full hover:border-white/20 transition-all">
+                    <div className="text-[10px] tracking-[0.3em] text-gold uppercase mb-2">2 hours · Monuments &amp; Memorials</div>
+                    <h3 className="font-serif-lux text-2xl text-white mb-1">$234.84 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
+                    <p className="text-sm text-white/60 mb-5">Six stops, about 45 minutes on foot. Pickup at your hotel in downtown DC.</p>
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left text-[11px] tracking-widest text-white/40 uppercase border-b border-white/10">
+                          <th className="py-2 pr-3 font-medium w-24">Time</th>
+                          <th className="py-2 font-medium">Stop</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-white/70">
+                        {[
+                          ["0:00", "Pickup at your hotel, downtown DC"],
+                          ["0:00–0:10", "Drive to the White House — photo stop from Lafayette Square"],
+                          ["0:20–0:30", "Washington Monument and WWII Memorial"],
+                          ["0:35–0:50", "Lincoln Memorial — the longest stop"],
+                          ["0:55–1:05", "Jefferson Memorial, Tidal Basin"],
+                          ["1:10–1:25", "U.S. Capitol, west front photo stop"],
+                          ["1:30–2:00", "Return drive and drop-off"]
+                        ].map(([time, stop]) => (
+                          <tr key={time + stop} className="border-b border-white/5 align-top">
+                            <td className="py-2.5 pr-3 text-white/50 whitespace-nowrap">{time}</td>
+                            <td className="py-2.5">{stop}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="text-xs text-white/50 mt-4 leading-relaxed">The White House stop is from Lafayette Square — Pennsylvania Avenue is closed to traffic in front of the White House.</p>
+                  </div>
+                </Reveal>
+
+                {/* 3-hour tour */}
+                <Reveal delay={120}>
+                  <div className="glass rounded-2xl p-6 border border-white/10 h-full hover:border-white/20 transition-all">
+                    <div className="text-[10px] tracking-[0.3em] text-gold uppercase mb-2">3 hours · Grand DC Tour</div>
+                    <h3 className="font-serif-lux text-2xl text-white mb-1">$352.26 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
+                    <p className="text-sm text-white/60 mb-5">Nine stops, about 1 hour 50 minutes on foot. Everything in the 2-hour tour, plus Georgetown and the Iwo Jima memorial.</p>
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left text-[11px] tracking-widest text-white/40 uppercase border-b border-white/10">
+                          <th className="py-2 pr-3 font-medium w-24">Time</th>
+                          <th className="py-2 font-medium">Stop</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-white/70">
+                        {[
+                          ["0:00", "Pickup at your hotel, downtown DC"],
+                          ["0:00–0:10", "Drive to the White House — photo stop from Lafayette Square"],
+                          ["0:20–0:30", "Washington Monument and WWII Memorial"],
+                          ["0:35–0:50", "Lincoln Memorial — the longest stop"],
+                          ["0:55–1:10", "Jefferson Memorial, Tidal Basin"],
+                          ["1:15–1:35", "Martin Luther King Jr. Memorial and Franklin D. Roosevelt Memorial"],
+                          ["1:40–2:00", "Georgetown — M Street and the waterfront"],
+                          ["2:05–2:20", "Marine Corps War Memorial (Iwo Jima) — DC skyline view"],
+                          ["2:25–2:45", "U.S. Capitol, west front photo stop, drive-by of the Supreme Court and Library of Congress"],
+                          ["2:45–3:00", "Return drive and drop-off"]
+                        ].map(([time, stop]) => (
+                          <tr key={time + stop} className="border-b border-white/5 align-top">
+                            <td className="py-2.5 pr-3 text-white/50 whitespace-nowrap">{time}</td>
+                            <td className="py-2.5">{stop}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="text-xs text-white/50 mt-4 leading-relaxed">If traffic runs heavy or you want longer at one stop, your chauffeur adjusts the order — it is your car for three hours.</p>
+                  </div>
+                </Reveal>
+              </div>
+
+              {/* Tour rates */}
+              <Reveal delay={120}>
+                <div className="mt-6 glass rounded-2xl p-6 border border-white/10">
+                  <h3 className="font-serif-lux text-2xl text-white mb-2">Tour rates</h3>
+                  <p className="text-sm text-white/60 mb-5">All-in prices include the 20% chauffeur gratuity and the 3% card fee. No surprise charges. Extra time is billed at the same hourly rate, per whole hour.</p>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left text-[11px] tracking-widest text-white/40 uppercase border-b border-white/10">
+                          <th className="py-2 pr-3 font-medium">Vehicle</th>
+                          <th className="py-2 pr-3 font-medium">Per hour</th>
+                          <th className="py-2 pr-3 font-medium">2 hours, all-in</th>
+                          <th className="py-2 font-medium">3 hours, all-in</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr className="border-b border-white/10 text-white font-medium bg-white/5">
+                          <td className="py-2.5 pr-3">Luxury SUV <span className="ml-1 text-[10px] tracking-widest text-gold uppercase">Recommended</span></td>
+                          <td className="py-2.5 pr-3">$95</td>
+                          <td className="py-2.5 pr-3">$234.84</td>
+                          <td className="py-2.5">$352.26</td>
+                        </tr>
+                        {[
+                          ["Luxury Sedan", "$75", "$185.40", "$278.10"],
+                          ["Mercedes E-Class", "$89", "$220.01", "$330.01"],
+                          ["Cadillac Escalade", "$105", "$259.56", "$389.34"],
+                          ["Mercedes S-Class", "$115", "$284.28", "$426.42"],
+                          ["Executive Sprinter", "$125", "$309.00", "$463.50"],
+                          ["Premium Sprinter", "$139", "$343.61", "$515.41"],
+                          ["Party Bus", "$199", "$491.93", "$737.89"],
+                          ["Mini Coach", "$249", "$615.53", "$923.29"]
+                        ].map(([vehicle, hourly, twoH, threeH]) => (
+                          <tr key={vehicle} className="border-b border-white/5 text-white/70">
+                            <td className="py-2.5 pr-3">{vehicle}</td>
+                            <td className="py-2.5 pr-3">{hourly}</td>
+                            <td className="py-2.5 pr-3">{twoH}</td>
+                            <td className="py-2.5">{threeH}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-sm text-white/70 mt-5">Traveling with a larger group? The Executive Sprinter seats the whole party together — 2 hours $309.00 all-in, 3 hours $463.50 all-in.</p>
+                </div>
+              </Reveal>
+
+              {/* What's included / good to know */}
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                <Reveal delay={60}>
+                  <div className="glass rounded-2xl p-6 border border-white/10 h-full">
+                    <h3 className="font-serif-lux text-xl text-white mb-4 border-b border-white/10 pb-2">What&rsquo;s included</h3>
+                    <ul className="space-y-2.5 text-sm text-white/70">
+                      {[
+                        "Private chauffeur and vehicle for 2 or 3 hours",
+                        "Pickup and drop-off anywhere in Washington, DC",
+                        "Photo stops at the White House, the National Mall, and the Capitol",
+                        "Your route, on your schedule — swap any stop",
+                        "Complimentary bottled water, free WiFi, and phone chargers",
+                        "Free cancellation up to 24 hours before pickup"
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 text-white mt-0.5 shrink-0" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+                <Reveal delay={120}>
+                  <div className="glass rounded-2xl p-6 border border-white/10 h-full">
+                    <h3 className="font-serif-lux text-xl text-white mb-4 border-b border-white/10 pb-2">Good to know</h3>
+                    <ul className="space-y-2.5 text-sm text-white/70">
+                      <li className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40 mt-2 shrink-0" />
+                        <span>Monument interior tickets are not included — the Washington Monument and Capitol tours need timed-entry tickets, which you book in advance.</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40 mt-2 shrink-0" />
+                        <span>No licensed tour guide: your chauffeur drives and knows the city; you explore each sight on foot.</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/40 mt-2 shrink-0" />
+                        <span>Arlington National Cemetery is not part of the standard route — the tour stops at the Iwo Jima memorial just outside it, with the DC skyline behind it.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </Reveal>
+              </div>
+
+              {/* Tour FAQs */}
+              <Reveal delay={120}>
+                <div className="mt-6 glass rounded-2xl p-6 border border-white/10">
+                  <h3 className="font-serif-lux text-2xl text-white mb-5">Tour questions</h3>
+                  <div className="space-y-5">
+                    <div>
+                      <h4 className="text-white font-medium">Is this a guided tour?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">No. Your chauffeur drives and knows the city; you explore each stop on foot, at your own pace. If you want a licensed guide, ask us when you book and we will tell you honestly what we can and cannot arrange.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">Where do you pick up?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Your hotel or address anywhere in Washington, DC, and drop-off at the same place — or a restaurant of your choice in the city, if you would rather end the tour there.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">Can we change the stops?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Yes. The route above is the plan, not a rule. Tell your chauffeur what matters to you — more time at the Lincoln Memorial, a swing past Union Station, a photo at the Supreme Court — and the route bends to you.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">What if we need more time?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Extra hours are billed at the same hourly rate, per whole hour. Just tell your chauffeur, and the time extends. Cancellation is free up to 24 hours before pickup.</p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </SectionBackground>
         </>
