@@ -4,7 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -17,7 +16,10 @@ export default defineConfig({
     },
   },
   build: {
-    target: "esnext",
+    // es2019 (not esnext): esbuild downlevels modern syntax (?., ??, etc.)
+    // so the bundle parses on older Safari. esnext shipped untranspiled
+    // JS that left the homepage blank/black on older MacBook Safari.
+    target: "es2019",
     minify: "esbuild",
     cssMinify: true,
     rollupOptions: {
