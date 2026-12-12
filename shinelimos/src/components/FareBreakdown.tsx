@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 // Luxy-style fare breakdown: the quote shows the base fare up front and
-// one tap on the car opens the all-inclusive total — base fare + 20%
+// one tap on the car opens the all-inclusive total — base fare + 15%
 // chauffeur gratuity + 3% credit card fee (+ any surcharges) = total.
 // Reads the backend's price_breakdown (POST /bookings/quote); renders
 // nothing when no breakdown is present, so quotes without one are
@@ -50,7 +50,7 @@ export default function FareBreakdown({
   if (num(breakdown.tolls) > 0) rows.push({ label: "Tolls", value: num(breakdown.tolls) });
   if (num(breakdown.parking) > 0) rows.push({ label: "Parking", value: num(breakdown.parking) });
   if (num(breakdown.gratuity) > 0)
-    rows.push({ label: "Chauffeur gratuity (20%)", value: num(breakdown.gratuity) });
+    rows.push({ label: "Chauffeur gratuity (15%)", value: num(breakdown.gratuity) });
   if (num(breakdown.creditCardFee) > 0)
     rows.push({ label: "Credit card fee (3%)", value: num(breakdown.creditCardFee) });
   if (num(breakdown.discount) > 0)
