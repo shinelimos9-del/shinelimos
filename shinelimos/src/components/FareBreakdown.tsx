@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 
 // Luxy-style fare breakdown: the quote shows the base fare up front and
 // one tap on the car opens the all-inclusive total — base fare + 20%
-// chauffeur gratuity + 3% credit card fee (+ any surcharges) = total.
+// gratuity and fees folded into the one all-in price (+ any surcharges) = total.
 // Reads the backend's price_breakdown (POST /bookings/quote); renders
 // nothing when no breakdown is present, so quotes without one are
 // unaffected.

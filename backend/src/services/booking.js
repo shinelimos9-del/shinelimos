@@ -323,7 +323,7 @@ const processTripSegments = async (tripData) => {
 // capacity and price every suitable vehicle with the Instant Quote
 // Pricing Engine (pricingEngine.calculateQuote). The quote and the
 // booking run this same code, so quote prices always match booking
-// prices exactly (same rates + 20% gratuity).
+// prices exactly (same rates, with gratuity and fees folded into the one all-in price).
 //
 // loyalty is the validated result from loyalty.validateLoyalty
 // ({ applied, code }) — optional. When applied, every vehicle gets

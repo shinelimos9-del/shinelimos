@@ -395,7 +395,7 @@ export type Location = {
   slug: string;
   // Live-quoted sedan airport-transfer fares (Dec 2, 2026; one-way, Dec 10
   // 10:00 AM, 2 passengers). fromPrice is the LOWEST sedan BASE fare across
-  // DCA/IAD/BWI — base only, 20% gratuity + 3% card fee on top. airportFares
+  // DCA/IAD/BWI — base only; gratuity and fees are folded into the one all-in price. airportFares
   // give the base + all-in total per airport. Optional: only the 20 new
   // towns carry these; the 9 older pages are unchanged.
   fromPrice?: number;
