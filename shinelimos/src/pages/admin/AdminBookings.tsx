@@ -999,16 +999,7 @@ export default function AdminBookings() {
                       <span>🎆 Holiday (20%)</span>
                     </label>
 
-                    <label className="flex items-center gap-2.5 text-sm text-white/90 font-medium cursor-pointer bg-white/[0.03] p-3.5 rounded-2xl border border-white/10 hover:bg-white/[0.06] transition-colors">
-                      <input
-                        type="checkbox"
-                        checked={finalOptions.includeGratuity !== false}
-                        onChange={(e) => setFinalOptions((prev: any) => ({ ...prev, includeGratuity: e.target.checked }))}
-                        className="rounded accent-purple-500 w-5 h-5 cursor-pointer shrink-0"
-                      />
-                      <span>🎩 Gratuity (20%)</span>
-                    </label>
-                  </div>
+
                 </div>
 
                 {/* Live Itemized Breakdown Table */}
