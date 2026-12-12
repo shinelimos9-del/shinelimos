@@ -1006,7 +1006,7 @@ export default function AdminBookings() {
                         onChange={(e) => setFinalOptions((prev: any) => ({ ...prev, includeGratuity: e.target.checked }))}
                         className="rounded accent-purple-500 w-5 h-5 cursor-pointer shrink-0"
                       />
-                      <span>🎩 Gratuity (20%)</span>
+                      <span>🎩 Gratuity (15%)</span>
                     </label>
                   </div>
                 </div>
@@ -1109,7 +1109,7 @@ export default function AdminBookings() {
                   {liveQuote.breakdown.holidaySurcharge > 0 && <div className="flex justify-between text-amber-300 text-sm"><span>Holiday Surcharge (20%):</span><span className="font-mono">${liveQuote.breakdown.holidaySurcharge.toFixed(2)}</span></div>}
                   <div className="flex justify-between items-center text-white/80 text-sm">
                     <div className="flex items-center gap-2">
-                      <span>Gratuity (20%):</span>
+                      <span>Gratuity (15%):</span>
                       <button
                         type="button"
                         onClick={() => setFinalOptions((prev: any) => ({ ...prev, includeGratuity: prev.includeGratuity === false ? true : false }))}
@@ -1118,7 +1118,7 @@ export default function AdminBookings() {
                             ? 'bg-purple-500/15 text-purple-300 hover:bg-purple-500/25 border-purple-500/30'
                             : 'bg-white/5 text-white/40 hover:text-white border-white/10'
                         }`}
-                        title={finalOptions.includeGratuity !== false ? "Click to remove 20% gratuity" : "Click to add 20% gratuity"}
+                        title={finalOptions.includeGratuity !== false ? "Click to remove 15% gratuity" : "Click to add 15% gratuity"}
                       >
                         {finalOptions.includeGratuity !== false ? 'Remove' : '+ Add Gratuity'}
                       </button>
