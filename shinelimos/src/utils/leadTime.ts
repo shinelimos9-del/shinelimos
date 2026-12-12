@@ -1,10 +1,10 @@
-// Online bookings need at least 2 hours lead time (owner rule, Dec 12 2026).
+// Online bookings need at least 1 hour lead time (owner rule, Dec 12 2026).
 // All pickup dates/times are wall-clock in America/New_York: the date field
 // is date-only (YYYY-MM-DD) and the time field is separate ("h:mm AM/PM").
 export const LEAD_TIME_MESSAGE =
-  "For pickups within 2 hours, please call us at (202) 951-7172 and we'll help you book.";
+  "For pickups within 1 hour, please call us at (202) 951-7172 and we'll help you book.";
 
-export const LEAD_TIME_MS = 2 * 60 * 60 * 1000;
+export const LEAD_TIME_MS = 1 * 60 * 60 * 1000;
 const TIME_ZONE = "America/New_York";
 
 type ZonedParts = { year: number; month: number; day: number; hour: number; minute: number };
@@ -31,7 +31,7 @@ export function todayInNewYork(now: Date = new Date()): string {
   return `${p.year}-${pad(p.month)}-${pad(p.day)}`;
 }
 
-/** Default pickup: now + 2 hours, rounded up to the next 15 minutes (NY time). */
+/** Default pickup: now + 1 hour, rounded up to the next 15 minutes (NY time). */
 export function getDefaultPickup(now: Date = new Date()): { date: string; time: string } {
   const quarterMs = 15 * 60 * 1000;
   const target = new Date(Math.ceil((now.getTime() + LEAD_TIME_MS) / quarterMs) * quarterMs);
@@ -69,7 +69,7 @@ export function pickupInstant(date: string, time: string): Date | null {
   return new Date(instant);
 }
 
-/** True when the pickup is in the past or less than 2 hours from now. */
+/** True when the pickup is in the past or less than 1 hour from now. */
 export function isWithinLeadTime(date: string, time: string, now: Date = new Date()): boolean {
   const pickup = pickupInstant(date, time);
   if (!pickup) return false;
