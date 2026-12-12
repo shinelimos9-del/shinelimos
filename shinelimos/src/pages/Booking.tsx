@@ -132,7 +132,7 @@ export default function Booking() {
   // while a quote or confirmation is in flight the buttons show a
   // spinner and are disabled, so a tap always gets instant feedback.
 
-  const initialData: BookingData = {
+  const defaultPickup = getDefaultPickup(); const defaultPickup = getDefaultPickup(); const initialData: BookingData = {
     type: (params.get("type") || "one-way") as string,
     pax: Number(params.get("pax")) || 2,
     bags: 0,
@@ -141,8 +141,8 @@ export default function Booking() {
     segments: [
       {
         id: 1,
-        date: params.get("date") || "",
-        time: params.get("time") || "",
+        date: params.get("date") || defaultPickup.date,
+        time: params.get("time") || defaultPickup.time,
         duration: params.get("duration") || ((params.get("type") || "") === "hourly" ? "2 hours" : ""),
         pickup: params.get("pickup") || "",
         pickup_details: { 
@@ -260,8 +260,8 @@ export default function Booking() {
           setError(`Please fill in Date, Start Time, Pick-up${isHourly ? "" : ", and Drop-off"} for Segment ${i + 1}.`);
           return;
         }
-        if (seg.date < new Date().toLocaleDateString("en-CA")) {
-          setError(`Trip date cannot be in the past for Segment ${i + 1}. Please choose today or a future date.`);
+        if (isWithinLeadTime(seg.date, seg.time)) {
+          setError(LEAD_TIME_MESSAGE);
           return;
         }
       }
@@ -382,7 +382,7 @@ export default function Booking() {
       seg?.pickup &&
       seg.pickup_details?.lat != null &&
       (isHourly || (seg?.dropoff && seg.dropoff_details?.lat != null)) &&
-      seg.date >= new Date().toLocaleDateString("en-CA");
+      seg.date >= todayInNewYork() && !isWithinLeadTime(seg.date, seg.time);
     if (!ready) {
       step1QuoteKey.current = "";
       setStep1Quote(null);
@@ -831,10 +831,10 @@ export default function Booking() {
             {step === 2 && <Step4Contact data={data} update={update} vehicle={selectedVehicle} />}
             {step === 3 && <Step3Summary data={data} vehicle={selectedVehicle} />}
 
-            {error && (
+            {(error || (step === 0 && data.segments.some((seg) => !!seg.date && !!seg.time && isWithinLeadTime(seg.date, seg.time)))) && (
               <div className="mt-8 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2">
                 <span className="shrink-0 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                {error}
+                {error || LEAD_TIME_MESSAGE}
               </div>
             )}
 
@@ -908,7 +908,7 @@ function DateField({ value, onChange }: { value: string; onChange: (v: string) =
         <input
           ref={inputRef}
           type="date"
-          min={new Date().toLocaleDateString("en-CA")}
+          min={todayInNewYork()}
           className={`${inputCls()} pr-11`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
