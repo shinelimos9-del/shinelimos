@@ -86,7 +86,7 @@ export default function MyBooking() {
               <div className="flex items-start gap-2"><MapPin size={16} className="text-gold shrink-0 mt-0.5" /><span><span className="text-white/50">Pickup: </span>{booking.pickup_location}</span></div>
               <div className="flex items-start gap-2"><MapPin size={16} className="text-white/40 shrink-0 mt-0.5" /><span><span className="text-white/50">Drop-off: </span>{booking.dropoff_location}</span></div>
               <div className="flex flex-wrap gap-4 text-white/60 text-xs pt-1">
-                <span className="flex items-center gap-1"><Calendar size={13} /> {booking.date ? new Date(booking.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : ""}</span>
+                <span className="flex items-center gap-1"><Calendar size={13} /> {booking.date ? new Date(booking.date).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" }) : ""}</span>
                 <span className="flex items-center gap-1"><Clock size={13} /> {booking.start_time}</span>
               </div>
             </div>

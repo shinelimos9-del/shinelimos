@@ -32,9 +32,15 @@ async function generateUniqueConfirmationCode(BookingModel) {
   throw new Error("Could not generate a unique confirmation code");
 }
 
-// Eastern-time display for a trip date (Phase 2.2 fixed the same UTC
-// slip in the driver email: a UTC server formats a 7 PM ET trip as the
-// next day unless timeZone is set). Display only; nothing stored changes.
+// Display for a trip date. Trip dates are date-only values: the booking
+// form sends the picked calendar date as "YYYY-MM-DD" and it is stored
+// (Mongoose Date) at UTC midnight, with the pickup time kept separately
+// in start_time as a local America/New_York wall-clock string. Formatting
+// that instant in America/New_York (or any viewer/server timezone west of
+// UTC) renders the previous evening, i.e. one day early, so the date must
+// be formatted in UTC to show the calendar date the customer picked,
+// regardless of where it is viewed. Display only; nothing stored changes.
+// (Name kept for existing callers in emails/receipts.)
 function formatTripDateEastern(date) {
   if (!date) return "";
   try {
@@ -43,7 +49,7 @@ function formatTripDateEastern(date) {
       year: "numeric",
       month: "long",
       day: "numeric",
-      timeZone: "America/New_York",
+      timeZone: "UTC",
     });
   } catch (error) {
     return "";

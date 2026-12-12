@@ -148,7 +148,7 @@ export default function DriverTrips() {
                     <div className="flex items-start gap-2"><MapPin size={16} className="text-white/40 shrink-0 mt-0.5" /><span><span className="text-white/50">Drop-off: </span>{trip.dropoff_location}</span></div>
                     {trip.stops.length > 0 && <div className="text-white/50 text-xs pl-6">Stops: {trip.stops.map((s) => s.location).join(" · ")}</div>}
                     <div className="flex flex-wrap gap-4 text-white/60 text-xs pt-1">
-                      <span className="flex items-center gap-1"><Calendar size={13} /> {trip.date ? new Date(trip.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "Date to be confirmed"}</span>
+                      <span className="flex items-center gap-1"><Calendar size={13} /> {trip.date ? new Date(trip.date).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "Date to be confirmed"}</span>
                       <span className="flex items-center gap-1"><Clock size={13} /> {trip.start_time}</span>
                       <span className="flex items-center gap-1"><User size={13} /> {trip.passenger_name}{trip.passenger_phone ? ` · ${trip.passenger_phone}` : ""}</span>
                     </div>

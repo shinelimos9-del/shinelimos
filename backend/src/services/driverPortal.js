@@ -244,11 +244,11 @@ async function sendDriverAssignmentEmail(booking, driver) {
   const passengerPhone = (passenger.primary_phone && passenger.primary_phone.number)
     || (booker.primary_phone && booker.primary_phone.number)
     || "Not provided";
-  // Phase 2.2: render the date in America/New_York. Without a timeZone,
-  // a UTC server formats an evening ET trip (e.g. Nov 2, 7 PM ET) as the
-  // next day (Nov 3). The stored trip date is untouched — display only.
+  // Trip dates are date-only values stored at UTC midnight (the picked
+  // calendar date; pickup time is separate in start_time). Rendering in
+  // America/New_York shifts them to the previous day, so format in UTC.
   // The same dateStr feeds the subject line, so it is fixed there too.
-  const dateStr = trip.date ? new Date(trip.date).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" }) : "See booking";
+  const dateStr = trip.date ? new Date(trip.date).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) : "See booking";
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
       <h2 style="color: #111; text-align: center;">Shine Limos — New Trip Assigned</h2>

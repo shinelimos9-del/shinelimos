@@ -57,9 +57,15 @@ export default function BookingDetailModal({
   // backend too — this only hides the Edit control in the UI).
   const isReschedulable = booking.booking_status !== "completed" && booking.booking_status !== "cancelled";
 
+  // Trip dates are date-only values stored at UTC midnight (the picked
+  // calendar date), with the pickup time kept separately in start_time.
+  // Always format them in UTC (moment.utc / timeZone: "UTC"); formatting
+  // in the viewer's timezone (e.g. America/New_York) shifts the date to
+  // the previous day. This also keeps the edit field on the picked date
+  // so saving a reschedule cannot move the booking back a day.
   const startEditingSchedule = () => {
     const trip = (booking.trip_details && booking.trip_details[0]) || {};
-    setEditDate(trip.date ? moment(trip.date).format("YYYY-MM-DD") : "");
+    setEditDate(trip.date ? moment.utc(trip.date).format("YYYY-MM-DD") : "");
     setEditTime(trip.start_time || "");
     setScheduleError("");
     setScheduleNote("");
@@ -380,7 +386,7 @@ export default function BookingDetailModal({
                       <div className="font-semibold text-white truncate flex items-center gap-2">
                         <Calendar size={16} className="text-gold" />
                         <span>
-                          {primaryTrip.date ? moment(primaryTrip.date).format("MMM DD, YYYY") : booking.date || "N/A"}
+                          {primaryTrip.date ? moment.utc(primaryTrip.date).format("MMM DD, YYYY") : booking.date || "N/A"}
                           {primaryTrip.start_time ? ` @ ${primaryTrip.start_time}` : ""}
                         </span>
                       </div>
@@ -742,7 +748,7 @@ export default function BookingDetailModal({
                   <div className="bg-black/40 p-3.5 rounded-xl border border-white/5 space-y-1">
                     <span className="text-white/40 uppercase tracking-wider block">Pickup Date</span>
                     <span className="font-bold text-white text-sm">
-                      {primaryTrip.date ? moment(primaryTrip.date).format("DD MMMM YYYY") : "N/A"}
+                      {primaryTrip.date ? moment.utc(primaryTrip.date).format("DD MMMM YYYY") : "N/A"}
                     </span>
                   </div>
 
