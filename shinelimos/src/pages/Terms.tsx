@@ -40,7 +40,7 @@ export default function Terms() {
       title: "Payment",
       content: [
         "Payment is due before or at the time of service unless other arrangements have been made in advance.",
-        "A 20% driver gratuity is automatically calculated and added to all reservations.",
+        "A 15% driver gratuity is automatically calculated and added to all reservations.",
         "We accept major credit cards and other approved payment methods.",
         "Note: A 3% credit card processing fee applies to all credit card payments."
       ]
