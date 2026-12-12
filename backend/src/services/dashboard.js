@@ -278,7 +278,7 @@ exports.getBookingsCsv = async (query = {}) => {
     for (const b of report.bookings) {
         lines.push([
             b.id, b.created_at ? moment(b.created_at).format("YYYY-MM-DD") : "",
-            b.trip_date ? moment(b.trip_date).format("YYYY-MM-DD") : "",
+            b.trip_date ? moment.utc(b.trip_date).format("YYYY-MM-DD") : "",
             b.pickup, b.dropoff, b.trip_type, b.customer_name, b.customer_email,
             b.vehicle_name, b.driver_name, b.booking_status, b.payment_status,
             b.estimated_price ?? "", b.source,

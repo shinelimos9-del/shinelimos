@@ -39,7 +39,7 @@ const notifyAdmin = async (booking, type = "Booking", message = "New booking rec
 			dropoff: booking.trip_details[0].dropoff_location,
 			estimated_price: booking.vehicle_details.estimated_price,
 			vehicle_name: booking.vehicle_details.vehicle_name,
-			date: moment(booking.trip_details[0].date).format("MMM DD, YYYY"),
+			date: moment.utc(booking.trip_details[0].date).format("MMM DD, YYYY"),
 			time: formatTimeWithAmPm(booking.trip_details[0].start_time),
 			message: message,
 			type: type,
@@ -599,7 +599,7 @@ exports.finalizeBooking = async (bookingId, vehicleDetails, contactDetails, spec
 								<p style="margin: 10px 0; font-size: 14px;"><strong>Vehicle Requested:</strong> ${updated.vehicle_details?.vehicle_name || 'N/A'}</p>
 								<p style="margin: 10px 0; font-size: 14px;"><strong>Pickup:</strong> ${updated.trip_details[0]?.pickup_location}</p>
 								<p style="margin: 10px 0; font-size: 14px;"><strong>Drop-off:</strong> ${updated.trip_details[0]?.dropoff_location}</p>
-								<p style="margin: 10px 0; font-size: 14px;"><strong>Date & Time:</strong> ${moment(updated.trip_details[0]?.date).format("MMM DD, YYYY")} at ${formatTimeWithAmPm(updated.trip_details[0]?.start_time)}</p>
+								<p style="margin: 10px 0; font-size: 14px;"><strong>Date & Time:</strong> ${moment.utc(updated.trip_details[0]?.date).format("MMM DD, YYYY")} at ${formatTimeWithAmPm(updated.trip_details[0]?.start_time)}</p>
 								<p style="margin: 10px 0; font-size: 14px;"><strong>Estimated Price:</strong> $${updated.vehicle_details?.estimated_price || 'N/A'}</p>
 							</div>
 
@@ -640,7 +640,7 @@ exports.finalizeBooking = async (bookingId, vehicleDetails, contactDetails, spec
 								<p style="margin: 8px 0; font-size: 14px;"><strong>Vehicle Requested:</strong> ${updated.vehicle_details?.vehicle_name || 'N/A'}</p>
 								<p style="margin: 8px 0; font-size: 14px;"><strong>Pickup:</strong> ${updated.trip_details[0]?.pickup_location}</p>
 								<p style="margin: 8px 0; font-size: 14px;"><strong>Drop-off:</strong> ${updated.trip_details[0]?.dropoff_location}</p>
-								<p style="margin: 8px 0; font-size: 14px;"><strong>Date & Time:</strong> ${moment(updated.trip_details[0]?.date).format("MMM DD, YYYY")} at ${formatTimeWithAmPm(updated.trip_details[0]?.start_time)}</p>
+								<p style="margin: 8px 0; font-size: 14px;"><strong>Date & Time:</strong> ${moment.utc(updated.trip_details[0]?.date).format("MMM DD, YYYY")} at ${formatTimeWithAmPm(updated.trip_details[0]?.start_time)}</p>
 								<p style="margin: 8px 0; font-size: 14px;"><strong>Estimated Price:</strong> $${updated.vehicle_details?.estimated_price || 'N/A'}</p>
 							</div>
 
