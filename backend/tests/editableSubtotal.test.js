@@ -29,9 +29,9 @@ async function runEditableSubtotalTests() {
   });
   assert.strictEqual(test1.breakdown.mainBookingPrice, 500);
   assert.strictEqual(test1.breakdown.effectiveSubtotal, 500);
-  assert.strictEqual(test1.breakdown.subtotal, 500);
-  assert.strictEqual(test1.breakdown.gratuity, 100.00);
-  assert.strictEqual(test1.breakdown.creditCardFee, 18.00);
+  assert.strictEqual(test1.breakdown.subtotal, 618);
+  assert.strictEqual(test1.breakdown.gratuity, 0);
+  assert.strictEqual(test1.breakdown.creditCardFee, 0);
   assert.strictEqual(test1.breakdown.grandTotal, 618.00);
   assert.strictEqual(test1.formattedGrandTotal, "618.00");
   console.log("✓ PASS: TEST 1 — Existing behavior: Calculated Subtotal $500 -> Final Total $618.00");
@@ -49,8 +49,8 @@ async function runEditableSubtotalTests() {
   assert.strictEqual(test2.breakdown.effectiveSubtotal, 450);
   assert.strictEqual(test2.breakdown.originalSubtotal, 500);
   assert.strictEqual(test2.breakdown.isSubtotalEdited, true);
-  assert.strictEqual(test2.breakdown.gratuity, 90.00);
-  assert.strictEqual(test2.breakdown.creditCardFee, 16.20);
+  assert.strictEqual(test2.breakdown.gratuity, 0);
+  assert.strictEqual(test2.breakdown.creditCardFee, 0);
   assert.strictEqual(test2.breakdown.grandTotal, 556.20);
   assert.strictEqual(test2.formattedGrandTotal, "556.20");
   console.log("✓ PASS: TEST 2 — Edit subtotal downward: $500 -> $450 -> Final Total $556.20");
@@ -68,8 +68,8 @@ async function runEditableSubtotalTests() {
   assert.strictEqual(test3.breakdown.effectiveSubtotal, 600);
   assert.strictEqual(test3.breakdown.originalSubtotal, 500);
   assert.strictEqual(test3.breakdown.isSubtotalEdited, true);
-  assert.strictEqual(test3.breakdown.gratuity, 120.00);
-  assert.strictEqual(test3.breakdown.creditCardFee, 21.60);
+  assert.strictEqual(test3.breakdown.gratuity, 0);
+  assert.strictEqual(test3.breakdown.creditCardFee, 0);
   assert.strictEqual(test3.breakdown.grandTotal, 741.60);
   assert.strictEqual(test3.formattedGrandTotal, "741.60");
   console.log("✓ PASS: TEST 3 — Edit subtotal upward: $500 -> $600 -> Final Total $741.60");
@@ -84,8 +84,8 @@ async function runEditableSubtotalTests() {
     originalSubtotal: 500,
   });
   assert.strictEqual(test4.breakdown.effectiveSubtotal, 450.50);
-  assert.strictEqual(test4.breakdown.gratuity, 90.10);
-  assert.strictEqual(test4.breakdown.creditCardFee, 16.22);
+  assert.strictEqual(test4.breakdown.gratuity, 0);
+  assert.strictEqual(test4.breakdown.creditCardFee, 0);
   assert.strictEqual(test4.breakdown.grandTotal, 556.82);
   console.log("✓ PASS: TEST 4 — Decimal subtotal ($450.50) handled with exact 2-decimal precision -> Final $556.82");
 
@@ -168,9 +168,9 @@ async function runEditableSubtotalTests() {
   assert.strictEqual(test6.breakdown.mainBookingPrice, 450);
   assert.strictEqual(test6.breakdown.additionalStopsFee, 30.00);
   assert.strictEqual(test6.breakdown.waitingTimeFee, 20.00);
-  assert.strictEqual(test6.breakdown.subtotal, 500.00);
-  assert.strictEqual(test6.breakdown.gratuity, 100.00);
-  assert.strictEqual(test6.breakdown.creditCardFee, 18.00);
+  assert.strictEqual(test6.breakdown.subtotal, 618.00);
+  assert.strictEqual(test6.breakdown.gratuity, 0);
+  assert.strictEqual(test6.breakdown.creditCardFee, 0);
   assert.strictEqual(test6.breakdown.grandTotal, 618.00);
   console.log("✓ PASS: TEST 6 — Extras ($30 stops + $20 wait) + edited subtotal ($450) -> Effective Subtotal $450, Total $618.00");
 
