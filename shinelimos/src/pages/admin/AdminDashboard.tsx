@@ -986,7 +986,7 @@ export default function AdminDashboard() {
                       />
                       <span>🎆 Holiday (20%)</span>
                     </label>
-
+                      </div>
                 </div>
 
                 {/* Live Itemized Breakdown Table */}
