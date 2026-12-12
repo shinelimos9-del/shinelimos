@@ -42,7 +42,7 @@ export default function Terms() {
         "Payment is due before or at the time of service unless other arrangements have been made in advance.",
         "The quoted price is one all-in price including gratuity and fees; no separate gratuity or card fee is added.",
         "We accept major credit cards and other approved payment methods.",
-        "Note: A 3% credit card processing fee applies to all credit card payments."
+        "Note: No separate gratuity or card fee is added to the quoted all-in price."
       ]
     },
     {

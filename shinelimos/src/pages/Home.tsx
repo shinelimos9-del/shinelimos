@@ -404,7 +404,7 @@ export default function Home() {
               {[
                 { title: "Vetted, Suited Chauffeurs", body: "Background-checked, defensive-driving certified, and trained in the protocols of diplomatic and executive travel." },
                 { title: "Flight & Traffic Intelligence", body: "Our dispatch system monitors every flight and traffic incident in real time, adjusting your pickup automatically." },
-                { title: "Transparent Pricing", body: "No surge pricing, no hidden fees — your rate as one all-in price including gratuity and fees, confirmed before you book." },
+                { title: "Transparent Pricing", body: "No surge pricing, no hidden fees — your rate with gratuity and fees folded into the one all-in price, confirmed before you book." },
                 { title: "Discretion Guaranteed", body: "NDAs available on request. Manifests, routes and passenger lists handled with absolute confidentiality." },
               ].map((f, i) => (
                 <Reveal key={f.title} delay={i * 100} variant="right">
