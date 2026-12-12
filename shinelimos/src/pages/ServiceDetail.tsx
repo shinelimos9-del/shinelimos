@@ -18,21 +18,21 @@ export default function ServiceDetail() {
   if (!service) return <Navigate to="/services" replace />;
 
   // GEO Phase G2: direct-answer rate text (approved partner rate sheet, 2026-10-21)
-  // plus 20% chauffeur gratuity. Only services with verified rates get a block;
+  // shown as one all-in price including gratuity and fees. Only services with verified rates get a block;
   // party-bus and luxury-car-rental are deliberately left without one.
   const rateAnswers: Record<string, string> = {
     "airport-limo-service":
-      "Airport transfers start at $85 for a sedan from Reagan National Airport (DCA), $99 from Dulles International Airport (IAD), and $125 from Baltimore/Washington International Airport (BWI). Luxury SUVs start at $115 from DCA, $135 from IAD, and $159 from BWI. Executive Sprinters start at $165 from DCA, $189 from IAD, and $215 from BWI. All rates are starting rates, plus 20% chauffeur gratuity, and vary by exact pickup and drop-off location.",
+      "Airport transfers start at $85 for a sedan from Reagan National Airport (DCA), $99 from Dulles International Airport (IAD), and $125 from Baltimore/Washington International Airport (BWI). Luxury SUVs start at $115 from DCA, $135 from IAD, and $159 from BWI. Executive Sprinters start at $165 from DCA, $189 from IAD, and $215 from BWI. All rates are starting rates, shown as one all-in price including gratuity and fees, and vary by exact pickup and drop-off location.",
     "wedding-limo-service":
-      "Wedding transportation starts at $89 per hour for a luxury sedan, $105 per hour for a luxury SUV, $115 per hour for a Premium SUV / Escalade, and $139 per hour for a Sprinter van. All rates are starting rates, plus 20% chauffeur gratuity.",
+      "Wedding transportation starts at $89 per hour for a luxury sedan, $105 per hour for a luxury SUV, $115 per hour for a Premium SUV / Escalade, and $139 per hour for a Sprinter van. All rates are starting rates, shown as one all-in price including gratuity and fees.",
     "black-car-service":
-      "Hourly chauffeur service starts at $75 per hour for a luxury sedan, $89 per hour for a Mercedes E-Class, $115 per hour for a Mercedes S-Class, $95 per hour for a luxury SUV, and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours for sedan and SUV services. All rates are starting rates, plus 20% chauffeur gratuity.",
+      "Hourly chauffeur service starts at $75 per hour for a luxury sedan, $89 per hour for a Mercedes E-Class, $115 per hour for a Mercedes S-Class, $95 per hour for a luxury SUV, and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours for sedan and SUV services. All rates are starting rates, shown as one all-in price including gratuity and fees.",
     "suv-limo-service":
-      "SUV chauffeur service starts at $95 per hour for a luxury SUV and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours. All rates are starting rates, plus 20% chauffeur gratuity.",
+      "SUV chauffeur service starts at $95 per hour for a luxury SUV and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours. All rates are starting rates, shown as one all-in price including gratuity and fees.",
     "sprinter-van-rental":
-      "Sprinter van chauffeur service starts at $125 per hour for an Executive Sprinter and $139 per hour for a Premium Sprinter. Hourly bookings start at 2 hours. All rates are starting rates, plus 20% chauffeur gratuity.",
+      "Sprinter van chauffeur service starts at $125 per hour for an Executive Sprinter and $139 per hour for a Premium Sprinter. Hourly bookings start at 2 hours. All rates are starting rates, shown as one all-in price including gratuity and fees.",
     "dc-private-tour":
-      "Private DC tours in a Luxury SUV start at $95 per hour — a 2-hour SUV tour is $234.84 all-in, a 3-hour SUV tour is $352.26 all-in. Sedans from $75 per hour (2 hours $185.40 all-in), Mercedes E-Class $89 per hour, Cadillac Escalade $105 per hour, Mercedes S-Class $115 per hour, Executive Sprinter $125 per hour, Premium Sprinter $139 per hour, Party Bus $199 per hour, Mini Coach $249 per hour. Tours are 2 or 3 hours. All rates are starting rates, plus 20% chauffeur gratuity.",
+      "Private DC tours in a Luxury SUV start at $95 per hour — a 2-hour SUV tour is $234.84 all-in, a 3-hour SUV tour is $352.26 all-in. Sedans from $75 per hour (2 hours $185.40 all-in), Mercedes E-Class $89 per hour, Cadillac Escalade $105 per hour, Mercedes S-Class $115 per hour, Executive Sprinter $125 per hour, Premium Sprinter $139 per hour, Party Bus $199 per hour, Mini Coach $249 per hour. Tours are 2 or 3 hours. All rates are starting rates, shown as one all-in price including gratuity and fees.",
   };
 
   const serviceSchema = {
@@ -360,7 +360,7 @@ export default function ServiceDetail() {
               <Reveal delay={120}>
                 <div className="mt-6 glass rounded-2xl p-6 border border-white/10">
                   <h3 className="font-serif-lux text-2xl text-white mb-2">Tour rates</h3>
-                  <p className="text-sm text-white/60 mb-5">All-in prices include the 20% chauffeur gratuity and the 3% card fee. No surprise charges. Extra time is billed at the same hourly rate, per whole hour.</p>
+                  <p className="text-sm text-white/60 mb-5">All-in prices include gratuity and fees in one all-in price, with no separate gratuity or card fee added. No surprise charges. Extra time is billed at the same hourly rate, per whole hour.</p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>

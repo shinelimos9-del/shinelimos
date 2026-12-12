@@ -145,7 +145,7 @@ export default function LocationDetail() {
                 <div className="mt-10">
                   <h3 className="font-serif-lux text-2xl text-white mb-4">Sedan airport transfer fares from {loc.city}</h3>
                   <p className="text-white/70 leading-relaxed text-sm mb-4">
-                    One-way Executive Sedan fares. The all-in total adds the 20% chauffeur gratuity and the 3% card fee to the base fare.
+                    One-way Executive Sedan fares. The all-in total adds gratuity and fees in one all-in price, with no separate gratuity or card fee added to the base fare.
                   </p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
