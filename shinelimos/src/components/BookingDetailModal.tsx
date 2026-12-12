@@ -855,7 +855,7 @@ export default function BookingDetailModal({
                   )}
 
                   {priceBreakdown.gratuity > 0 && (
-                    <div className="flex justify-between text-white/70"><span>Gratuity / Driver Tip (20%):</span><span className="font-mono">${priceBreakdown.gratuity.toFixed(2)}</span></div>
+                    <div className="flex justify-between text-white/70"><span>Gratuity / Driver Tip (15%):</span><span className="font-mono">${priceBreakdown.gratuity.toFixed(2)}</span></div>
                   )}
 
                   {priceBreakdown.creditCardFee > 0 && (
