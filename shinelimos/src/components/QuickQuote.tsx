@@ -4,7 +4,7 @@ import { GoldButton } from "./ui";
 import FareBreakdown from "./FareBreakdown";
 import TimePicker from "./TimePicker";
 import AddressSearch from "./AddressSearch";
-import { getQuote, ADMIN_BASE_URL } from "../utils/api";
+import { getQuote, ADMIN_BASE_URL } from "../utils/api"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
 import { COMPANY } from "../data";
 import { useNavigate } from "react-router-dom";
 
@@ -46,8 +46,8 @@ export default function QuickQuote() {
   const [pickupDetails, setPickupDetails] = useState<any>(null);
   const [dropoff, setDropoff] = useState("");
   const [dropoffDetails, setDropoffDetails] = useState<any>(null);
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [defaultPickup] = useState(getDefaultPickup); const [date, setDate] = useState(defaultPickup.date);
+  const [time, setTime] = useState(defaultPickup.time);
   const [duration, setDuration] = useState("2 hours");
   const [pax, setPax] = useState(2);
   const [vehicles, setVehicles] = useState<QuoteVehicle[]>([]);
@@ -68,7 +68,7 @@ export default function QuickQuote() {
       );
       return;
     }
-    if (date < new Date().toLocaleDateString("en-CA")) {
+    if (isWithinLeadTime(date, time)) {
       setError("Please choose today or a future date \u2014 past dates can\u2019t be booked.");
       return;
     }
@@ -224,7 +224,7 @@ export default function QuickQuote() {
         <Field icon={<Calendar />} label="Date">
           <input
             type="date"
-            min={new Date().toLocaleDateString("en-CA")}
+            min={todayInNewYork()}
             value={date}
             onChange={(e) => setDate(e.target.value)}
             required
@@ -276,9 +276,9 @@ export default function QuickQuote() {
         </div>
       </form>
 
-      {error && (
+      {(error || (!!date && !!time && isWithinLeadTime(date, time))) && (
         <p className="mt-4 text-center text-sm text-red-300" role="alert">
-          {error}
+          {error || LEAD_TIME_MESSAGE}
         </p>
       )}
 
@@ -288,7 +288,7 @@ export default function QuickQuote() {
         </p>
       )}
 
-      {vehicles.length > 0 && (
+      {vehicles.length > 0 && !isWithinLeadTime(date, time) && (
         <div ref={resultsRef} className="mt-6">
           <div className="text-center text-[10px] tracking-[0.3em] text-gold uppercase font-semibold mb-3">
             Your vehicles &amp; prices
