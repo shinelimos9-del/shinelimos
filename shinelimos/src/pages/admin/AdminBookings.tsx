@@ -999,7 +999,7 @@ export default function AdminBookings() {
                       <span>🎆 Holiday (20%)</span>
                     </label>
 
-
+                      </div>
                 </div>
 
                 {/* Live Itemized Breakdown Table */}
