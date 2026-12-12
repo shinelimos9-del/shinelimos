@@ -252,7 +252,7 @@ export default function AdminBookings() {
       isHoliday: Boolean(bookingObj.price_breakdown?.isHoliday),
       isLateNight: Boolean(bookingObj.price_breakdown?.isLateNight),
       meetAndGreet: Boolean(bookingObj.price_breakdown?.airportPickupFee > 0 || tripSegment.flight_details?.meet_and_greet),
-      includeGratuity: bookingObj.price_breakdown?.includeGratuity !== undefined ? Boolean(bookingObj.price_breakdown.includeGratuity) : (bookingObj.price_breakdown?.gratuity !== undefined ? bookingObj.price_breakdown.gratuity > 0 : true),
+      includeGratuity: bookingObj.price_breakdown?.includeGratuity !== undefined ? Boolean(bookingObj.price_breakdown.includeGratuity) : true,
       discount: bookingObj.price_breakdown?.discount || 0,
     });
   };
@@ -1107,27 +1107,7 @@ export default function AdminBookings() {
                   
                   {liveQuote.breakdown.lateNightSurcharge > 0 && <div className="flex justify-between text-amber-300 text-sm"><span>Late Night Surcharge (15%):</span><span className="font-mono">${liveQuote.breakdown.lateNightSurcharge.toFixed(2)}</span></div>}
                   {liveQuote.breakdown.holidaySurcharge > 0 && <div className="flex justify-between text-amber-300 text-sm"><span>Holiday Surcharge (20%):</span><span className="font-mono">${liveQuote.breakdown.holidaySurcharge.toFixed(2)}</span></div>}
-                  <div className="flex justify-between items-center text-white/80 text-sm">
-                    <div className="flex items-center gap-2">
-                      <span>Gratuity (20%):</span>
-                      <button
-                        type="button"
-                        onClick={() => setFinalOptions((prev: any) => ({ ...prev, includeGratuity: prev.includeGratuity === false ? true : false }))}
-                        className={`text-xs px-2.5 py-0.5 rounded-lg border transition-all cursor-pointer font-medium ${
-                          finalOptions.includeGratuity !== false
-                            ? 'bg-purple-500/15 text-purple-300 hover:bg-purple-500/25 border-purple-500/30'
-                            : 'bg-white/5 text-white/40 hover:text-white border-white/10'
-                        }`}
-                        title={finalOptions.includeGratuity !== false ? "Click to remove 20% gratuity" : "Click to add 20% gratuity"}
-                      >
-                        {finalOptions.includeGratuity !== false ? 'Remove' : '+ Add Gratuity'}
-                      </button>
-                    </div>
-                    <span className={`font-mono ${finalOptions.includeGratuity !== false ? 'text-white' : 'text-white/40 line-through'}`}>
-                      ${liveQuote.breakdown.gratuity.toFixed(2)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-white/80 text-sm"><span>Credit Card Fee (3%):</span><span className="font-mono text-white">${liveQuote.breakdown.creditCardFee.toFixed(2)}</span></div>
+                  
                   
                   {Boolean(liveQuote.breakdown.discount && liveQuote.breakdown.discount > 0) && (
                     <div className="flex justify-between text-white/60 text-sm">
