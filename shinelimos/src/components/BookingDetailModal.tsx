@@ -854,13 +854,7 @@ export default function BookingDetailModal({
                     <div className="flex justify-between text-amber-300"><span>Holiday Surcharge (20%):</span><span className="font-mono">${priceBreakdown.holidaySurcharge.toFixed(2)}</span></div>
                   )}
 
-                  {priceBreakdown.gratuity > 0 && (
-                    <div className="flex justify-between text-white/70"><span>Gratuity / Driver Tip (20%):</span><span className="font-mono">${priceBreakdown.gratuity.toFixed(2)}</span></div>
-                  )}
 
-                  {priceBreakdown.creditCardFee > 0 && (
-                    <div className="flex justify-between text-white/70"><span>Credit Card Processing Fee (3%):</span><span className="font-mono">${priceBreakdown.creditCardFee.toFixed(2)}</span></div>
-                  )}
 
                   {priceBreakdown.discount > 0 && (
                     <div className="flex justify-between text-emerald-400">

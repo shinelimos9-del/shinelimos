@@ -49,10 +49,6 @@ export default function FareBreakdown({
     rows.push({ label: "Waiting time", value: num(breakdown.waitingTimeFee) });
   if (num(breakdown.tolls) > 0) rows.push({ label: "Tolls", value: num(breakdown.tolls) });
   if (num(breakdown.parking) > 0) rows.push({ label: "Parking", value: num(breakdown.parking) });
-  if (num(breakdown.gratuity) > 0)
-    rows.push({ label: "Chauffeur gratuity (20%)", value: num(breakdown.gratuity) });
-  if (num(breakdown.creditCardFee) > 0)
-    rows.push({ label: "Credit card fee (3%)", value: num(breakdown.creditCardFee) });
   if (num(breakdown.discount) > 0)
     rows.push({ label: "Discount", value: -num(breakdown.discount) });
 
