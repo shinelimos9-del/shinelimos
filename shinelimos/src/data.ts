@@ -216,7 +216,7 @@ export const SERVICES: Service[] = [
       "Real-time flight tracking & adjustment",
       "Meet & Greet service in the terminal",
       "Complimentary 60 minutes waiting time",
-      "Fixed rates — plus a 20% chauffeur gratuity, confirmed before you book"
+      "Fixed rates — with gratuity and fees folded into the one all-in price, confirmed before you book"
     ],
     benefits: [
       { title: "Punctuality Guarantee", body: "We track your flight live so your airport pickup is always ready, regardless of delays." },
@@ -383,7 +383,7 @@ export const SERVICES: Service[] = [
     benefits: [
       { title: "No Tour Bus, No Schedule", body: "It is your car for two or three hours. Stay longer at the Lincoln Memorial, skip a stop, end at a restaurant — the route bends to you, not a timetable." },
       { title: "The SUV Is the Point", body: "Higher seating over traffic, big windows for photos, and space for the whole family and their cameras. Sedans are the lower-priced option; Sprinters carry larger groups." },
-      { title: "Fixed Price Before You Book", body: "The all-in price includes the 20% chauffeur gratuity and the 3% card fee. A 2-hour SUV tour is $234.84 all-in; a 3-hour SUV tour is $352.26 all-in." }
+      { title: "Fixed Price Before You Book", body: "The all-in price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added. A 2-hour SUV tour is $234.84 all-in; a 3-hour SUV tour is $352.26 all-in." }
     ],
     seoTitle: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
     seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $234.84 all-in, 3 hours $352.26 all-in.",
@@ -395,7 +395,7 @@ export type Location = {
   slug: string;
   // Live-quoted sedan airport-transfer fares (Dec 2, 2026; one-way, Dec 10
   // 10:00 AM, 2 passengers). fromPrice is the LOWEST sedan BASE fare across
-  // DCA/IAD/BWI — base only, 20% gratuity + 3% card fee on top. airportFares
+  // DCA/IAD/BWI — base only; gratuity and fees are folded into the one all-in price. airportFares
   // give the base + all-in total per airport. Optional: only the 20 new
   // towns carry these; the 9 older pages are unchanged.
   fromPrice?: number;
@@ -519,13 +519,13 @@ export const LOCATIONS: Location[] = [
       "Real-time flight tracking & automatic adjustments",
       "Meet & greet in arrivals terminal \u2014 $20",
       "Complimentary 60 minutes waiting time",
-      "Fixed rates \u2014 no surprises, plus a 20% chauffeur gratuity",
+      "Fixed rates \u2014 no surprises, with gratuity and fees folded into the one all-in price",
       "24/7 dispatch \u2014 early departures & late international arrivals",
     ],
     landmarks: ["Main Terminal", "Concourse A", "Concourse B", "Concourse C", "Concourse D", "International Arrivals Building", "AeroTrain", "Dulles Toll Road (VA-267)", "Route 28 (Sully Road)", "Reston Town Center", "Tysons Corner", "Herndon", "Steven F. Udvar-Hazy Center"],
     seoTitle: "Dulles Airport Limo & Car Service (IAD) | Shine Limos \u2014 Limo from Dulles Airport",
     seoDesc:
-      "Limo from Dulles Airport (IAD) \u2014 flight tracking, meet & greet, 60 minutes free waiting, fixed rates from $99 + 20% gratuity. Herndon-based chauffeurs serving DC, Tysons, Reston, Alexandria & Arlington 24/7.",
+      "Limo from Dulles Airport (IAD) \u2014 flight tracking, meet & greet, 60 minutes free waiting, one all-in price including gratuity and fees. Herndon-based chauffeurs serving DC, Tysons, Reston, Alexandria & Arlington 24/7.",
     guideSections: [
       {
         heading: "One terminal, four concourses",
@@ -553,7 +553,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "What every Dulles transfer includes",
         paragraphs: [
-          "Every Dulles airport transfer includes 60 minutes of complimentary waiting time and a fixed rate quoted before you book \u2014 your rate plus a 20% chauffeur gratuity, with no surprises. Meet & greet service \u2014 your chauffeur inside the terminal holding a name sign \u2014 is available for $20. Dispatch runs 24 hours a day, 7 days a week, so early departures and late international arrivals are covered the same as midday runs.",
+          "Every Dulles airport transfer includes 60 minutes of complimentary waiting time and a fixed rate quoted before you book \u2014 your rate with gratuity and fees folded into the one all-in price, with no surprises. Meet & greet service \u2014 your chauffeur inside the terminal holding a name sign \u2014 is available for $20. Dispatch runs 24 hours a day, 7 days a week, so early departures and late international arrivals are covered the same as midday runs.",
           "Booking is simple: get a quote on shinelimos.com, call (202) 951-7172, or email booking@shinelimos.com, and dispatch sends a payment link. Your card is charged 24 hours before pickup, and you can cancel free of charge up to 24 hours before pickup. Whether you are landing from abroad at the International Arrivals Building or heading out on an early departure, a professional chauffeur will be there.",
         ],
       },
@@ -574,17 +574,17 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "One-way airport transfers from IAD \u2014 from rates",
-        note: "Fixed rates, quoted before you book. All rates below are shown plus a 20% chauffeur gratuity. Prices shown on the website at booking include the gratuity and a 3% card fee (base \u00d7 1.20 \u00d7 1.03). Free cancellation up to 24 hours before pickup; your card is charged 24 hours before pickup. Mercedes S-Class airport transfers are available; your quote shows the fare before you book.",
-        headers: ["Vehicle", "From rate", "Plus 20% gratuity", "All-in website price (from)"],
+        note: "Fixed rates, quoted before you book. All rates below are with gratuity and fees folded into the one all-in price. Prices shown on the website at booking are one all-in price including gratuity and fees (base \u00d7 1.20 \u00d7 1.03). Free cancellation up to 24 hours before pickup; your card is charged 24 hours before pickup. Mercedes S-Class airport transfers are available; your quote shows the fare before you book.",
+        headers: ["Vehicle", "One all-in price (from)"],
         rows: [
-          ["Executive Sedan", "from $99", "$118.80", "$122.36"],
-          ["Luxury SUV", "from $135", "$162.00", "$166.86"],
-          ["Executive Sprinter", "from $189", "$226.80", "$233.60"],
+          ["Executive Sedan", "from $122.36"],
+          ["Luxury SUV", "from $166.86"],
+          ["Executive Sprinter", "from $233.60"],
         ],
       },
       {
         title: "Hourly charters \u2014 start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -658,7 +658,7 @@ export const LOCATIONS: Location[] = [
       "Real-time BWI flight tracking & automatic adjustments",
       "Direct transfers between BWI, DC, Maryland & Northern Virginia",
       "Complimentary 60 minutes airport waiting time",
-      "Fixed rates with meet & greet available — plus a 20% chauffeur gratuity"
+      "Fixed rates with meet & greet available — with gratuity and fees folded into the one all-in price"
     ],
     landmarks: ["BWI Main Terminal", "Concourse A/B/C/D/E", "BWI Rail Station", "Arundel Mills", "Annapolis Corridor"],
     seoTitle: "BWI Airport (BWI) Limo & Car Service | Shine Limos",
@@ -724,7 +724,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Rockville",
         paragraphs: [
-          "Rockville runs on hourly charters: weddings at Glenview Mansion, corporate roadshows up and down the I-270 corridor, evenings at Rockville Town Square and Strathmore, and multi-stop days between the Pike, downtown, and the county offices. Sedans and SUVs cover couples and small executive groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Rockville runs on hourly charters: weddings at Glenview Mansion, corporate roadshows up and down the I-270 corridor, evenings at Rockville Town Square and Strathmore, and multi-stop days between the Pike, downtown, and the county offices. Sedans and SUVs cover couples and small executive groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -742,7 +742,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -816,7 +816,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Gaithersburg",
         paragraphs: [
-          "Gaithersburg charters run from Kentlands Mansion weddings to NIST and AstraZeneca roadshows, RIO Washingtonian Center evenings, and multi-stop days across the I-270 corridor. Sedans and SUVs cover couples and small executive groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Gaithersburg charters run from Kentlands Mansion weddings to NIST and AstraZeneca roadshows, RIO Washingtonian Center evenings, and multi-stop days across the I-270 corridor. Sedans and SUVs cover couples and small executive groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -834,7 +834,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -908,7 +908,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Germantown",
         paragraphs: [
-          "Germantown charters cover SoccerPlex tournament weekends — the Executive Sprinter carries whole teams and their gear — DOE campus roadshows, BlackRock evenings, and weddings across upcounty Montgomery. Sedans and SUVs cover couples and small executive groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Germantown charters cover SoccerPlex tournament weekends — the Executive Sprinter carries whole teams and their gear — DOE campus roadshows, BlackRock evenings, and weddings across upcounty Montgomery. Sedans and SUVs cover couples and small executive groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -926,7 +926,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1000,7 +1000,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Derwood",
         paragraphs: [
-          "Derwood charters run from farm-park weddings and Lake Needwood gatherings to Shady Grove hospital visits and I-270 corridor roadshows. Sedans and SUVs cover couples and small groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Derwood charters run from farm-park weddings and Lake Needwood gatherings to Shady Grove hospital visits and I-270 corridor roadshows. Sedans and SUVs cover couples and small groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -1018,7 +1018,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1092,7 +1092,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Boyds",
         paragraphs: [
-          "Boyds charters run from farm weddings and distillery tastings to SoccerPlex tournament weekends — the Executive Sprinter carries whole teams and their gear — and golf outings at Little Bennett. Sedans and SUVs cover couples and small groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Boyds charters run from farm weddings and distillery tastings to SoccerPlex tournament weekends — the Executive Sprinter carries whole teams and their gear — and golf outings at Little Bennett. Sedans and SUVs cover couples and small groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -1110,7 +1110,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1184,7 +1184,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Burtonsville",
         paragraphs: [
-          "Burtonsville charters run from APL roadshows and Fairland Park tournaments — the Executive Sprinter carries whole teams — to Trolley Museum outings, Brookside Gardens visits, and weddings in nearby Laurel and Silver Spring. Sedans and SUVs cover couples and small groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Burtonsville charters run from APL roadshows and Fairland Park tournaments — the Executive Sprinter carries whole teams — to Trolley Museum outings, Brookside Gardens visits, and weddings in nearby Laurel and Silver Spring. Sedans and SUVs cover couples and small groups; the Sprinter and party bus carry larger parties. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -1202,7 +1202,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1276,7 +1276,7 @@ export const LOCATIONS: Location[] = [
       {
         heading: "Hourly charters & events in Laurel",
         paragraphs: [
-          "Laurel charters run from Montpelier Mansion weddings and Laurel Park events to APL roadshows, DoubleTree conferences, and Patuxent Research Refuge outings. Sedans and SUVs cover couples and small groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes the 20% chauffeur gratuity and the 3% card fee."
+          "Laurel charters run from Montpelier Mansion weddings and Laurel Park events to APL roadshows, DoubleTree conferences, and Patuxent Research Refuge outings. Sedans and SUVs cover couples and small groups; the Executive Sprinter and party bus carry wedding parties and larger groups. Every charter starts at 2 hours, and the all-in hourly price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added."
         ]
       }
     ],
@@ -1294,7 +1294,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1387,7 +1387,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1479,7 +1479,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1571,7 +1571,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1663,7 +1663,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1755,7 +1755,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1847,7 +1847,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -1939,7 +1939,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -2032,7 +2032,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -2125,7 +2125,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -2218,7 +2218,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -2311,7 +2311,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -2404,7 +2404,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
@@ -2497,7 +2497,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         title: "Hourly charters — start at 2 hours",
-        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices include the 20% chauffeur gratuity and the 3% card fee.",
+        note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],

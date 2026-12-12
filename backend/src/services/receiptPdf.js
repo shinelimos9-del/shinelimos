@@ -47,8 +47,8 @@ function breakdownLines(b) {
   lines.push(["Subtotal", money(b.subtotal)]);
   add("Late Night Surcharge (15%)", b.lateNightSurcharge);
   add("Holiday Surcharge (20%)", b.holidaySurcharge);
-  add("Gratuity (20%)", b.gratuity);
-  lines.push(["Credit Card Fee (3%)", money(b.creditCardFee)]);
+  
+  
   if (b.discount > 0) lines.push(["Discount", `-${money(b.discount)}`]);
   return lines;
 }

@@ -7,7 +7,7 @@
 // promos exist, so there is no stacking to resolve.
 //
 // The discount is 10% of the calculated grand total (base + extras +
-// surcharges + 20% gratuity + 3% card fee). For a purely linear trip
+// surcharges, with gratuity and fees folded into the one all-in price). For a purely linear trip
 // that is exactly the same as 10% off the base fare; for trips with
 // extras or surcharges it is 10% off the whole trip, which is what the
 // customer is promised (e.g. 2h sedan $185.40 -> $166.86).

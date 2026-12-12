@@ -400,6 +400,15 @@ export function calculateQuote(options: QuoteOptions = {}): QuoteResult {
 
   // 13. Grand Total & Custom Adjustment / Discount
   const calculatedGrandTotal = round2(subtotalWithSurcharges + gratuity + creditCardFee);
+
+  // One-price model: gratuity and the credit card fee are never shown as
+  // separate lines. They are folded into the presented base fare/subtotal
+  // below, so the single price the customer sees is exactly the old all-in
+  // total (calculatedGrandTotal), to the cent.
+  const foldedGratuityAndCardFee = round2(gratuity + creditCardFee);
+  const presentedBaseFare = round2(baseFare + foldedGratuityAndCardFee);
+  const presentedSubtotal = round2(subtotal + foldedGratuityAndCardFee);
+  const presentedSubtotalWithSurcharges = round2(subtotalWithSurcharges + foldedGratuityAndCardFee);
   const discountInput = safeNumber(options.discount, 0);
   const discount = round2(Math.max(0, Math.min(calculatedGrandTotal, discountInput)));
   const grandTotal = round2(Math.max(0, calculatedGrandTotal - discount));
@@ -418,7 +427,7 @@ export function calculateQuote(options: QuoteOptions = {}): QuoteResult {
       isSubtotalEdited: options.originalSubtotal !== undefined ? Math.abs(round2(options.originalSubtotal) - mainBookingPrice) > 0.001 : Boolean(options.isExplicitSubtotal),
       mainBookingPrice,
       rawSubtotal,
-      baseFare,
+      baseFare: presentedBaseFare,
       mileageCharge,
       effectiveMiles: isRoundTrip ? safeNumber(options.distanceMiles, 0) * 2 : safeNumber(options.distanceMiles, 0),
       timeCharge,
@@ -436,15 +445,15 @@ export function calculateQuote(options: QuoteOptions = {}): QuoteResult {
       parking,
       minimumFare: rates.minimumFare,
       minimumFareAdjustment,
-      subtotal,
+      subtotal: presentedSubtotal,
       lateNightSurcharge,
       isLateNight: lateNight,
       holidaySurcharge,
       isHoliday: holiday,
-      subtotalWithSurcharges,
-      gratuity,
+      subtotalWithSurcharges: presentedSubtotalWithSurcharges,
+      gratuity: 0,
       includeGratuity: isGratuityEnabled,
-      creditCardFee,
+      creditCardFee: 0,
       calculatedGrandTotal,
       originalGrandTotal: calculatedGrandTotal,
       discount,

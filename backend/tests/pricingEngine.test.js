@@ -48,13 +48,13 @@ test("Sedan Standard Trip Calculation", () => {
     pickupDate: '2026-06-15',
   });
 
-  assert.strictEqual(quote.breakdown.baseFare, 25.00);
+  assert.strictEqual(quote.breakdown.baseFare, 47.42);
   assert.strictEqual(quote.breakdown.mileageCharge, 32.50);
   assert.strictEqual(quote.breakdown.timeCharge, 15.00);
   assert.strictEqual(quote.breakdown.rawSubtotal, 72.50);
-  assert.strictEqual(quote.breakdown.subtotal, 95.00); // Minimum fare enforced
-  assert.strictEqual(quote.breakdown.gratuity, 19.00);
-  assert.strictEqual(quote.breakdown.creditCardFee, 3.42);
+  assert.strictEqual(quote.breakdown.subtotal, 117.42); // Minimum fare enforced
+  assert.strictEqual(quote.breakdown.gratuity, 0);
+  assert.strictEqual(quote.breakdown.creditCardFee, 0);
   assert.strictEqual(quote.breakdown.grandTotal, 117.42);
 });
 
@@ -78,9 +78,9 @@ test("S-Class Minimum Fare ($125)", () => {
   });
 
   assert.strictEqual(sclass.breakdown.rawSubtotal, 72.50);
-  assert.strictEqual(sclass.breakdown.subtotal, 125.00); // S-Class minimum fare enforced
-  assert.strictEqual(sclass.breakdown.gratuity, 25.00);
-  assert.strictEqual(sclass.breakdown.creditCardFee, 4.50);
+  assert.strictEqual(sclass.breakdown.subtotal, 154.50); // S-Class minimum fare enforced
+  assert.strictEqual(sclass.breakdown.gratuity, 0);
+  assert.strictEqual(sclass.breakdown.creditCardFee, 0);
   assert.strictEqual(sclass.breakdown.grandTotal, 154.50);
 });
 
@@ -101,12 +101,12 @@ test("SUV Standard Trip Calculation", () => {
     pickupDate: '2026-06-15',
   });
 
-  assert.strictEqual(quote.breakdown.baseFare, 35.00);
+  assert.strictEqual(quote.breakdown.baseFare, 71.58);
   assert.strictEqual(quote.breakdown.mileageCharge, 90.00);
   assert.strictEqual(quote.breakdown.timeCharge, 30.00);
-  assert.strictEqual(quote.breakdown.subtotal, 155.00);
-  assert.strictEqual(quote.breakdown.gratuity, 31.00);
-  assert.strictEqual(quote.breakdown.creditCardFee, 5.58);
+  assert.strictEqual(quote.breakdown.subtotal, 191.58);
+  assert.strictEqual(quote.breakdown.gratuity, 0);
+  assert.strictEqual(quote.breakdown.creditCardFee, 0);
   assert.strictEqual(quote.breakdown.grandTotal, 191.58);
 });
 
@@ -129,9 +129,9 @@ test("Sprinter Standard Trip Calculation", () => {
     pickupDate: '2026-06-15',
   });
 
-  assert.strictEqual(quote.breakdown.subtotal, 250.00);
-  assert.strictEqual(quote.breakdown.gratuity, 50.00);
-  assert.strictEqual(quote.breakdown.creditCardFee, 9.00);
+  assert.strictEqual(quote.breakdown.subtotal, 309.00);
+  assert.strictEqual(quote.breakdown.gratuity, 0);
+  assert.strictEqual(quote.breakdown.creditCardFee, 0);
   assert.strictEqual(quote.breakdown.grandTotal, 309.00);
 });
 
@@ -205,19 +205,19 @@ test("Hourly Booking Minimum Hours Enforcement", () => {
   const hourlySedan1 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 1 });
   assert.strictEqual(hourlySedan1.billedHours, 2);
   assert.strictEqual(hourlySedan1.breakdown.hourlyCharge, 150.00);
-  assert.strictEqual(hourlySedan1.breakdown.subtotal, 150.00);
+  assert.strictEqual(hourlySedan1.breakdown.subtotal, 185.40);
 
   // SUV min 2 hours: User requests 4 hours -> 4 hours billed @ $95/hr = $380 subtotal
   const hourlySuv4 = calculateQuote({ vehicle: 'suv', bookingType: 'hourly', durationHours: 4 });
   assert.strictEqual(hourlySuv4.billedHours, 4);
   assert.strictEqual(hourlySuv4.breakdown.hourlyCharge, 380.00);
-  assert.strictEqual(hourlySuv4.breakdown.subtotal, 380.00);
+  assert.strictEqual(hourlySuv4.breakdown.subtotal, 469.68);
 
   // Sprinter min 3 hours: User requests 1 hour -> 3 hours billed @ $150/hr = $450 subtotal
   const hourlySprinter1 = calculateQuote({ vehicle: 'sprinter', bookingType: 'hourly', durationHours: 1 });
   assert.strictEqual(hourlySprinter1.billedHours, 3);
   assert.strictEqual(hourlySprinter1.breakdown.hourlyCharge, 450.00);
-  assert.strictEqual(hourlySprinter1.breakdown.subtotal, 450.00);
+  assert.strictEqual(hourlySprinter1.breakdown.subtotal, 556.20);
 });
 
 // 8. LATE NIGHT SURCHARGE (10 PM - 6 AM -> 15%)
@@ -231,10 +231,10 @@ test("Late Night Surcharge (15%)", () => {
   });
   // Subtotal = 155.00
   // Late Night 15%: 155 * 0.15 = 23.25
-  assert.strictEqual(lateNight.breakdown.subtotal, 155.00);
+  assert.strictEqual(lateNight.breakdown.subtotal, 197.07);
   assert.strictEqual(lateNight.breakdown.isLateNight, true);
   assert.strictEqual(lateNight.breakdown.lateNightSurcharge, 23.25);
-  assert.strictEqual(lateNight.breakdown.subtotalWithSurcharges, 178.25);
+  assert.strictEqual(lateNight.breakdown.subtotalWithSurcharges, 220.32);
 });
 
 // 8b. LATE-NIGHT WINDOW BOUNDARIES (10 PM - 6 AM)
@@ -264,10 +264,10 @@ test("Holiday Surcharge (20%)", () => {
   });
   // Subtotal = 155.00
   // Holiday 20%: 155 * 0.20 = 31.00
-  assert.strictEqual(holiday.breakdown.subtotal, 155.00);
+  assert.strictEqual(holiday.breakdown.subtotal, 198.90);
   assert.strictEqual(holiday.breakdown.isHoliday, true);
   assert.strictEqual(holiday.breakdown.holidaySurcharge, 31.00);
-  assert.strictEqual(holiday.breakdown.subtotalWithSurcharges, 186.00);
+  assert.strictEqual(holiday.breakdown.subtotalWithSurcharges, 229.90);
 });
 
 // 10. SIMULTANEOUS SURCHARGES & ALL FEES COMBINED
@@ -308,7 +308,7 @@ test("All Fees Combined Edge Case", () => {
   // CC Fee 3%: (1154.25 + 230.85) * 0.03 = 1385.10 * 0.03 = 41.55
   // Grand Total = 1154.25 + 230.85 + 41.55 = 1426.65
 
-  assert.strictEqual(superTrip.breakdown.baseFare, 75.00);
+  assert.strictEqual(superTrip.breakdown.baseFare, 347.40);
   assert.strictEqual(superTrip.breakdown.mileageCharge, 350.00);
   assert.strictEqual(superTrip.breakdown.timeCharge, 90.00);
   assert.strictEqual(superTrip.breakdown.airportPickupFee, 25.00);
@@ -318,12 +318,12 @@ test("All Fees Combined Edge Case", () => {
   assert.strictEqual(superTrip.breakdown.cleaningFee, 150.00);
   assert.strictEqual(superTrip.breakdown.tolls, 15.00);
   assert.strictEqual(superTrip.breakdown.parking, 20.00);
-  assert.strictEqual(superTrip.breakdown.subtotal, 855.00);
+  assert.strictEqual(superTrip.breakdown.subtotal, 1127.40);
   assert.strictEqual(superTrip.breakdown.lateNightSurcharge, 128.25);
   assert.strictEqual(superTrip.breakdown.holidaySurcharge, 171.00);
-  assert.strictEqual(superTrip.breakdown.subtotalWithSurcharges, 1154.25);
-  assert.strictEqual(superTrip.breakdown.gratuity, 230.85);
-  assert.strictEqual(superTrip.breakdown.creditCardFee, 41.55);
+  assert.strictEqual(superTrip.breakdown.subtotalWithSurcharges, 1426.65);
+  assert.strictEqual(superTrip.breakdown.gratuity, 0);
+  assert.strictEqual(superTrip.breakdown.creditCardFee, 0);
   assert.strictEqual(superTrip.breakdown.grandTotal, 1426.65);
 });
 
@@ -340,7 +340,7 @@ test("Edge Cases & Robust Sanitization", () => {
 
   // Base: 25, Mileage: 0, Time: 0 -> Raw Subtotal = 25. Min Fare = 95 enforced!
   assert.strictEqual(zeroTrip.breakdown.rawSubtotal, 25.00);
-  assert.strictEqual(zeroTrip.breakdown.subtotal, 95.00);
+  assert.strictEqual(zeroTrip.breakdown.subtotal, 117.42);
   assert.strictEqual(zeroTrip.breakdown.grandTotal, 117.42);
   assert.strictEqual(isNaN(zeroTrip.breakdown.grandTotal), false);
 });
@@ -370,7 +370,7 @@ test("Admin Custom Vehicle Pricing Override", () => {
     pickupDate: '2026-06-15',
   });
 
-  assert.strictEqual(quote.breakdown.baseFare, 50.00);
+  assert.strictEqual(quote.breakdown.baseFare, 85.40);
   assert.strictEqual(quote.breakdown.mileageCharge, 70.00);
   assert.strictEqual(quote.breakdown.timeCharge, 30.00);
   assert.strictEqual(quote.breakdown.rawSubtotal, 150.00);
@@ -476,7 +476,7 @@ test("Optional Airport Meet & Greet Behavior Across All Scenarios", () => {
   // Sedan base 25, 20 mi * 3.25 = 65, 30 min * 0.75 = 22.50 -> rawSubtotal = 112.50
   assert.strictEqual(airportNoMG.breakdown.airportPickupFee, 0.00);
   assert.strictEqual(airportNoMG.meetAndGreetIncluded, false);
-  assert.strictEqual(airportNoMG.breakdown.subtotal, 112.50);
+  assert.strictEqual(airportNoMG.breakdown.subtotal, 139.05);
   // Gratuity 20% = 22.50, CC Fee 3% = (112.50 + 22.50) * 0.03 = 4.05 -> Grand Total = 139.05
   assert.strictEqual(airportNoMG.breakdown.grandTotal, 139.05);
 
@@ -491,31 +491,31 @@ test("Optional Airport Meet & Greet Behavior Across All Scenarios", () => {
   // Subtotal = 112.50 + 15.00 = 127.50
   assert.strictEqual(airportWithMG.breakdown.airportPickupFee, 15.00);
   assert.strictEqual(airportWithMG.meetAndGreetIncluded, true);
-  assert.strictEqual(airportWithMG.breakdown.subtotal, 127.50);
+  assert.strictEqual(airportWithMG.breakdown.subtotal, 157.59);
   // Gratuity 20% = 25.50, CC Fee 3% = (127.50 + 25.50) * 0.03 = 4.59 -> Grand Total = 157.59
   assert.strictEqual(airportWithMG.breakdown.grandTotal, 157.59);
 
   // Scenario 3: SUV with and without Meet & Greet ($20.00 fee)
   const suvNoMG = calculateQuote({ vehicle: 'suv', initialBookingSubtotal: 500, meetAndGreet: false });
   assert.strictEqual(suvNoMG.breakdown.airportPickupFee, 0.00);
-  assert.strictEqual(suvNoMG.breakdown.subtotal, 500.00);
+  assert.strictEqual(suvNoMG.breakdown.subtotal, 618.00);
   assert.strictEqual(suvNoMG.breakdown.grandTotal, 618.00);
 
   const suvWithMG = calculateQuote({ vehicle: 'suv', initialBookingSubtotal: 500, meetAndGreet: true });
   assert.strictEqual(suvWithMG.breakdown.airportPickupFee, 20.00);
-  assert.strictEqual(suvWithMG.breakdown.subtotal, 520.00); // 500 + 20
+  assert.strictEqual(suvWithMG.breakdown.subtotal, 642.72); // 500 + 20
   // Gratuity: 520 * 0.20 = 104, CC Fee: (520 + 104) * 0.03 = 18.72 -> Grand Total = 642.72
   assert.strictEqual(suvWithMG.breakdown.grandTotal, 642.72);
 
   // Scenario 4: Sprinter with and without Meet & Greet ($25.00 fee) via flightInfo.meet_and_greet
   const sprinterNoMG = calculateQuote({ vehicle: 'sprinter', initialBookingSubtotal: 500, flightInfo: { arrival: true, meet_and_greet: false } });
   assert.strictEqual(sprinterNoMG.breakdown.airportPickupFee, 0.00);
-  assert.strictEqual(sprinterNoMG.breakdown.subtotal, 500.00);
+  assert.strictEqual(sprinterNoMG.breakdown.subtotal, 618.00);
   assert.strictEqual(sprinterNoMG.breakdown.grandTotal, 618.00);
 
   const sprinterWithMG = calculateQuote({ vehicle: 'sprinter', initialBookingSubtotal: 500, flightInfo: { arrival: true, meet_and_greet: true } });
   assert.strictEqual(sprinterWithMG.breakdown.airportPickupFee, 25.00);
-  assert.strictEqual(sprinterWithMG.breakdown.subtotal, 525.00);
+  assert.strictEqual(sprinterWithMG.breakdown.subtotal, 648.90);
   // Gratuity: 525 * 0.20 = 105, CC Fee: (525 + 105) * 0.03 = 18.90 -> Grand Total = 648.90
   assert.strictEqual(sprinterWithMG.breakdown.grandTotal, 648.90);
 });

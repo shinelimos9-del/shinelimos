@@ -132,7 +132,7 @@ export const SEO_CONFIG: Record<string, SEOData> = {
   },
   "dulles-airport": {
     title: "Dulles Airport Limo & Car Service (IAD) | Shine Limos — Limo from Dulles Airport",
-    description: "Limo from Dulles Airport (IAD) — flight tracking, meet & greet, 60 minutes free waiting, fixed rates from $99 + 20% gratuity. Herndon-based chauffeurs serving DC, Tysons, Reston, Alexandria & Arlington 24/7.",
+    description: "Limo from Dulles Airport (IAD) — flight tracking, meet & greet, 60 minutes free waiting, one all-in price including gratuity and fees. Herndon-based chauffeurs serving DC, Tysons, Reston, Alexandria & Arlington 24/7.",
     keywords: "dulles airport limo, iad car service, dulles black car, airport transfer dulles, limo from dulles airport, dulles airport car service"
   },
   "reagan-airport": {

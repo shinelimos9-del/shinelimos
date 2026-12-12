@@ -446,7 +446,7 @@ export default function FleetDetail() {
               </div>
 
               <div className="text-[11px] text-white/40 text-center leading-relaxed">
-                24/7 Professional Chauffeur Service. Real-time flight tracking & transparent pricing — rates plus 20% chauffeur gratuity.
+                24/7 Professional Chauffeur Service. Real-time flight tracking & transparent pricing — rates with gratuity and fees folded into the one all-in price.
               </div>
             </div>
           </div>
