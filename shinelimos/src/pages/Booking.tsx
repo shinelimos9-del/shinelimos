@@ -616,7 +616,7 @@ export default function Booking() {
     const invMoney = (n: any) => `$${Number(n || 0).toFixed(2)}`;
     const invFareRows = invBreakdown?.grandTotal != null ? `
             <div class="row"><div class="label">Base fare:</div><div class="val">${invMoney(invBreakdown.subtotal ?? invBreakdown.grandTotal)}</div></div>
-            ${Number(invBreakdown.gratuity) > 0 ? `<div class="row"><div class="label">Chauffeur gratuity (20%):</div><div class="val">${invMoney(invBreakdown.gratuity)}</div></div>` : ''}
+            ${Number(invBreakdown.gratuity) > 0 ? `<div class="row"><div class="label">Chauffeur Gratuity (15%):</div><div class="val">${invMoney(invBreakdown.gratuity)}</div></div>` : ''}
             ${Number(invBreakdown.creditCardFee) > 0 ? `<div class="row"><div class="label">Credit card fee (3%):</div><div class="val">${invMoney(invBreakdown.creditCardFee)}</div></div>` : ''}
             ${Number(invBreakdown.lateNightSurcharge) > 0 ? `<div class="row"><div class="label">Late-night surcharge:</div><div class="val">${invMoney(invBreakdown.lateNightSurcharge)}</div></div>` : ''}
             ${Number(invBreakdown.holidaySurcharge) > 0 ? `<div class="row"><div class="label">Holiday surcharge:</div><div class="val">${invMoney(invBreakdown.holidaySurcharge)}</div></div>` : ''}
