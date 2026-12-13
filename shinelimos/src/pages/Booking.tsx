@@ -5,7 +5,7 @@ import FareBreakdown from "../components/FareBreakdown";
 import SectionBackground from "../components/SectionBackground";
 import TimePicker, { formatTimeWithAmPm } from "../components/TimePicker";
 import { initiateBooking, finalizeBooking, requestPayment, getQuote, ADMIN_BASE_URL } from "../utils/api";
-import AddressSearch from "../components/AddressSearch";
+import AddressSearch from "../components/AddressSearch"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
 
 const BG = "/images/pexels-photo-8605325.webp";
 import { CheckCircle, ArrowRight, ArrowLeft, MapPin, Calendar, Users, Car, User, Mail, Phone, Clock, Trash2, Plus, Briefcase, Download, Plane, Globe, X, CreditCard, Loader2 } from "lucide-react";
@@ -132,7 +132,7 @@ export default function Booking() {
   // while a quote or confirmation is in flight the buttons show a
   // spinner and are disabled, so a tap always gets instant feedback.
 
-  const defaultPickup = getDefaultPickup(); const defaultPickup = getDefaultPickup(); const initialData: BookingData = {
+  const defaultPickup = getDefaultPickup(); const initialData: BookingData = {
     type: (params.get("type") || "one-way") as string,
     pax: Number(params.get("pax")) || 2,
     bags: 0,
