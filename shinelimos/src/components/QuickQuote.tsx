@@ -5,7 +5,7 @@ import FareBreakdown from "./FareBreakdown";
 import TimePicker from "./TimePicker";
 import AddressSearch from "./AddressSearch";
 import { getQuote, ADMIN_BASE_URL } from "../utils/api"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
-import { COMPANY } from "../data"; import { displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { COMPANY } from "../data"; import { displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { useNavigate } from "react-router-dom";
 
 interface QuoteVehicle {
@@ -303,7 +303,7 @@ export default function QuickQuote() {
                 <div>
                   <div className="w-full h-36 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-2">
                     <img
-                      src={v.image.startsWith("http") ? v.image : `${ADMIN_BASE_URL}${v.image}`}
+                      src={displayVehicleImage(v.image, v.vehicle_name) ?? (v.image.startsWith("http") ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
                       alt={displayVehicleName(v.vehicle_name)}
                       className="w-full h-full object-contain"
                       loading="lazy"
