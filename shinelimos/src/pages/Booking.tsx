@@ -10,7 +10,7 @@ import AddressSearch from "../components/AddressSearch"; import { LEAD_TIME_MESS
 const BG = "/images/pexels-photo-8605325.webp";
 import { CheckCircle, ArrowRight, ArrowLeft, MapPin, Calendar, Users, Car, User, Mail, Phone, Clock, Trash2, Plus, Briefcase, Download, Plane, Globe, X, CreditCard, Loader2 } from "lucide-react";
 import SEO from "../components/SEO";
-import { COMPANY } from "../data";import { displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { COMPANY } from "../data"; import { displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 
 const STEPS = ["Trip Itinerary", "Vehicle Selection", "Contact Info", "Summary"];
 
@@ -1396,7 +1396,7 @@ function Step2({ data, availableVehicles, onSelectVehicle }: { data: BookingData
                 {/* Large Vehicle Image Showcase Box */}
                 <div className="w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-3 relative group-hover:border-gold/30 transition-colors">
                   <img 
-                    src={v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`} 
+                    src={displayVehicleImage(v.image, v.vehicle_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)} 
                     alt={displayVehicleName(v.vehicle_name)} 
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" 
                     loading="lazy" 
