@@ -333,7 +333,7 @@ const processTripSegments = async (tripData) => {
 // with grandTotal reduced. The pre-discount total stays visible as
 // calculatedGrandTotal/originalGrandTotal, so the UI, the receipt and
 // the final invoice can all show the discount as its own line.
-const priceTripVehicles = async (processedTripData, loyaltyValidation) => {
+const priceTripVehicles = async (processedTripData, loyaltyValidation, options = {}) => {
 // 3. Get total passengers and luggage from all segments
 	let totalPass = 0;
 	let totalLuggage = 0;
