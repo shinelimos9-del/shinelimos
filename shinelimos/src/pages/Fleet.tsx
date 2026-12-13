@@ -130,7 +130,7 @@ export default function Fleet() {
 
                 <Reveal variant={i % 2 === 0 ? "right" : "left"} delay={120} className="[direction:ltr]">
                   <div className="text-[10px] tracking-[0.4em] text-white uppercase mb-3">{displayVehicleClass(v.vehicle_class_name || "Premium Service", v.vehicle_name)}</div>
-                  <h2 className="font-serif-lux text-4xl md:text-5xl text-white leading-tight">{v.vehicle_name}</h2>
+                  <h2 className="font-serif-lux text-4xl md:text-5xl text-white leading-tight">{displayVehicleName(v.vehicle_name, v.vehicle_class_name)}</h2>{vehicleExamples(v.vehicle_name, v.vehicle_class_name) && <p className="text-sm text-gold/90 mt-2">{vehicleExamples(v.vehicle_name, v.vehicle_class_name)}</p>}
                   <p className="mt-4 text-white/65 leading-relaxed">{v.discription || "Experience the pinnacle of professional transportation with our premium luxury vehicles, luxury SUV hire, and executive sedan service."}</p>
 
                   <div className="mt-6 flex gap-6">
