@@ -1,0 +1,1 @@
+PLACEHOLDER - replace this file's contents with the exact file Stripe provides when registering shinelimos.com for Apple Pay (Stripe Dashboard > Settings > Payments > Apple Pay > Add domain). Stripe-hosted Checkout may not need this file, but Payment Element / Express Checkout on shinelimos.com does. Do not edit the Stripe-provided contents.
