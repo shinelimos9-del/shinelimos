@@ -74,7 +74,7 @@ export default function FleetCarousel3D({ vehicles = [] }: FleetCarousel3DProps)
       {/* Active card info */}
       <div className="mt-6 max-w-2xl mx-auto text-center" key={active}>
         <div className="fade-up">
-          <h3 className="font-serif-lux text-3xl md:text-4xl text-white">{item.vehicle_name}</h3>
+          <h3 className="font-serif-lux text-3xl md:text-4xl text-white">{displayVehicleName(item.vehicle_name, item.vehicle_class_name)}</h3>{vehicleExamples(item.vehicle_name, item.vehicle_class_name) && <p className="text-sm text-gold/90 mt-1">{vehicleExamples(item.vehicle_name, item.vehicle_class_name)}</p>}
           <p className="text-white/65 mt-2 line-clamp-2">{item.discription || "Experience the pinnacle of luxury transit."}</p>
           <div className="flex items-center justify-center gap-6 mt-4 text-sm text-white/70">
             <span className="flex items-center gap-2"><Users className="h-4 w-4" /> {item.passenger_capacity} pax</span>
@@ -85,7 +85,7 @@ export default function FleetCarousel3D({ vehicles = [] }: FleetCarousel3DProps)
               to={`/booking?vehicle=${item._id}`}
               className="inline-block bg-white text-black text-xs tracking-[0.2em] uppercase px-6 py-3 rounded-full hover:scale-105 transition-transform"
             >
-              Reserve {item.vehicle_class_name || "Vehicle"}
+              Reserve {displayVehicleClass(item.vehicle_class_name || "Vehicle", item.vehicle_name)}
             </Link>
           </div>
         </div>
