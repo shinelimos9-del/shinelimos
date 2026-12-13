@@ -98,7 +98,7 @@ export default function FleetDetail() {
             image: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ?? (dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`),
             images: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) as string] : (dbVehicle.images && dbVehicle.images.length > 0)
               ? dbVehicle.images.map((img: string) => img.startsWith('http') ? img : `${ADMIN_BASE_URL}${img}`)
-              : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`]),
+              : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`],
             blurb: dbVehicle.discription,
             description: dbVehicle.discription,
             amenities: staticMatch ? staticMatch.amenities : defaultAmenities,
