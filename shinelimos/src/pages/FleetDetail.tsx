@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Users, Briefcase, Check, ArrowRight, ArrowLeft, Loader2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { GoldButton, GoldDivider } from "../components/ui";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
@@ -68,7 +68,7 @@ export default function FleetDetail() {
             name: displayVehicleName(v.vehicle_name, v.vehicle_class_name),
             category: v.vehicle_class_name,
             blurb: v.discription,
-            image: v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`,
+            image: displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`),
             passengers: parseInt(v.passenger_capacity) || 3,
             luggage: parseInt(v.luggage_capacity) || 3,
           }));
