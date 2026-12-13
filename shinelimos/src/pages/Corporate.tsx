@@ -117,7 +117,7 @@ export default function Corporate() {
                 <div className="pt-6 border-t border-white/10 bg-white/5 -mx-8 -mb-8 p-6 rounded-b-2xl">
                   <div className="text-[11px] uppercase tracking-wider text-gold font-bold mb-2">Corporate Rates</div>
                   <div className="text-xs text-white/70 space-y-1 mb-4">
-                    <div>Sedans from <strong>$75/hr</strong> · SUVs from <strong>$95/hr</strong></div>
+                    <div>Sedans from <strong>$80/hr all-in</strong> · SUVs from <strong>$95/hr</strong></div>
                     <div>S-Class from <strong>$115/hr</strong> · Sprinters from <strong>$125/hr</strong></div>
                     <div className="text-[10px] text-white/50">(Hourly bookings from 2 hours; airport transfers from $99 IAD — rates with gratuity and fees folded into the one all-in price)</div>
                   </div>

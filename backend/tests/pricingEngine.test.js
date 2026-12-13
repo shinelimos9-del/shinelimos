@@ -201,11 +201,11 @@ test("Child Seat Rules", () => {
 
 // 7. HOURLY BOOKINGS & MINIMUM HOURS ENFORCEMENT
 test("Hourly Booking Minimum Hours Enforcement", () => {
-  // Sedan min 2 hours: User requests 1 hour -> 2 hours billed @ $75/hr = $150 subtotal
+  // Sedan min 2 hours: 1 hour requested -> 2 hours billed, base $64.725/hr = $129.45, $160.00 all-in ($80/hr)
   const hourlySedan1 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 1 });
   assert.strictEqual(hourlySedan1.billedHours, 2);
-  assert.strictEqual(hourlySedan1.breakdown.hourlyCharge, 150.00);
-  assert.strictEqual(hourlySedan1.breakdown.subtotal, 185.40);
+  assert.strictEqual(hourlySedan1.breakdown.hourlyCharge, 129.45);
+  assert.strictEqual(hourlySedan1.breakdown.subtotal, 160.00);
 
   // SUV min 2 hours: User requests 4 hours -> 4 hours billed @ $95/hr = $380 subtotal
   const hourlySuv4 = calculateQuote({ vehicle: 'suv', bookingType: 'hourly', durationHours: 4 });
@@ -378,39 +378,39 @@ test("Admin Custom Vehicle Pricing Override", () => {
 
 // 13. EXTENDED HOURLY DURATION (1 to 12 HOURS)
 test("Extended Hourly Duration (1, 5, 6, 8, 12 Hours)", () => {
-  // 1 hour Sedan (min 2 hours = 2 * $75 = $150)
+  // 1 hour Sedan (min 2 hours = 2 * $64.725 base = $129.45, $160.00 all-in)
   const h1 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 1 });
   assert.strictEqual(h1.billedHours, 2);
-  assert.strictEqual(h1.breakdown.hourlyCharge, 150.00);
+  assert.strictEqual(h1.breakdown.hourlyCharge, 129.45);
 
-  // 5 hours Sedan (5 * $75 = $375)
+  // 5 hours Sedan (5 * $64.725 base = $323.63)
   const h5 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 5 });
   assert.strictEqual(h5.billedHours, 5);
-  assert.strictEqual(h5.breakdown.hourlyCharge, 375.00);
+  assert.strictEqual(h5.breakdown.hourlyCharge, 323.63);
 
-  // 6 hours Sedan (6 * $75 = $450)
+  // 6 hours Sedan (6 * $64.725 base = $388.35)
   const h6 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 6 });
   assert.strictEqual(h6.billedHours, 6);
-  assert.strictEqual(h6.breakdown.hourlyCharge, 450.00);
+  assert.strictEqual(h6.breakdown.hourlyCharge, 388.35);
 
-  // 8 hours Sedan (8 * $75 = $600)
+  // 8 hours Sedan (8 * $64.725 base = $517.80)
   const h8 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 8 });
   assert.strictEqual(h8.billedHours, 8);
-  assert.strictEqual(h8.breakdown.hourlyCharge, 600.00);
+  assert.strictEqual(h8.breakdown.hourlyCharge, 517.80);
 
-  // 12 hours Sedan (12 * $75 = $900)
+  // 12 hours Sedan (12 * $64.725 base = $776.70)
   const h12 = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', durationHours: 12 });
   assert.strictEqual(h12.billedHours, 12);
-  assert.strictEqual(h12.breakdown.hourlyCharge, 900.00);
+  assert.strictEqual(h12.breakdown.hourlyCharge, 776.70);
 
   // Parse string durations like "6 hours", "8 hours", "12 hours"
   const h6Str = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', duration: "6 hours" });
   assert.strictEqual(h6Str.billedHours, 6);
-  assert.strictEqual(h6Str.breakdown.hourlyCharge, 450.00);
+  assert.strictEqual(h6Str.breakdown.hourlyCharge, 388.35);
 
   const h12Str = calculateQuote({ vehicle: 'sedan', bookingType: 'hourly', duration: "12 hours" });
   assert.strictEqual(h12Str.billedHours, 12);
-  assert.strictEqual(h12Str.breakdown.hourlyCharge, 900.00);
+  assert.strictEqual(h12Str.breakdown.hourlyCharge, 776.70);
 });
 
 // 14. CUSTOM DISCOUNT & ADJUSTED FINAL AMOUNT
