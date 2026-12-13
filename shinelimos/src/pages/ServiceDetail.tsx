@@ -26,7 +26,7 @@ export default function ServiceDetail() {
     "wedding-limo-service":
       "Wedding transportation starts at $89 per hour for a luxury sedan, $105 per hour for a luxury SUV, $115 per hour for a Premium SUV / Escalade, and $139 per hour for a Sprinter van. All rates are starting rates, with gratuity and fees folded into the one all-in price.",
     "black-car-service":
-      "Hourly chauffeur service starts at $75 per hour for a luxury sedan, $89 per hour for a Mercedes E-Class, $115 per hour for a Mercedes S-Class, $95 per hour for a luxury SUV, and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours for sedan and SUV services. All rates are starting rates, with gratuity and fees folded into the one all-in price.",
+      "Hourly chauffeur service starts at $75 per hour for a luxury sedan, $89 per hour for a Mercedes E-Class, $115 per hour for First Class (Mercedes-Benz S-Class, BMW 5 Series or similar), $95 per hour for a luxury SUV, and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours for sedan and SUV services. All rates are starting rates, with gratuity and fees folded into the one all-in price.",
     "suv-limo-service":
       "SUV chauffeur service starts at $95 per hour for a luxury SUV and $105 per hour for a Premium SUV / Escalade. Hourly bookings start at 2 hours. All rates are starting rates, with gratuity and fees folded into the one all-in price.",
     "sprinter-van-rental":
