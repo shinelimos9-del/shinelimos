@@ -4,7 +4,7 @@ const Payment = require("../models/paymentModel");
 const Admin = require("../models/adminModel");
 const { sendEmail } = require("../utils/emailService");
 const moment = require("moment");
-const pricingEngine = require("../utils/pricingEngine");
+const pricingEngine = require("../utils/pricingEngine"); const { applyPaymentSuccess } = require("../utils/paymentStatus");
 const { displayConfirmationCode, formatTripDateEastern } = require("../utils/confirmationCode");
 // NOTE: receiptPdf (pdfkit) is required lazily inside
 // sendFinalInvoicePaymentLink, not at module load, so a missing pdfkit
@@ -187,7 +187,7 @@ const fulfillPayment = async (sessionOrId, bookingIdParam) => {
       return { success: false, message: "Booking not found" };
     }
 
-    booking.payment_status = "completed"; if (!["cancelled", "completed", "dispatched"].includes(booking.status)) booking.status = "confirmed";
+    applyPaymentSuccess(booking);
     await booking.save();
 
     // Prepare Notification Data
