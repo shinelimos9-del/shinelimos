@@ -41,7 +41,7 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const navLinkBase =
-    "nav-underline text-sm tracking-[0.15em] 2xl:tracking-[0.18em] uppercase font-light text-white/85 hover:text-white transition-colors whitespace-nowrap";
+    "nav-underline text-xs tracking-[0.05em] min-[1440px]:text-[13px] min-[1440px]:tracking-[0.08em] 2xl:text-sm 2xl:tracking-[0.12em] uppercase font-light text-white/85 hover:text-white transition-colors whitespace-nowrap";
 
   return (
     <header
@@ -56,23 +56,23 @@ export default function Navbar() {
     >
       {/* Glass bar */}
       <div
-        className={`mx-auto max-w-7xl px-4 sm:px-6 transition-all duration-500 ${
+        className={`mx-auto max-w-7xl xl:max-w-[1440px] px-4 sm:px-6 xl:px-4 2xl:px-6 transition-all duration-500 ${
           scrolled ? "scale-[0.99]" : "scale-100"
         }`}
       >
         <nav
-          className={`glass-dark rounded-2xl px-5 sm:px-7 py-3 flex items-center justify-between transition-all ${
+          className={`glass-dark rounded-2xl px-5 sm:px-7 xl:px-5 2xl:px-6 py-3 flex items-center justify-between gap-3 min-w-0 transition-all ${
             scrolled ? "shadow-2xl shadow-black/60 navbar-scrolled" : ""
           }`}
         >
-          <Link to="/" aria-label="Home" className="shrink-0">
+          <Link to="/" aria-label="Home" className="shrink-0 xl:[&_img]:h-9 2xl:[&_img]:h-10">
             <Logo />
           </Link>
 
-          {/* Desktop nav — gaps tightened at xl so the header phone
-              number (item 21) fits without overlapping BLOG at wide
-              desktop widths; nothing here may shrink or wrap. */}
-          <ul className="hidden xl:flex items-center gap-5 xl:gap-6 2xl:gap-8 ml-2 xl:ml-4 2xl:ml-12 shrink-0">
+          {/* Desktop nav — font/gaps tightened at laptop widths
+              (xl-1440px) and the bar widened at xl, so the logo, links,
+              phone pill and QUOTE & BOOK all fit without overflow. */}
+          <ul className="hidden xl:flex items-center gap-4 min-[1440px]:gap-5 2xl:gap-6 ml-2 2xl:ml-6 min-w-0">
             <li>
               <NavLink to="/" className={({ isActive }) => `${navLinkBase} ${isActive ? "active text-gold" : ""}`}>
                 Home
@@ -180,19 +180,19 @@ export default function Navbar() {
 
           {/* Right CTAs — the phone number is shown as text next to
               the icon (item 21), tap-to-call. */}
-          <div className="hidden xl:flex items-center gap-3 2xl:gap-4 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
             <a
               href={`tel:${COMPANY.phoneRaw}`}
-              className="flex h-[42px] items-center justify-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md hover:scale-105 whitespace-nowrap"
+              className="flex h-[42px] items-center justify-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 min-[1440px]:px-3.5 text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md hover:scale-105 whitespace-nowrap"
               aria-label={`Call ${COMPANY.phone}`}
               title={`Call ${COMPANY.phone}`}
             >
               <Phone className="h-4 w-4 shrink-0 fill-gold/20" />
-              <span className="text-[13px] font-medium tracking-wide">{COMPANY.phone}</span>
+              <span className="text-xs min-[1440px]:text-[13px] font-medium tracking-wide">{COMPANY.phone}</span>
             </a>
             <button
               onClick={scrollToQuote}
-              className="relative flex h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa7c11] px-5 2xl:px-6 text-xs font-bold tracking-[0.15em] uppercase text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(212,175,55,0.6)] pulse-gold cursor-pointer whitespace-nowrap"
+              className="relative flex h-[42px] items-center justify-center rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa7c11] px-4 min-[1440px]:px-5 2xl:px-6 text-xs font-bold tracking-[0.08em] 2xl:tracking-[0.12em] uppercase text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(212,175,55,0.6)] pulse-gold cursor-pointer whitespace-nowrap"
             >
               Quote & Book
             </button>
