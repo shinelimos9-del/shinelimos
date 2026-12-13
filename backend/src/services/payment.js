@@ -35,8 +35,7 @@ exports.sendStripePaymentLink = async (bookingId, options = {}) => {
       return { success: false, message: "Booking not found" };
     }
 
-    if (booking.payment_status === "completed") return { success: true, already_paid: true, message: "Booking is already paid and confirmed" }; if (booking.status === "cancelled") return { success: false, message: "This booking was cancelled and cannot be paid" }; const amount = booking.vehicle_details.estimated_price;
-    const amount = booking.vehicle_details.estimated_price; const bookerEmail = booking.contact_details.booker.email;
+    if (booking.payment_status === "completed") return { success: true, already_paid: true, message: "Booking is already paid and confirmed" }; if (booking.status === "cancelled") return { success: false, message: "This booking was cancelled and cannot be paid" }; const amount = booking.vehicle_details.estimated_price; const bookerEmail = booking.contact_details.booker.email;
     const bookerName = `${booking.contact_details.booker.first_name} ${booking.contact_details.booker.last_name}`;
 
     const frontendUrl = (process.env.FRONTEND_URL || "https://shinelimosllc.com").replace(/\/$/, "");
