@@ -8,7 +8,7 @@ const socketUtil = require("../../socket");
 const { sendEmail } = require("../utils/emailService");
 const { displayConfirmationCode, formatTripDateEastern } = require("../utils/confirmationCode");
 const pricingEngine = require("../utils/pricingEngine");
-const loyalty = require("./loyalty");
+const loyalty = require("./loyalty"); const { LEAD_TIME_MESSAGE, isWithinLeadTime } = require("../utils/leadTime");
 
 const formatTimeWithAmPm = (timeStr) => {
 	if (!timeStr) return "";
@@ -251,7 +251,7 @@ const validateTripData = (tripData, options = {}) => {
 	}
 
 	for (const segment of tripData) {
-		if (!options.skipLeadTime && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { return { success: false, message: LEAD_TIME_MESSAGE }; } const durationHours = parseDurationToHours(segment.duration);
+		if (!(options && options.skipLeadTime) && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { throw new Error(LEAD_TIME_MESSAGE); } const durationHours = parseDurationToHours(segment.duration);
 		if (durationHours > 12) {
 			return "Hourly duration cannot exceed 12 hours";
 		}
@@ -357,7 +357,7 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation) => {
 		let lastQuote = null;
 
 		for (const segment of processedTripData) {
-			if (!options.skipLeadTime && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { return { success: false, message: LEAD_TIME_MESSAGE }; } const durationHours = parseDurationToHours(segment.duration);
+			if (!(options && options.skipLeadTime) && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { throw new Error(LEAD_TIME_MESSAGE); } const durationHours = parseDurationToHours(segment.duration);
 			const durationMinutes = parseDurationToMinutes(segment.duration);
 			const distanceMiles = segment.distance_miles || 0;
 
@@ -666,7 +666,7 @@ exports.createBooking = async (bookingData, options = {}) => {
 	try {
 		if (Array.isArray(bookingData?.trip_details)) {
 			for (const segment of bookingData.trip_details) {
-				if (!options.skipLeadTime && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { return { success: false, message: LEAD_TIME_MESSAGE }; } const durationHours = parseDurationToHours(segment.duration);
+				if (!(options && options.skipLeadTime) && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { throw new Error(LEAD_TIME_MESSAGE); } const durationHours = parseDurationToHours(segment.duration);
 				if (durationHours > 12) {
 					return { success: false, message: "Hourly duration cannot exceed 12 hours" };
 				}
