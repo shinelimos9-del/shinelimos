@@ -72,7 +72,7 @@ exports.request_payment = async (req, res) => {
 		const { booking_id } = req.body;
 		if (!booking_id) return res.status(400).json({ success: false, message: "booking_id is required" });
 		
-		const result = await bookingService.requestPayment(booking_id);
+		const result = await bookingService.requestPayment(booking_id, { instantPay: !!(req.body && req.body.instant_pay) });
 		if (!result.success) return res.status(400).json(result);
 		return res.status(200).json(result);
 	} catch (error) {
