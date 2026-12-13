@@ -10,7 +10,7 @@ import AddressSearch from "../components/AddressSearch"; import { LEAD_TIME_MESS
 const BG = "/images/pexels-photo-8605325.webp";
 import { CheckCircle, ArrowRight, ArrowLeft, MapPin, Calendar, Users, Car, User, Mail, Phone, Clock, Trash2, Plus, Briefcase, Download, Plane, Globe, X, CreditCard, Loader2 } from "lucide-react";
 import SEO from "../components/SEO";
-import { COMPANY } from "../data";
+import { COMPANY } from "../data"; import { displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 
 const STEPS = ["Trip Itinerary", "Vehicle Selection", "Contact Info", "Summary"];
 
@@ -665,7 +665,7 @@ export default function Booking() {
           <div class="section">
             <h2>Trip Details</h2>
             <div class="row"><div class="label">Service Type:</div><div class="val">${data.type === "one-way" ? "Point-to-Point" : data.type === "hourly" ? "By the Hour" : "Round Trip"}</div></div>
-            <div class="row"><div class="label">Vehicle:</div><div class="val">${selectedVehicle?.vehicle_name || "Not selected"}</div></div>
+            <div class="row"><div class="label">Vehicle:</div><div class="val">${selectedVehicle ? displayVehicleName(selectedVehicle.vehicle_name) : "Not selected"}</div></div>
             <div class="row"><div class="label">Total Passengers:</div><div class="val">${data.pax}</div></div>
             <div class="row"><div class="label">Total Luggage:</div><div class="val">${data.bags > 0 ? `${data.bags} ${data.bagSize ? `(${data.bagSize})` : ""}` : "None"}</div></div>
             <div class="row"><div class="label">Occasion:</div><div class="val">${data.occasion || "Not specified"}</div></div>
@@ -738,7 +738,7 @@ export default function Booking() {
               Once a chauffeur is assigned, you can see their name and phone number on the <a href="/my-booking" className="text-gold underline">My Booking</a> page using this confirmation number and your booking email.
             </p>
             <div className="mt-8 grid sm:grid-cols-2 gap-4 text-left text-sm">
-              <Detail label="Vehicle" value={selectedVehicle?.vehicle_name || "Not selected"} />
+              <Detail label="Vehicle" value={selectedVehicle ? displayVehicleName(selectedVehicle.vehicle_name) : "Not selected"} />
               <Detail label="Estimated Total" value={finalizedBooking?.vehicle_details?.estimated_price ? `$${finalizedBooking.vehicle_details.estimated_price}` : selectedVehicle?.estimated_price ? `$${selectedVehicle.estimated_price}` : "Calculated at confirmation"} />
               <Detail label="Passengers" value={`${data.pax}`} />
               <Detail label="Luggage" value={data.bags > 0 ? `${data.bags} ${data.bagSize ? `(${data.bagSize})` : ""}` : "None"} />
@@ -1355,7 +1355,7 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
                 Estimated fare from{" "}
                 <strong className="text-gold font-mono text-base">${indicativeFare.fromPrice}</strong>
                 <span className="block text-xs text-white/50 mt-0.5">
-                  {indicativeFare.vehicleName} · {indicativeFare.vehicleCount} vehicles priced
+                  {displayVehicleName(indicativeFare.vehicleName)} · {indicativeFare.vehicleCount} vehicles priced
                 </span>
               </span>
               <span className="text-[11px] text-white/50 text-right shrink-0">
@@ -1396,8 +1396,8 @@ function Step2({ data, availableVehicles, onSelectVehicle }: { data: BookingData
                 {/* Large Vehicle Image Showcase Box */}
                 <div className="w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-3 relative group-hover:border-gold/30 transition-colors">
                   <img 
-                    src={v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`} 
-                    alt={v.vehicle_name} 
+                    src={displayVehicleImage(v.image, v.vehicle_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)} 
+                    alt={displayVehicleName(v.vehicle_name)} 
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" 
                     loading="lazy" 
                   />
@@ -1421,7 +1421,7 @@ function Step2({ data, availableVehicles, onSelectVehicle }: { data: BookingData
                       <span className="text-sm font-semibold text-gold font-mono">${v.estimated_price}</span>
                     )}
                   </div>
-                  <h4 className="font-serif-lux text-xl text-white mt-1 group-hover:text-gold transition-colors">{v.vehicle_name}</h4>
+                  <h4 className="font-serif-lux text-xl text-white mt-1 group-hover:text-gold transition-colors">{displayVehicleName(v.vehicle_name)}</h4>{vehicleExamples(v.vehicle_name) && <p className="text-xs text-white/55 mt-1">{vehicleExamples(v.vehicle_name)}</p>}
                   
                   <div className="text-xs text-white/70 mt-3 flex items-center gap-4 border-t border-white/5 pt-3">
                     <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-gold shrink-0" />Fits {v.passenger_capacity} Passengers</span>
@@ -1524,7 +1524,7 @@ function Step3Summary({ data, vehicle }: any) {
 
       <div className="mt-6 grid md:grid-cols-2 gap-4 p-4 border border-white/10 rounded-xl bg-white/5">
         <Detail label="Service Type" value={data.type === "one-way" ? "Point-to-Point" : data.type === "hourly" ? "By the Hour" : "Airport Transfer"} />
-        <Detail label="Vehicle" value={vehicle?.vehicle_name || vehicle?.name || "Not selected"} />
+        <Detail label="Vehicle" value={vehicle ? displayVehicleName(vehicle.vehicle_name || vehicle.name) : "Not selected"} />
         <Detail label="Passengers" value={String(data.pax)} />
         <Detail label="Luggage" value={data.bags > 0 ? `${data.bags} ${data.bagSize ? `(${data.bagSize})` : ""}` : "None"} />
         <Detail label="Occasion" value={data.occasion || "Not specified"} />

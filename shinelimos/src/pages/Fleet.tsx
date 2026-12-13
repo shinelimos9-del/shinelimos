@@ -6,7 +6,7 @@ import TiltCard from "../components/TiltCard";
 import Parallax from "../components/Parallax";
 import SectionBackground from "../components/SectionBackground";
 import { getVehicles, ADMIN_BASE_URL } from "../utils/api";
-import { FLEET, COMPANY } from "../data";
+import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { Users, Briefcase, ArrowRight, Check, Loader2, Phone, Sparkles } from "lucide-react";
 import SEO from "../components/SEO";
 
@@ -73,7 +73,7 @@ export default function Fleet() {
     <div className="route-fade">
       <SEO 
         pageKey="fleet"
-        title="Our Fleet | Luxury Sedans, SUVs, S-Class & Sprinters — Shine Limos"
+        title="Our Fleet | Luxury Sedans, SUVs, First Class & Sprinters — Shine Limos"
         description="Explore our premium fleet of luxury sedans, Cadillac Escalades, Mercedes-Benz S-Class, Sprinters, and executive party buses in Washington DC."
       />
       <PageHero
@@ -107,8 +107,8 @@ export default function Fleet() {
                       <TiltCard className="rounded-3xl">
                         <div className="relative group rounded-3xl overflow-hidden glass aspect-16/11 cursor-pointer flex items-center justify-center p-3 bg-black/40">
                           <img
-                            src={v.image?.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`}
-                            alt={v.vehicle_name}
+                            src={displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image?.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
+                            alt={displayVehicleName(v.vehicle_name, v.vehicle_class_name)}
                             loading="lazy"
                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
                           />
@@ -123,14 +123,14 @@ export default function Fleet() {
                     </Link>
                     <div className="absolute -bottom-5 -left-5 glass-gold rounded-2xl px-5 py-3 hidden md:block float">
                       <div className="text-[10px] tracking-[0.3em] text-white uppercase">Class</div>
-                      <div className="font-serif-lux text-lg text-white">{v.vehicle_class_name || "Luxury Class"}</div>
+                      <div className="font-serif-lux text-lg text-white">{displayVehicleClass(v.vehicle_class_name || "Luxury Class", v.vehicle_name)}</div>
                     </div>
                   </Parallax>
                 </Reveal>
 
                 <Reveal variant={i % 2 === 0 ? "right" : "left"} delay={120} className="[direction:ltr]">
-                  <div className="text-[10px] tracking-[0.4em] text-white uppercase mb-3">{v.vehicle_class_name || "Premium Service"}</div>
-                  <h2 className="font-serif-lux text-4xl md:text-5xl text-white leading-tight">{v.vehicle_name}</h2>
+                  <div className="text-[10px] tracking-[0.4em] text-white uppercase mb-3">{displayVehicleClass(v.vehicle_class_name || "Premium Service", v.vehicle_name)}</div>
+                  <h2 className="font-serif-lux text-4xl md:text-5xl text-white leading-tight">{displayVehicleName(v.vehicle_name, v.vehicle_class_name)}</h2>{vehicleExamples(v.vehicle_name, v.vehicle_class_name) && <p className="text-sm text-gold/90 mt-2">{vehicleExamples(v.vehicle_name, v.vehicle_class_name)}</p>}
                   <p className="mt-4 text-white/65 leading-relaxed">{v.discription || "Experience the pinnacle of professional transportation with our premium luxury vehicles, luxury SUV hire, and executive sedan service."}</p>
 
                   <div className="mt-6 flex gap-6">

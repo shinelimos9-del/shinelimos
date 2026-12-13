@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Users, Briefcase, Check, ArrowRight, ArrowLeft, Loader2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { FLEET } from "../data";
+import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { GoldButton, GoldDivider } from "../components/ui";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
@@ -65,10 +65,10 @@ export default function FleetDetail() {
             return formattedDbName !== cleanSlug && v._id !== cleanSlug;
           }).slice(0, 3).map((v: any) => ({
             slug: v.vehicle_name.toLowerCase().replace(/\s+/g, "-").replace(/^-+|-+$/g, ""),
-            name: v.vehicle_name,
-            category: v.vehicle_class_name,
+            name: displayVehicleName(v.vehicle_name, v.vehicle_class_name),
+            category: displayVehicleClass(v.vehicle_class_name, v.vehicle_name), examples: vehicleExamples(v.vehicle_name, v.vehicle_class_name),
             blurb: v.discription,
-            image: v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`,
+            image: displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`),
             passengers: parseInt(v.passenger_capacity) || 3,
             luggage: parseInt(v.luggage_capacity) || 3,
           }));
@@ -90,15 +90,15 @@ export default function FleetDetail() {
 
           const mapped = {
             slug: dbVehicle.vehicle_name.toLowerCase().replace(/\s+/g, "-").replace(/^-+|-+$/g, ""),
-            name: dbVehicle.vehicle_name,
-            category: dbVehicle.vehicle_class_name,
+            name: displayVehicleName(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name),
+            category: displayVehicleClass(dbVehicle.vehicle_class_name, dbVehicle.vehicle_name), examples: vehicleExamples(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name),
             passengers: parseInt(dbVehicle.passenger_capacity) || 3,
             luggage: parseInt(dbVehicle.luggage_capacity) || 3,
             features: dbVehicle.features || [],
-            image: dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`,
-            images: (dbVehicle.images && dbVehicle.images.length > 0)
+            image: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ?? (dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`),
+            images: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) as string] : (dbVehicle.images && dbVehicle.images.length > 0)
               ? dbVehicle.images.map((img: string) => img.startsWith('http') ? img : `${ADMIN_BASE_URL}${img}`)
-              : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`],
+              : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`]),
             blurb: dbVehicle.discription,
             description: dbVehicle.discription,
             amenities: staticMatch ? staticMatch.amenities : defaultAmenities,
@@ -194,7 +194,7 @@ export default function FleetDetail() {
           >
             {vehicle.name}
           </h1>
-          <p className="mt-4 text-white/60 max-w-xl text-sm leading-relaxed">
+          {vehicle.examples && <p className="mt-3 text-sm text-gold/90">{vehicle.examples}</p>}<p className="mt-4 text-white/60 max-w-xl text-sm leading-relaxed">
             {vehicle.blurb}
           </p>
         </div>
@@ -491,7 +491,7 @@ export default function FleetDetail() {
 
                   {/* Info */}
                   <div className="p-5">
-                    <h3 className="font-serif-lux text-lg text-white mb-1">{v.name}</h3>
+                    <h3 className="font-serif-lux text-lg text-white mb-1">{v.name}</h3>{v.examples && <p className="text-xs text-white/55 mb-1">{v.examples}</p>}
                     <p className="text-white/50 text-xs leading-relaxed mb-4 line-clamp-2">{v.blurb}</p>
                     <div className="flex items-center justify-between text-xs text-white/50">
                       <div className="flex items-center gap-3">

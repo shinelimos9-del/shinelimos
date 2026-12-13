@@ -5,7 +5,7 @@ import FareBreakdown from "./FareBreakdown";
 import TimePicker from "./TimePicker";
 import AddressSearch from "./AddressSearch";
 import { getQuote, ADMIN_BASE_URL } from "../utils/api"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
-import { COMPANY } from "../data";
+import { COMPANY } from "../data"; import { displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { useNavigate } from "react-router-dom";
 
 interface QuoteVehicle {
@@ -303,8 +303,8 @@ export default function QuickQuote() {
                 <div>
                   <div className="w-full h-36 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-2">
                     <img
-                      src={v.image.startsWith("http") ? v.image : `${ADMIN_BASE_URL}${v.image}`}
-                      alt={v.vehicle_name}
+                      src={displayVehicleImage(v.image, v.vehicle_name) ?? (v.image.startsWith("http") ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
+                      alt={displayVehicleName(v.vehicle_name)}
                       className="w-full h-full object-contain"
                       loading="lazy"
                     />
@@ -320,7 +320,7 @@ export default function QuickQuote() {
                       <span className="text-sm font-semibold text-gold font-mono">${v.estimated_price}</span>
                     )}
                   </div>
-                  <h4 className="font-serif-lux text-lg text-white mt-1">{v.vehicle_name}</h4>
+                  <h4 className="font-serif-lux text-lg text-white mt-1">{displayVehicleName(v.vehicle_name)}</h4>{vehicleExamples(v.vehicle_name) && <p className="text-xs text-white/55 mt-1">{vehicleExamples(v.vehicle_name)}</p>}
                   <div className="text-xs text-white/70 mt-2 flex items-center gap-4 border-t border-white/5 pt-2">
                     <span className="flex items-center gap-1.5">
                       <Users className="h-3.5 w-3.5 text-gold shrink-0" />
