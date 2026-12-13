@@ -28,22 +28,22 @@ const formatTimeWithAmPm = (timeStr) => {
   return trimmed;
 };
 
-exports.sendStripePaymentLink = async (bookingId) => {
+exports.sendStripePaymentLink = async (bookingId, options = {}) => {
   try {
     const booking = await Booking.findById(bookingId);
     if (!booking) {
       return { success: false, message: "Booking not found" };
     }
 
-    const amount = booking.vehicle_details.estimated_price;
-    const bookerEmail = booking.contact_details.booker.email;
+    if (booking.payment_status === "completed") return { success: true, already_paid: true, message: "Booking is already paid and confirmed" }; if (booking.status === "cancelled") return { success: false, message: "This booking was cancelled and cannot be paid" }; const amount = booking.vehicle_details.estimated_price;
+    const amount = booking.vehicle_details.estimated_price; const bookerEmail = booking.contact_details.booker.email;
     const bookerName = `${booking.contact_details.booker.first_name} ${booking.contact_details.booker.last_name}`;
 
     const frontendUrl = (process.env.FRONTEND_URL || "https://shinelimosllc.com").replace(/\/$/, "");
 
-    // Create Stripe Checkout Session
+    if (typeof options !== "undefined" && options.instantPay && booking.payment_id) { const existingPayment = await Payment.findById(booking.payment_id); if (existingPayment && existingPayment.stripe_session_id && existingPayment.status !== "completed") { try { const existingSession = await stripe.checkout.sessions.retrieve(existingPayment.stripe_session_id); if (existingSession && existingSession.status === "open" && existingSession.url) return { success: true, checkout_url: existingSession.url, session_id: existingSession.id, amount, reused: true }; } catch (e) { /* fall through and create a fresh session */ } } } // Create Stripe Checkout Session (idempotency key per booking + amount prevents double charge on retry)
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
+      /* Dynamic payment methods: card + Apple Pay / Google Pay wallets on supported devices (enable wallets + register domain in Stripe Dashboard). */
       line_items: [
         {
           price_data: {
@@ -59,10 +59,10 @@ exports.sendStripePaymentLink = async (bookingId) => {
       ],
       mode: "payment",
       success_url: `${frontendUrl}/#/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${frontendUrl}/#/payment-cancelled`,
+      cancel_url: typeof options !== "undefined" && options.instantPay ? `${frontendUrl}/#/booking?payment=cancelled&booking_id=${booking._id}` : `${frontendUrl}/#/payment-cancelled`,
       customer_email: bookerEmail,
       metadata: {
-        booking_id: booking._id.toString(),
+        booking_id: booking._id.toString(), instant_pay: typeof options !== "undefined" && options.instantPay ? "true" : "false",
       },
     });
 
@@ -106,7 +106,7 @@ exports.sendStripePaymentLink = async (bookingId) => {
       }
     );
 
-    // Send email to booker with the payment link
+    if (options.instantPay) return { success: true, checkout_url: session.url, session_id: session.id, amount }; // Send email to booker with the payment link
     await sendEmail({
       to: bookerEmail,
       subject: "Payment Required - Shine Limos Reservation",
@@ -187,7 +187,7 @@ const fulfillPayment = async (sessionOrId, bookingIdParam) => {
       return { success: false, message: "Booking not found" };
     }
 
-    booking.payment_status = "completed";
+    booking.payment_status = "completed"; if (!["cancelled", "completed", "dispatched"].includes(booking.status)) booking.status = "confirmed";
     await booking.save();
 
     // Prepare Notification Data
@@ -644,9 +644,9 @@ exports.sendFinalInvoicePaymentLink = async (bookingId, extraOptions = {}) => {
     const bookerName = `${booking.contact_details?.booker?.first_name || 'Valued'} ${booking.contact_details?.booker?.last_name || 'Customer'}`;
     const frontendUrl = (process.env.FRONTEND_URL || "https://shinelimosllc.com").replace(/\/$/, "");
 
-    // Create Stripe Checkout Session for final invoice amount
+    if (typeof options !== "undefined" && options.instantPay && booking.payment_id) { const existingPayment = await Payment.findById(booking.payment_id); if (existingPayment && existingPayment.stripe_session_id && existingPayment.status !== "completed") { try { const existingSession = await stripe.checkout.sessions.retrieve(existingPayment.stripe_session_id); if (existingSession && existingSession.status === "open" && existingSession.url) return { success: true, checkout_url: existingSession.url, session_id: existingSession.id, amount, reused: true }; } catch (e) { /* fall through and create a fresh session */ } } } // Create Stripe Checkout Session (idempotency key per booking + amount prevents double charge on retry) for final invoice amount
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
+      /* Dynamic payment methods: card + Apple Pay / Google Pay wallets on supported devices (enable wallets + register domain in Stripe Dashboard). */
       line_items: [
         {
           price_data: {
@@ -662,10 +662,10 @@ exports.sendFinalInvoicePaymentLink = async (bookingId, extraOptions = {}) => {
       ],
       mode: "payment",
       success_url: `${frontendUrl}/#/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${frontendUrl}/#/payment-cancelled`,
+      cancel_url: typeof options !== "undefined" && options.instantPay ? `${frontendUrl}/#/booking?payment=cancelled&booking_id=${booking._id}` : `${frontendUrl}/#/payment-cancelled`,
       customer_email: bookerEmail,
       metadata: {
-        booking_id: booking._id.toString(),
+        booking_id: booking._id.toString(), instant_pay: typeof options !== "undefined" && options.instantPay ? "true" : "false",
         is_final_invoice: "true",
       },
     });
