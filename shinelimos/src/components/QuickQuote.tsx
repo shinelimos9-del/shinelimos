@@ -69,7 +69,7 @@ export default function QuickQuote() {
       return;
     }
     if (isWithinLeadTime(date, time)) {
-      setError("Please choose today or a future date \u2014 past dates can\u2019t be booked.");
+      setVehicles([]); setQuoted(false); setError(LEAD_TIME_MESSAGE);
       return;
     }
     setError(null);
