@@ -15,7 +15,7 @@ export const COMPANY = {
 export type Vehicle = {
   slug: string;
   name: string;
-  category: string;
+  category: string; examples?: string;
   passengers: number;
   luggage: number;
   features: string[];
@@ -29,8 +29,8 @@ export type Vehicle = {
 export const FLEET: Vehicle[] = [
   {
     slug: "s-class",
-    name: "Mercedes-Benz S-Class",
-    category: "Executive Sedan",
+    name: "First Class", examples: "Mercedes-Benz S-Class, BMW 5 Series or similar",
+    category: "First Class",
     passengers: 3,
     luggage: 3,
     features: ["Heated Nappa Leather", "Climate Zones", "Burmester® Audio", "Privacy Glass", "Massage Seats", "Executive Headrests"],
@@ -43,7 +43,7 @@ export const FLEET: Vehicle[] = [
       "/car image/Mercedes E-Class 5.avif",
     ],
     blurb: "The defining flagship of executive travel — silent, swift and unmistakably refined.",
-    description: "The Mercedes-Benz S-Class is the pinnacle of automotive luxury. With Nappa leather seating, Burmester® surround sound, and whisper-quiet ride, every journey becomes an experience. Ideal for corporate executives, airport transfers, and VIP travel.",
+    description: "First Class (Mercedes-Benz S-Class, BMW 5 Series or similar) is the pinnacle of automotive luxury. With Nappa leather seating, Burmester® surround sound, and whisper-quiet ride, every journey becomes an experience. Ideal for corporate executives, airport transfers, and VIP travel.",
     amenities: [
       { label: "Phone Chargers", icon: "🔌" },
       { label: "Refreshments", icon: "🥤" },
@@ -589,7 +589,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"],
         ],
       },
@@ -747,7 +747,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -839,7 +839,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -931,7 +931,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1023,7 +1023,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1115,7 +1115,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1207,7 +1207,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1299,7 +1299,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1392,7 +1392,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1484,7 +1484,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1576,7 +1576,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1668,7 +1668,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1760,7 +1760,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1852,7 +1852,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1944,7 +1944,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2037,7 +2037,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2130,7 +2130,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2223,7 +2223,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2316,7 +2316,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2409,7 +2409,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2502,7 +2502,7 @@ export const LOCATIONS: Location[] = [
         rows: [
           ["Executive Sedan", "$75/hr", "$185.40"],
           ["Luxury SUV", "$95/hr", "$234.84"],
-          ["Mercedes S-Class", "$115/hr", "$284.28"],
+          ["First Class", "$115/hr", "$284.28"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
