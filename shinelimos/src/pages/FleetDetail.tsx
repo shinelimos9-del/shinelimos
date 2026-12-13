@@ -96,7 +96,7 @@ export default function FleetDetail() {
             luggage: parseInt(dbVehicle.luggage_capacity) || 3,
             features: dbVehicle.features || [],
             image: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ?? (dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`),
-            images: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) as string] : (dbVehicle.images && dbVehicle.images.length > 0)
+            images: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) as string, "/images/executive-sedan-interior.jpg", "/images/executive-sedan-trunk.jpg"] : (dbVehicle.images && dbVehicle.images.length > 0)
               ? dbVehicle.images.map((img: string) => img.startsWith('http') ? img : `${ADMIN_BASE_URL}${img}`)
               : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`],
             blurb: dbVehicle.discription,
