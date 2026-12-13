@@ -715,14 +715,14 @@ exports.getTodayBookings = async () => {
 	}
 };
 
-exports.requestPayment = async (bookingId) => {
+exports.requestPayment = async (bookingId, options = {}) => {
 	try {
 		const booking = await Booking.findById(bookingId);
 		if (!booking) {
 			return { success: false, message: "Booking not found" };
 		}
 
-		booking.payment_status = "requested";
+		if (options.instantPay) { const paymentService = require("./payment"); return paymentService.sendStripePaymentLink(bookingId, { instantPay: true }); } booking.payment_status = "requested"; booking.payment_status = "requested";
 		await booking.save();
 
 		// Notify admin
