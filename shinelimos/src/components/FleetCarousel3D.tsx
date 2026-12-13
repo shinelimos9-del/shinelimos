@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Users, Briefcase } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ADMIN_BASE_URL } from "../utils/api";
+import { ADMIN_BASE_URL } from "../utils/api"; import { displayVehicleClass, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 
 interface FleetCarousel3DProps {
   vehicles?: any[];
@@ -56,7 +56,7 @@ export default function FleetCarousel3D({ vehicles = [] }: FleetCarousel3DProps)
                 <div className="absolute inset-0 bg-black/60" />
                 <img
                   src={v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`}
-                  alt={v.vehicle_name}
+                  alt={displayVehicleName(v.vehicle_name, v.vehicle_class_name)}
                   loading={i === 0 ? "eager" : "lazy"}
                   className="absolute inset-0 w-full h-full object-contain p-3"
                 />
