@@ -1,4 +1,4 @@
-const bookingService = require("../services/booking");
+const bookingService = require("../services/booking"); const jwt = require("jsonwebtoken"); const isAdminRequest = (req) => { try { const auth = req.headers && req.headers.authorization; if (!auth || !auth.startsWith("Bearer ") || !process.env.SECRET_KEY) return false; jwt.verify(auth.slice(7), process.env.SECRET_KEY); return true; } catch { return false; } };
 
 exports.create_newBooking = async (req, res) => {
 	try {
@@ -8,8 +8,8 @@ exports.create_newBooking = async (req, res) => {
 		if (payload.trip_details && !payload.vehicle_details && !payload.contact_details) {
 			const result = await bookingService.initiateBooking(payload.trip_details, {
 				code: payload.loyalty_code,
-				email: payload.email,
-			});
+				email: payload.email, }, { skipLeadTime: isAdminRequest(req) });
+			
 			if (!result.success) return res.status(400).json(result);
 			return res.status(201).json(result);
 		}
@@ -35,7 +35,7 @@ exports.create_newBooking = async (req, res) => {
 			});
 		}
 
-		const result = await bookingService.createBooking(payload);
+		const result = await bookingService.createBooking(payload, { skipLeadTime: isAdminRequest(req) });
 		if (!result.success) return res.status(400).json(result);
 		return res.status(201).json(result);
 	} catch (error) {
@@ -57,8 +57,8 @@ exports.get_quote = async (req, res) => {
 		// completed booking; anything else quotes at full price.
 		const result = await bookingService.getQuote(tripDetails, {
 			code: req.body ? req.body.loyalty_code : undefined,
-			email: req.body ? req.body.email : undefined,
-		});
+			email: req.body ? req.body.email : undefined, }, { skipLeadTime: isAdminRequest(req) });
+		
 		if (!result.success) return res.status(400).json(result);
 		return res.status(200).json(result);
 	} catch (error) {

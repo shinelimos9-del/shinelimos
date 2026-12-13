@@ -4,7 +4,7 @@ import { GoldButton } from "./ui";
 import TimePicker from "./TimePicker";
 import { FLEET } from "../data";
 import { useNavigate } from "react-router-dom";
-import AddressSearch from "./AddressSearch";
+import AddressSearch from "./AddressSearch"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
 
 export default function BookingWidget({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
@@ -13,16 +13,16 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
   const [pickupDetails, setPickupDetails] = useState<any>(null);
   const [dropoff, setDropoff] = useState("");
   const [dropoffDetails, setDropoffDetails] = useState<any>(null);
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [defaultPickup] = useState(getDefaultPickup); const [date, setDate] = useState(defaultPickup.date);
+  const [time, setTime] = useState(defaultPickup.time);
   const [pax, setPax] = useState(2);
   const [vehicle, setVehicle] = useState(FLEET[0].slug);
   const [error, setError] = useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (date && date < new Date().toLocaleDateString("en-CA")) {
-      setError("Please choose today or a future date \u2014 past dates can\u2019t be booked.");
+    if (date && time && isWithinLeadTime(date, time)) {
+      setError(LEAD_TIME_MESSAGE);
       return;
     }
     setError(null);
@@ -90,7 +90,7 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
           />
         </Field>
         <Field icon={<Calendar />} label="Date">
-          <input type="date" min={new Date().toLocaleDateString("en-CA")} value={date} onChange={(e) => setDate(e.target.value)} required className="field" />
+          <input type="date" min={todayInNewYork()} value={date} onChange={(e) => setDate(e.target.value)} required className="field" />
         </Field>
         <Field icon={<Calendar />} label="Time">
           <TimePicker value={time} onChange={(v) => setTime(v)} className="field" />
@@ -115,8 +115,8 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
         </div>
       </form>
 
-      {error && (
-        <p className="mt-4 text-sm text-red-400 text-center">{error}</p>
+      {(error || (!!date && !!time && isWithinLeadTime(date, time))) && (
+        <p className="mt-4 text-sm text-red-400 text-center">{error || LEAD_TIME_MESSAGE}</p>
       )}
 
       <style>{`
