@@ -106,7 +106,7 @@ export default function Booking() {
   // Guards the quote-arrival auto-advance below so it runs exactly once.
   const autoAdvanceTried = useRef(false);
   const [done, setDone] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(params.get("payment") === "cancelled" ? "Payment was cancelled - your booking is not confirmed and you have not been charged. Please complete your booking again or call (202) 951-7172." : null);
   const [loading, setLoading] = useState(false);
   const [bookingId, setBookingId] = useState<string | null>(null);
   // The booking record finalizeBooking returns — the confirmation
@@ -564,7 +564,7 @@ export default function Booking() {
         return;
       }
 
-      setFinalizedBooking(result.booking || null);
+      setFinalizedBooking(result.booking || null); try { const payment = await requestPayment(bookingId, true); if (payment && payment.checkout_url) { window.location.href = payment.checkout_url; return; } if (payment && payment.already_paid) { setDone(true); return; } setError((payment && payment.message) || "Payment could not be started. Your booking is saved but not confirmed - please try paying again or call (202) 951-7172."); } catch (paymentErr: any) { setError(paymentErr?.response?.data?.message || "Payment could not be started. Your booking is saved but not confirmed - please try paying again or call (202) 951-7172."); }
       setDone(true);
 
       // Google Ads "Booking Request" conversion: fires once when the booking
@@ -598,7 +598,7 @@ export default function Booking() {
     setRequestingPayment(true);
     setError(null);
     try {
-      const result = await requestPayment(bookingId);
+      const result = await requestPayment(bookingId, true); if (result.checkout_url) { window.location.href = result.checkout_url; return; }
       if (result.success) {
         setPaymentRequested(true);
       } else {
@@ -851,7 +851,7 @@ export default function Booking() {
                 </GoldButton>
               ) : (
                 <GoldButton onClick={submit} disabled={loading} loading={loading}>
-                  Confirm Reservation <CheckCircle className="h-4 w-4" />
+                  Pay in Full & Confirm <CheckCircle className="h-4 w-4" />
                 </GoldButton>
               )}
             </div>
