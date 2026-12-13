@@ -245,13 +245,13 @@ const getRoadDistanceMapbox = async (waypoints) => {
 // Note: no per-vehicle check here — no vehicle is known on this
 // path yet (vehicles are priced after validation). The engine bills
 // every hourly tier at the 2-hour floor.
-const validateTripData = (tripData) => {
+const validateTripData = (tripData, options = {}) => {
 	if (!Array.isArray(tripData) || tripData.length === 0) {
 		return "Trip details are required";
 	}
 
 	for (const segment of tripData) {
-		const durationHours = parseDurationToHours(segment.duration);
+		if (!options.skipLeadTime && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { return { success: false, message: LEAD_TIME_MESSAGE }; } const durationHours = parseDurationToHours(segment.duration);
 		if (durationHours > 12) {
 			return "Hourly duration cannot exceed 12 hours";
 		}
@@ -357,7 +357,7 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation) => {
 		let lastQuote = null;
 
 		for (const segment of processedTripData) {
-			const durationHours = parseDurationToHours(segment.duration);
+			if (!options.skipLeadTime && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { return { success: false, message: LEAD_TIME_MESSAGE }; } const durationHours = parseDurationToHours(segment.duration);
 			const durationMinutes = parseDurationToMinutes(segment.duration);
 			const distanceMiles = segment.distance_miles || 0;
 
@@ -412,9 +412,9 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation) => {
 	return vehiclesWithPrice;
 };
 
-exports.initiateBooking = async (tripData, loyaltyInput) => {
+exports.initiateBooking = async (tripData, loyaltyInput, options = {}) => {
 	try {
-		const validationError = validateTripData(tripData);
+		const validationError = validateTripData(tripData, options);
 		if (validationError) return { success: false, message: validationError };
 
 		// Loyalty is validated here when a code + email are supplied
@@ -456,9 +456,9 @@ exports.initiateBooking = async (tripData, loyaltyInput) => {
 // booking email cannot be validated, so the quote stays at full price
 // with a note; the discount is only shown once the code + email check
 // out, and it is re-validated at finalize either way.
-exports.getQuote = async (tripData, loyaltyInput) => {
+exports.getQuote = async (tripData, loyaltyInput, options = {}) => {
 	try {
-		const validationError = validateTripData(tripData);
+		const validationError = validateTripData(tripData, options);
 		if (validationError) return { success: false, message: validationError };
 
 		const loyaltyValidation = await loyalty.validateLoyalty(
@@ -662,11 +662,11 @@ exports.finalizeBooking = async (bookingId, vehicleDetails, contactDetails, spec
 	}
 };
 
-exports.createBooking = async (bookingData) => {
+exports.createBooking = async (bookingData, options = {}) => {
 	try {
 		if (Array.isArray(bookingData?.trip_details)) {
 			for (const segment of bookingData.trip_details) {
-				const durationHours = parseDurationToHours(segment.duration);
+				if (!options.skipLeadTime && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { return { success: false, message: LEAD_TIME_MESSAGE }; } const durationHours = parseDurationToHours(segment.duration);
 				if (durationHours > 12) {
 					return { success: false, message: "Hourly duration cannot exceed 12 hours" };
 				}
