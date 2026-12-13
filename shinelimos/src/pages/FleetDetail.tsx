@@ -66,7 +66,7 @@ export default function FleetDetail() {
           }).slice(0, 3).map((v: any) => ({
             slug: v.vehicle_name.toLowerCase().replace(/\s+/g, "-").replace(/^-+|-+$/g, ""),
             name: displayVehicleName(v.vehicle_name, v.vehicle_class_name),
-            category: v.vehicle_class_name,
+            category: displayVehicleClass(v.vehicle_class_name, v.vehicle_name), examples: vehicleExamples(v.vehicle_name, v.vehicle_class_name),
             blurb: v.discription,
             image: displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`),
             passengers: parseInt(v.passenger_capacity) || 3,
@@ -90,15 +90,15 @@ export default function FleetDetail() {
 
           const mapped = {
             slug: dbVehicle.vehicle_name.toLowerCase().replace(/\s+/g, "-").replace(/^-+|-+$/g, ""),
-            name: dbVehicle.vehicle_name,
-            category: dbVehicle.vehicle_class_name,
+            name: displayVehicleName(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name),
+            category: displayVehicleClass(dbVehicle.vehicle_class_name, dbVehicle.vehicle_name), examples: vehicleExamples(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name),
             passengers: parseInt(dbVehicle.passenger_capacity) || 3,
             luggage: parseInt(dbVehicle.luggage_capacity) || 3,
             features: dbVehicle.features || [],
-            image: dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`,
-            images: (dbVehicle.images && dbVehicle.images.length > 0)
+            image: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ?? (dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`),
+            images: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) as string] : (dbVehicle.images && dbVehicle.images.length > 0)
               ? dbVehicle.images.map((img: string) => img.startsWith('http') ? img : `${ADMIN_BASE_URL}${img}`)
-              : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`],
+              : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`]),
             blurb: dbVehicle.discription,
             description: dbVehicle.discription,
             amenities: staticMatch ? staticMatch.amenities : defaultAmenities,
