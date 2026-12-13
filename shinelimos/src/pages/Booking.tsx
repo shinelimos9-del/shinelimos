@@ -1459,13 +1459,13 @@ function Step2({ data, availableVehicles, onSelectVehicle }: { data: BookingData
             </div>
             <div className="mt-4">
               <div className="text-[10px] tracking-[0.25em] text-gold uppercase font-bold">Specialty / Custom</div>
-              <h4 className="font-serif-lux text-xl text-white mt-1 group-hover:text-gold transition-colors">OTHER</h4>
+              <h4 className="font-serif-lux text-xl text-white mt-1 group-hover:text-gold transition-colors">Other</h4>
               <div className="text-xs text-white/80 mt-2 flex items-center gap-1.5 font-mono">
                 <Phone className="h-3.5 w-3.5 text-gold shrink-0" />
                 Call us at {COMPANY.phone}
               </div>
               <p className="mt-2 text-xs text-white/50">
-                Stretch Limos, Party Buses, Executive Vans & Motor Coaches.
+                Party bus, mini coach & group vehicles — call us at (202) 951-7172 for a quote
               </p>
             </div>
           </div>
