@@ -52,8 +52,8 @@ export const finalizeBooking = async (bookingData: any) => {
   return response.data;
 };
 
-export const requestPayment = async (bookingId: string) => {
-  const response = await api.post('/bookings/request-payment', { booking_id: bookingId });
+export const requestPayment = async (bookingId: string, instantPay = false) => {
+  const response = await api.post('/bookings/request-payment', { booking_id: bookingId, instant_pay: instantPay });
   return response.data;
 };
 
