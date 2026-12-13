@@ -236,8 +236,8 @@ export default function Home() {
       <section className="py-10 border-y border-white/5 overflow-hidden bg-black" aria-hidden="true">
         <div className="flex marquee w-max gap-16 text-white/40 text-xl md:text-2xl tracking-[0.3em] font-serif-lux">
           {[
-            "MERCEDES-BENZ S-CLASS / LUXURY SEDAN", "CADILLAC ESCALADE", "CHEVROLET SUBURBAN", "LINCOLN NAVIGATOR",
-            "MERCEDES-BENZ S-CLASS / LUXURY SEDAN", "CADILLAC ESCALADE", "CHEVROLET SUBURBAN", "LINCOLN NAVIGATOR",
+            "FIRST CLASS / LUXURY SEDAN", "CADILLAC ESCALADE", "CHEVROLET SUBURBAN", "LINCOLN NAVIGATOR",
+            "FIRST CLASS / LUXURY SEDAN", "CADILLAC ESCALADE", "CHEVROLET SUBURBAN", "LINCOLN NAVIGATOR",
           ].map((b, i) => (
             <span key={i} className="whitespace-nowrap">✦ {b}</span>
           ))}
