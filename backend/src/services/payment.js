@@ -256,8 +256,7 @@ const fulfillPayment = async (sessionOrId, bookingIdParam) => {
     // Send Emails to BOTH Booker AND Admin if not already sent
     if (!emailAlreadySent) {
       const amountPaid = payment ? payment.amount : booking.vehicle_details.estimated_price;
-      const bookerEmail = booking.contact_details?.booker?.email || booking.contact_details?.passenger?.email || session.customer_details?.email || session.customer_email;
-      const amount = booking.vehicle_details.estimated_price; const bookerEmail = booking.contact_details.booker.email; const bookerName = booking.contact_details?.booker?.first_name ? `${booking.contact_details.booker.first_name} ${booking.contact_details.booker.last_name || ''}` : 'Valued Customer';
+      const bookerEmail = booking.contact_details?.booker?.email || booking.contact_details?.passenger?.email || session.customer_details?.email || session.customer_email; const bookerName = booking.contact_details?.booker?.first_name ? `${booking.contact_details.booker.first_name} ${booking.contact_details.booker.last_name || ''}` : 'Valued Customer';
 
       try {
         // 1. Send confirmation email to Booker
