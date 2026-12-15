@@ -132,7 +132,14 @@ app.set('views', path.join(__dirname, 'src/views'));
 app.set('view engine', 'ejs');
 
 // Connect to database and start server
-connectDB();
+connectDB().then((dbConnected) => {
+  if (!dbConnected) return;
+  // Driver reminder emails (24h and 2h before pickup): start only after
+  // the DB is ready; first run ~30s later, then every 5 minutes. A tick
+  // failure is caught inside the scheduler and never crashes the API.
+  const { startDriverReminderScheduler } = require('./src/services/driverReminders');
+  startDriverReminderScheduler();
+}).catch((err) => console.error('Driver reminder scheduler not started:', err && err.message ? err.message : err));
 
 // Initialize cron jobs
 const { initNotificationCleanup } = require('./src/utils/cronJobs');
