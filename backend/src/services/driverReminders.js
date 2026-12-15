@@ -111,7 +111,7 @@ function buildDriverReminderEmail(booking, driver, kind, pickup) {
       ? booking.vehicle_details.vehicle_name
       : "";
   const driverName =
-    [driver.first_name, driver.last_name].filter(Boolean).join(" ").trim() ||
+    driver.name ||
     (booking.driver_details && booking.driver_details.driver_name) ||
     "Driver";
   const dateStr = formatTripDateEastern(trip.date);
@@ -176,7 +176,7 @@ async function sendDueReminder(Booking, Driver, sendEmail, booking, now) {
   if (!decision.send) return "none";
 
   const driver = await Driver.findById(booking.driver_details.driver_id)
-    .select("first_name last_name email")
+    .select("name email")
     .lean();
   // No driver record or no email: send nothing and claim nothing, so the
   // reminder can still go out on a later tick if an email is added.
@@ -208,7 +208,7 @@ async function sendDueReminder(Booking, Driver, sendEmail, booking, now) {
 
   try {
     const email = buildDriverReminderEmail(booking, driver, kind, pickup);
-    const result = await sendEmail(email.to, email.subject, email.html);
+    const result = await sendEmail({ to: email.to, subject: email.subject, html: email.html });
     // emailService reports failure as { success: false } instead of throwing.
     if (result && result.success === false) {
       throw new Error(result.error || "sendEmail reported failure");
