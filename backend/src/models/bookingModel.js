@@ -229,7 +229,23 @@ const bookingSchema = new mongoose.Schema({
     enum: ["pending", "requested", "completed", "failed"],
     default: "pending",
   },
-  payment_id: {
+
+
+  // Driver reminder emails (24h and 2h before pickup, Dec 15, 2026).
+  // Additive and nullable: existing bookings read as null, which is exactly
+  // the "not sent yet" state, so no migration/backfill is needed. The
+  // scheduler claims a reminder by atomically setting the flag from null
+  // (services/driverReminders.js); driver reassignment and pickup date/time
+  // changes clear both flags back to null (services/booking.js).
+  driver_reminder_24h_sent_at: {
+    type: Date,
+    default: null,
+  },
+  driver_reminder_2h_sent_at: {
+    type: Date,
+    default: null,
+  },
+    payment_id: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Payment",
     required: false,
