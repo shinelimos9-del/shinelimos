@@ -4,6 +4,10 @@ name: Backend checks
 # declarations) and run the dependency-free unit tests on every PR that
 # touches the backend. No install step: these checks need no node_modules.
 on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-checks.yml"
   pull_request:
     paths:
       - "backend/**"
