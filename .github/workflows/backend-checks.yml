@@ -1,0 +1,29 @@
+name: Backend checks
+
+# Syntax-check backend files (node --check also catches duplicate
+# declarations) and run the dependency-free unit tests on every PR that
+# touches the backend. No install step: these checks need no node_modules.
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-checks.yml"
+
+jobs:
+  backend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax-check backend entry point and driver reminder files
+        run: |
+          node --check backend/index.js
+          node --check backend/db/dbconnection.js
+          node --check backend/src/models/bookingModel.js
+          node --check backend/src/services/booking.js
+          node --check backend/src/services/driverReminders.js
+          node --check backend/tests/driverReminders.test.js
+      - name: Run driver reminder and lead-time tests
+        run: node --test backend/tests/driverReminders.test.js backend/tests/leadTime.test.js
