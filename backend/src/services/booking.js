@@ -851,10 +851,16 @@ exports.updateBookingSchedule = async (id, date, startTime) => {
 		if (!trip) return { success: false, message: "Booking has no trip details to reschedule." };
 		const oldDateStr = formatTripDateEastern(trip.date);
 		const oldTimeStr = formatTimeWithAmPm(trip.start_time);
+    const scheduleChanged = !trip.date || trip.date.toISOString().slice(0, 10) !== date || oldTimeStr !== normalizedTime;
 		// Store the date exactly as the booking form does: Mongoose casts
 		// a YYYY-MM-DD string to a Date at UTC midnight, matching creation.
 		trip.date = new Date(date);
 		trip.start_time = normalizedTime;
+    if (scheduleChanged) {
+      // Pickup moved: both driver reminders must be re-evaluated for the new time. An unchanged re-save leaves the flags (and any reminder already sent) untouched.
+      booking.driver_reminder_24h_sent_at = null;
+      booking.driver_reminder_2h_sent_at = null;
+    }
 		booking.updated_at = Date.now();
 		const updated = await booking.save();
 		const newDateStr = formatTripDateEastern(updated.trip_details[0].date);
@@ -892,7 +898,7 @@ exports.assignDriverToBooking = async (id, driverId) => {
 		if (!driverId) {
 			const updated = await Booking.findByIdAndUpdate(
 				id,
-				{ driver_details: { driver_id: null, driver_name: "", driver_phone: "" }, driver_status: null, updated_at: Date.now() },
+				{ driver_details: { driver_id: null, driver_name: "", driver_phone: "" }, driver_status: null, driver_reminder_24h_sent_at: null, driver_reminder_2h_sent_at: null, updated_at: Date.now() },
 				{ new: true }
 			);
 			if (!updated) return { success: false, message: "Booking not found" };
@@ -900,9 +906,14 @@ exports.assignDriverToBooking = async (id, driverId) => {
 		}
 		const driver = await Driver.findById(driverId);
 		if (!driver) return { success: false, message: "Driver not found" };
+    const existingBooking = await Booking.findById(id).select("driver_details.driver_id").lean();
+    if (!existingBooking) return { success: false, message: "Booking not found" };
+    const previousDriverId = existingBooking.driver_details && existingBooking.driver_details.driver_id ? String(existingBooking.driver_details.driver_id) : null;
+    // Reassignment clears both driver reminder flags below so the new driver gets their own 24h/2h reminders; re-saving the same driver leaves the flags (and any reminder already sent) untouched.
+    const driverChanged = previousDriverId !== String(driver._id);
 		const updated = await Booking.findByIdAndUpdate(
 			id,
-			{ driver_details: { driver_id: driver._id, driver_name: driver.name, driver_phone: driver.phone }, driver_status: "assigned", updated_at: Date.now() },
+			{ driver_details: { driver_id: driver._id, driver_name: driver.name, driver_phone: driver.phone }, driver_status: "assigned", ...(driverChanged ? { driver_reminder_24h_sent_at: null, driver_reminder_2h_sent_at: null } : {}), updated_at: Date.now() },
 			{ new: true }
 		);
 		if (!updated) return { success: false, message: "Booking not found" };
