@@ -1,55 +1,91 @@
 const nodemailer = require("nodemailer");
 
-// Phase 2.1 — env-driven sender. All booking emails (booking
-// confirmations in booking.js/payment.js and driver assignment emails in
-// driverPortal.js) go through this one sendEmail, so one sender change
-// covers all of them.
+// Professional senders (Dec 19, 2026, Amjad approved):
+//   booking@shinelimos.com  — customer confirmation/receipt/reminder/review
+//   dispatch@shinelimos.com — driver assignment/reminders (no price, ever)
+// Customer replies go to support@shinelimos.com.
 //
-// Default (no EMAIL_HOST): the previous Gmail service path, unchanged.
-// To send from booking@shinelimos.com instead, set in the production
-// backend environment (Hostinger, by Amjad — never in code):
+// Production env (Hostinger backend, set by Amjad — never in code):
 //   EMAIL_HOST=smtp.hostinger.com
 //   EMAIL_PORT=465
-//   EMAIL_USER=booking@shinelimos.com
-//   EMAIL_PASS=<the booking mailbox password, set in hPanel>
-// After changing env vars the backend must pick them up (redeploy /
-// restart, per Hostinger's behaviour). Note the admin OTP Brevo path also
-// uses EMAIL_USER as its sender, so OTPs will also come from booking@
-// after the switch, with this Nodemailer sender as fallback if Brevo
-// rejects the sender. No address or password is hardcoded here.
-const transporter = process.env.EMAIL_HOST
-  ? nodemailer.createTransport({
-      host: process.env.EMAIL_HOST,
-      port: Number(process.env.EMAIL_PORT || 465),
-      secure: process.env.EMAIL_SECURE !== "false",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    })
-  : nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+//   EMAIL_SECURE=true
+//   BOOKING_EMAIL_USER=booking@shinelimos.com
+//   BOOKING_EMAIL_PASS=$<booking mailbox password, set in hPanel>
+//   DISPATCH_EMAIL_USER=dispatch@shinelimos.com
+//   DISPATCH_EMAIL_PASS=$<dispatch mailbox password, set in hPanel>
+//   ADMIN_EMAIL=$<where admin alerts go>
+// Fallback: if the channel vars are unset, EMAIL_USER/EMAIL_PASS are used
+// (previous Gmail/Hostinger behaviour), so nothing breaks before env is set.
+const CHANNELS = {
+  booking: {
+    fromName: "Shine Limos",
+    userEnv: "BOOKING_EMAIL_USER",
+    passEnv: "BOOKING_EMAIL_PASS",
+    defaultReplyTo: "support@shinelimos.com",
+  },
+  dispatch: {
+    fromName: "Shine Limos Dispatch",
+    userEnv: "DISPATCH_EMAIL_USER",
+    passEnv: "DISPATCH_EMAIL_PASS",
+    defaultReplyTo: "dispatch@shinelimos.com",
+  },
+};
 
-exports.sendEmail = async ({ to, subject, html, attachments }) => {
+function resolveChannel(channel, env = process.env) {
+  const config = CHANNELS[channel] || CHANNELS.booking;
+  const user = env[config.userEnv] || env.EMAIL_USER;
+  const pass = env[config.passEnv] || env.EMAIL_PASS;
+  return {
+    channel: CHANNELS[channel] ? channel : "booking",
+    fromName: config.fromName,
+    from: `"${config.fromName}" <${user}>`,
+    replyTo: config.defaultReplyTo,
+    user,
+    pass,
+    host: env.EMAIL_HOST || null,
+    port: Number(env.EMAIL_PORT || 465),
+    secure: env.EMAIL_SECURE !== "false",
+  };
+}
+
+const transporters = new Map();
+function transporterFor(resolved) {
+  const key = `${resolved.channel}:${resolved.host || "gmail"}:${resolved.user}`;
+  if (!transporters.has(key)) {
+    transporters.set(
+      key,
+      resolved.host
+        ? nodemailer.createTransport({
+            host: resolved.host,
+            port: resolved.port,
+            secure: resolved.secure,
+            auth: { user: resolved.user, pass: resolved.pass },
+          })
+        : nodemailer.createTransport({
+            service: "gmail",
+            auth: { user: resolved.user, pass: resolved.pass },
+          })
+    );
+  }
+  return transporters.get(key);
+}
+
+exports.resolveChannel = resolveChannel;
+
+exports.sendEmail = async ({ to, subject, html, attachments, channel, replyTo }) => {
   try {
+    const resolved = resolveChannel(channel);
     const mailOptions = {
-      from: `"Shine Limos" <${process.env.EMAIL_USER}>`,
+      from: resolved.from,
+      replyTo: replyTo || resolved.replyTo,
       to,
       subject,
       html,
     };
-    // Phase 3 — optional Nodemailer attachments (e.g. the final-receipt
-    // PDF). Ignored when absent, so every existing caller is unchanged.
     if (Array.isArray(attachments) && attachments.length > 0) {
       mailOptions.attachments = attachments;
     }
-
-    const info = await transporter.sendMail(mailOptions);
+    const info = await transporterFor(resolved).sendMail(mailOptions);
     console.log("Email sent: " + info.response);
     return { success: true, info };
   } catch (error) {

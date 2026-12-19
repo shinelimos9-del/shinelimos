@@ -208,7 +208,7 @@ async function sendDueReminder(Booking, Driver, sendEmail, booking, now) {
 
   try {
     const email = buildDriverReminderEmail(booking, driver, kind, pickup);
-    const result = await sendEmail({ to: email.to, subject: email.subject, html: email.html });
+    const result = await sendEmail({ to: email.to, subject: email.subject, html: email.html, channel: "dispatch" });
     // emailService reports failure as { success: false } instead of throwing.
     if (result && result.success === false) {
       throw new Error(result.error || "sendEmail reported failure");

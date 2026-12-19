@@ -245,6 +245,12 @@ const bookingSchema = new mongoose.Schema({
     type: Date,
     default: null,
   },
+  // Post-trip review request (Dec 19, 2026). Additive/nullable, claimed
+  // atomically from null so the review email sends once per booking.
+  review_email_sent_at: {
+    type: Date,
+    default: null,
+  },
     payment_id: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Payment",
