@@ -748,6 +748,14 @@ exports.updateBookingStatus = async (id, status) => {
 			{ new: true, runValidators: true }
 		);
 		if (!updated) return { success: false, message: "Booking not found" };
+		if (status === "completed") {
+			try {
+				const { sendReviewEmailOnce } = require("./reviewEmail");
+				await sendReviewEmailOnce(updated);
+			} catch (error) {
+				console.error("updateBookingStatus: review email failed, status update kept:", error.message);
+			}
+		}
 		return { success: true, message: `Booking ${status} successfully`, booking: updated };
 	} catch (error) {
 		console.log("updateBookingStatus error:", error);

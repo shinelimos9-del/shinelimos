@@ -215,6 +215,14 @@ async function advanceTripStatus(driverId, bookingId, nextStatus) {
   } catch (error) {
     console.error("driverPortal: customer status notification failed, status update kept:", error.message);
   }
+  if (nextStatus === "completed") {
+    try {
+      const { sendReviewEmailOnce } = require("./reviewEmail");
+      await sendReviewEmailOnce(booking);
+    } catch (error) {
+      console.error("driverPortal: review email failed, status update kept:", error.message);
+    }
+  }
   return {
     success: true,
     message: `Trip status updated to ${DRIVER_STATUS_LABELS[nextStatus]}.`,
@@ -271,6 +279,7 @@ async function sendDriverAssignmentEmail(booking, driver) {
     </div>`;
   try {
     const result = await sendEmail({
+      channel: "dispatch",
       to: driver.email,
       subject: `Shine Limos — Trip assigned: ${trip.pickup_location || "pickup"} on ${dateStr}`,
       html,
