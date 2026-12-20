@@ -73,11 +73,11 @@ const notifyAdmin = async (booking, type = "Booking", message = "New booking rec
 			for (const email of adminEmails) {
 				await sendEmail({
 					to: email,
-					subject: `Payment Request - Booking #${booking._id}`,
+					subject: `Payment Request - Booking #${displayConfirmationCode(booking)}`,
 					html: `
 						<div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
 							<h2 style="color: #d4af37; text-align: center;">Payment Request Received</h2>
-							<p>A new payment request has been made for booking <strong>#${booking._id}</strong>.</p>
+							<p>A new payment request has been made for booking <strong>#${displayConfirmationCode(booking)}</strong>.</p>
 							<hr style="border: 0; border-top: 1px solid #eee;" />
 							<div style="margin: 20px 0;">
 								<p><strong>Booker:</strong> ${notificationData.booker_name}</p>

@@ -47,7 +47,7 @@ exports.sendStripePaymentLink = async (bookingId, options = {}) => {
           price_data: {
             currency: "usd",
             product_data: {
-              name: `Limo Booking #${booking._id}`,
+              name: `Limo Booking #${displayConfirmationCode(booking)}`,
               description: `Booking for ${booking.trip_details[0].pickup_location} to ${booking.trip_details[0].dropoff_location}`,
             },
             unit_amount: Math.round(amount * 100), // Stripe expects amount in cents
@@ -277,7 +277,7 @@ const fulfillPayment = async (sessionOrId, bookingIdParam) => {
               
               <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #eee;">
                 <h3 style="margin-top: 0; font-size: 16px; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 10px;">Reservation Summary</h3>
-                <p style="margin: 10px 0; font-size: 14px;"><strong>Booking ID:</strong> #${booking._id}</p>
+                <p style="margin: 10px 0; font-size: 14px;"><strong>Booking ID:</strong> #${displayConfirmationCode(booking)}</p>
                 <p style="margin: 10px 0; font-size: 14px;"><strong>Vehicle:</strong> ${booking.vehicle_details.vehicle_name}</p>
                 <p style="margin: 10px 0; font-size: 14px;"><strong>Pickup:</strong> ${booking.trip_details[0].pickup_location}</p>
                 <p style="margin: 10px 0; font-size: 14px;"><strong>Drop-off:</strong> ${booking.trip_details[0].dropoff_location}</p>
@@ -311,14 +311,14 @@ const fulfillPayment = async (sessionOrId, bookingIdParam) => {
         
         await sendEmail({
           to: adminRecipients,
-          subject: `NEW CONFIRMED BOOKING - Payment Received - #${booking._id}`,
+          subject: `NEW CONFIRMED BOOKING - Payment Received - #${displayConfirmationCode(booking)}`,
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 25px; border: 2px solid #3b82f6; border-radius: 12px;">
               <h2 style="color: #3b82f6; text-align: center; margin-bottom: 25px;">New Paid Reservation</h2>
               
               <div style="background-color: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 5px solid #3b82f6;">
                 <p style="margin: 8px 0;"><strong>Status:</strong> <span style="color: #10b981; font-weight: bold;">PAID & CONFIRMED</span></p>
-                <p style="margin: 8px 0;"><strong>Booking ID:</strong> #${booking._id}</p>
+                <p style="margin: 8px 0;"><strong>Booking ID:</strong> #${displayConfirmationCode(booking)}</p>
                 <p style="margin: 8px 0;"><strong>Amount Paid:</strong> $${amountPaid}</p>
                 <p style="margin: 8px 0;"><strong>Customer:</strong> ${bookerName}</p>
                 <p style="margin: 8px 0;"><strong>Customer Email:</strong> ${bookerEmail}</p>
@@ -414,7 +414,7 @@ exports.notifyVehicleArrival = async (bookingId, waitingMinutes = 0) => {
     for (const email of recipients) {
       await sendEmail({
         to: email,
-        subject: `Your Vehicle Has Arrived! - Shine Limos (#${booking._id})`,
+        subject: `Your Vehicle Has Arrived! - Shine Limos (#${displayConfirmationCode(booking)})`,
         html: `
           <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 12px; background-color: #ffffff;">
             <div style="text-align: center; margin-bottom: 25px;">
@@ -431,7 +431,7 @@ exports.notifyVehicleArrival = async (bookingId, waitingMinutes = 0) => {
 
             <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #eee;">
               <h3 style="margin-top: 0; font-size: 16px; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 10px;">Vehicle & Location Information</h3>
-              <p style="margin: 8px 0; font-size: 14px;"><strong>Booking ID:</strong> #${booking._id}</p>
+              <p style="margin: 8px 0; font-size: 14px;"><strong>Booking ID:</strong> #${displayConfirmationCode(booking)}</p>
               <p style="margin: 8px 0; font-size: 14px;"><strong>Vehicle Reserved:</strong> ${booking.vehicle_details?.vehicle_name || rates.name}</p>
               <p style="margin: 8px 0; font-size: 14px;"><strong>Pickup Location:</strong> ${booking.trip_details[0]?.pickup_location}</p>
               <p style="margin: 8px 0; font-size: 14px;"><strong>Drop-off Location:</strong> ${booking.trip_details[0]?.dropoff_location}</p>
