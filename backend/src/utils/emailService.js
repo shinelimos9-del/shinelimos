@@ -70,6 +70,9 @@ function transporterFor(resolved) {
   return transporters.get(key);
 }
 
+const LOGO_HEADER = `<div style="background:#000;padding:20px;text-align:center;"><a href="https://shinelimos.com"><img src="https://shinelimos.com/logo/logo.webp" alt="Shine Limos" width="180" style="display:block;margin:0 auto;max-width:180px;height:auto;border:0;" /></a></div>`;
+function withLogoHeader(html) { if (!html || html.includes("logo/logo.webp")) return html; const m = html.match(/<body[^>]*>/i); return m ? html.replace(m[0], m[0] + LOGO_HEADER) : LOGO_HEADER + html; }
+exports.withLogoHeader = withLogoHeader;
 exports.resolveChannel = resolveChannel;
 
 exports.sendEmail = async ({ to, subject, html, attachments, channel, replyTo }) => {
@@ -80,7 +83,7 @@ exports.sendEmail = async ({ to, subject, html, attachments, channel, replyTo })
       replyTo: replyTo || resolved.replyTo,
       to,
       subject,
-      html,
+      html: withLogoHeader(html),
     };
     if (Array.isArray(attachments) && attachments.length > 0) {
       mailOptions.attachments = attachments;
