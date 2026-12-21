@@ -588,8 +588,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"],
         ],
       },
@@ -746,8 +746,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -838,8 +838,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -930,8 +930,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1022,8 +1022,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1114,8 +1114,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1206,8 +1206,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1298,8 +1298,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1391,8 +1391,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1483,8 +1483,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1575,8 +1575,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1667,8 +1667,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1759,8 +1759,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1851,8 +1851,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -1943,8 +1943,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2036,8 +2036,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2129,8 +2129,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2222,8 +2222,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2315,8 +2315,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2408,8 +2408,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
@@ -2501,8 +2501,8 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80/hr", "$160.00"],
-          ["Luxury SUV", "$95/hr", "$234.84"],
-          ["First Class", "$115/hr", "$284.28"],
+          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$139/hr", "$343.61"]
         ]
       }
