@@ -58,9 +58,9 @@ export const FLEET: Vehicle[] = [
     passengers: 6,
     luggage: 6,
     features: ["Captain's Chairs", "Panoramic Roof", "AKG Studio Audio", "Massage Seats", "Privacy Partition", "Ambient Lighting"],
-    image: "/images/cadillac-escalade-removebg.png",
+    image: "/images/escalade-2025-esv.webp",
     images: [
-      "/images/cadillac-escalade-removebg.png",
+      "/images/escalade-2025-esv.webp",
       "/images/pexels-photo-9411658.webp",
       "/images/pexels-photo-8425035.webp",
       "/images/pexels-photo-9488191.webp",
@@ -301,7 +301,7 @@ export const SERVICES: Service[] = [
     slug: "suv-limo-service",
     title: "SUV Limo Service",
     short: "Spacious SUV limo service in Washington DC offering superior legroom and passenger comfort.",
-    hero: "/images/cadillac-escalade-removebg.png",
+    hero: "/images/escalade-2025-esv.webp",
     intro:
       "Commanding road presence with superior comfort. Our SUV limo service in Washington DC provides a premier luxury SUV chauffeur service for executives and families. Enjoy spacious luxury suv transportation, ideal for business travel service or seamless group airport transportation.",
     highlights: [
@@ -370,7 +370,7 @@ export const SERVICES: Service[] = [
     slug: "dc-private-tour",
     title: "DC Private Tour",
     short: "See Washington, DC, from a Luxury SUV — higher seating, big windows, room for the whole family. Private chauffeur, your own route, two or three hours.",
-    hero: "/images/cadillac-escalade-removebg.png",
+    hero: "/images/escalade-2025-esv.webp",
     intro:
       "Washington, DC, is best seen from a car that waits for you — and the best seat in the city is the back of a Luxury SUV. You sit higher than the traffic, the windows are big enough for real photos, and there is room for the family, the bags, and the cameras. Your chauffeur drives the route; you get out and walk the sights at every stop, on your own schedule. Two hours covers the monuments and the Capitol. Three hours adds Georgetown and the Iwo Jima memorial, with the skyline behind it.",
     highlights: [
