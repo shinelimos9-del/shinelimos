@@ -146,6 +146,7 @@ exports.deleteVehicle = async (req, res) => {
 
 exports.getAll_vehicles = async (req, res) => {
 	try {
+		res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300"); 
 		const result = await vehicleService.getAllVehicles();
 		if (!result.success) return res.status(400).json(result);
 		return res.status(200).json(result);
