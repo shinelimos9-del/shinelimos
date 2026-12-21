@@ -32,7 +32,7 @@ export default function ServiceDetail() {
     "sprinter-van-rental":
       "Sprinter van chauffeur service starts at $125 per hour for an Executive Sprinter and $139 per hour for a Premium Sprinter. Hourly bookings start at 2 hours. All rates are starting rates, with gratuity and fees folded into the one all-in price.",
     "dc-private-tour":
-      "Private DC tours in a Luxury SUV start at $95 per hour — a 2-hour SUV tour is $234.84 all-in, a 3-hour SUV tour is $352.26 all-in. Sedans from $75 per hour (2 hours $185.40 all-in), Mercedes E-Class $89 per hour, Cadillac Escalade $105 per hour, Mercedes S-Class $115 per hour, Executive Sprinter $125 per hour, Premium Sprinter $139 per hour, Party Bus $199 per hour, Mini Coach $249 per hour. Tours are 2 or 3 hours. All rates are starting rates, with gratuity and fees folded into the one all-in price.",
+      "Private DC tours in a Luxury SUV are $199 all-in for 2 hours and $298.50 all-in for 3 hours — one all-in price. Sedans are $160 all-in for 2 hours ($80 per hour all-in) and $240 all-in for 3 hours, First Class (Mercedes S-Class) is $296.64 all-in for 2 hours and $444.96 all-in for 3 hours, Mercedes E-Class $89 per hour, Cadillac Escalade $105 per hour, Executive Sprinter $125 per hour, Premium Sprinter $139 per hour, Party Bus $199 per hour, Mini Coach $249 per hour. Tours are 2 or 3 hours. All rates are starting rates and are shown as one all-in price.",
   };
 
   const serviceSchema = {
@@ -288,7 +288,7 @@ export default function ServiceDetail() {
                 <Reveal delay={60}>
                   <div className="glass rounded-2xl p-6 border border-white/10 h-full hover:border-white/20 transition-all">
                     <div className="text-[10px] tracking-[0.3em] text-gold uppercase mb-2">2 hours · Monuments &amp; Memorials</div>
-                    <h3 className="font-serif-lux text-2xl text-white mb-1">$234.84 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
+                    <h3 className="font-serif-lux text-2xl text-white mb-1">$199 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
                     <p className="text-sm text-white/60 mb-5">Six stops, about 45 minutes on foot. Pickup at your hotel in downtown DC.</p>
                     <table className="w-full text-sm">
                       <thead>
@@ -322,7 +322,7 @@ export default function ServiceDetail() {
                 <Reveal delay={120}>
                   <div className="glass rounded-2xl p-6 border border-white/10 h-full hover:border-white/20 transition-all">
                     <div className="text-[10px] tracking-[0.3em] text-gold uppercase mb-2">3 hours · Grand DC Tour</div>
-                    <h3 className="font-serif-lux text-2xl text-white mb-1">$352.26 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
+                    <h3 className="font-serif-lux text-2xl text-white mb-1">$298.50 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
                     <p className="text-sm text-white/60 mb-5">Nine stops, about 1 hour 50 minutes on foot. Everything in the 2-hour tour, plus Georgetown and the Iwo Jima memorial.</p>
                     <table className="w-full text-sm">
                       <thead>
@@ -360,7 +360,7 @@ export default function ServiceDetail() {
               <Reveal delay={120}>
                 <div className="mt-6 glass rounded-2xl p-6 border border-white/10">
                   <h3 className="font-serif-lux text-2xl text-white mb-2">Tour rates</h3>
-                  <p className="text-sm text-white/60 mb-5">All-in prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added. No surprise charges. Extra time is billed at the same hourly rate, per whole hour.</p>
+                  <p className="text-sm text-white/60 mb-5">All-in prices are one all-in price, with no separate charges added. No surprise charges. Extra time is billed at the same hourly rate, per whole hour.</p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
@@ -374,15 +374,15 @@ export default function ServiceDetail() {
                       <tbody>
                         <tr className="border-b border-white/10 text-white font-medium bg-white/5">
                           <td className="py-2.5 pr-3">Luxury SUV <span className="ml-1 text-[10px] tracking-widest text-gold uppercase">Recommended</span></td>
-                          <td className="py-2.5 pr-3">$95</td>
-                          <td className="py-2.5 pr-3">$234.84</td>
-                          <td className="py-2.5">$352.26</td>
+                          <td className="py-2.5 pr-3">$99.50 all-in</td>
+                          <td className="py-2.5 pr-3">$199.00</td>
+                          <td className="py-2.5">$298.50</td>
                         </tr>
                         {[
-                          ["Luxury Sedan", "$75", "$185.40", "$278.10"],
+                          ["Luxury Sedan", "$80 all-in", "$160.00", "$240.00"],
                           ["Mercedes E-Class", "$89", "$220.01", "$330.01"],
                           ["Cadillac Escalade", "$105", "$259.56", "$389.34"],
-                          ["Mercedes S-Class", "$115", "$284.28", "$426.42"],
+                          ["Mercedes S-Class (First Class)", "$148.32 all-in", "$296.64", "$444.96"],
                           ["Executive Sprinter", "$125", "$309.00", "$463.50"],
                           ["Premium Sprinter", "$139", "$343.61", "$515.41"],
                           ["Party Bus", "$199", "$491.93", "$737.89"],
