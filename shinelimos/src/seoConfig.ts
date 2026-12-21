@@ -102,7 +102,7 @@ export const SEO_CONFIG: Record<string, SEOData> = {
   },
   "dc-private-tour": {
     title: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
-    description: "Private Washington, DC tour with a chauffeur in a Luxury SUV — 2 or 3 hours, White House, National Mall, Lincoln Memorial, Capitol, Georgetown. 2 hours $234.84 all-in, 3 hours $352.26 all-in.",
+    description: "Private Washington, DC tour with a chauffeur in a Luxury SUV — 2 or 3 hours, White House, National Mall, Lincoln Memorial, Capitol, Georgetown. 2 hours $199 all-in, 3 hours $298.50 all-in. Sedan $160 all-in for 2 hours ($80 per hour all-in); First Class $296.64 all-in for 2 hours.",
     keywords: "private dc tour, washington dc private tour, dc monuments tour, dc sightseeing tour by car, private tour washington dc, hire car for dc tour"
   },
   "washington-dc": {

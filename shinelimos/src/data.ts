@@ -383,10 +383,10 @@ export const SERVICES: Service[] = [
     benefits: [
       { title: "No Tour Bus, No Schedule", body: "It is your car for two or three hours. Stay longer at the Lincoln Memorial, skip a stop, end at a restaurant — the route bends to you, not a timetable." },
       { title: "The SUV Is the Point", body: "Higher seating over traffic, big windows for photos, and space for the whole family and their cameras. Sedans are the lower-priced option; Sprinters carry larger groups." },
-      { title: "Fixed Price Before You Book", body: "The all-in price includes gratuity and fees in one all-in price, with no separate gratuity or card fee added. A 2-hour SUV tour is $234.84 all-in; a 3-hour SUV tour is $352.26 all-in." }
+      { title: "Fixed Price Before You Book", body: "One all-in price, with no separate charges added. A 2-hour tour is $160 all-in in a Sedan ($80 per hour all-in), $199 all-in in a Luxury SUV, and $296.64 all-in in First Class; a 3-hour tour is $240 all-in in a Sedan, $298.50 all-in in a Luxury SUV, and $444.96 all-in in First Class." }
     ],
     seoTitle: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
-    seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $234.84 all-in, 3 hours $352.26 all-in.",
+    seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $199 all-in, 3 hours $298.50 all-in. Sedan $160 all-in for 2 hours ($80 per hour all-in); First Class $296.64 all-in for 2 hours.",
     vehicles: ["cadillac-escalade", "chevrolet-suburban", "lincoln-navigator", "s-class", "sprinter-van", "30-pax-bus", "50-pax-bus"]
   }
 ];
