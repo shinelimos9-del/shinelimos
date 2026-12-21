@@ -180,7 +180,7 @@ export default function BookingDetailModal({
 
     // 3. Category based fallbacks
     if (nameToSearch.includes("suv") || nameToSearch.includes("escalade") || nameToSearch.includes("suburban") || nameToSearch.includes("navigator")) {
-      return "/images/cadillac-escalade-removebg.png";
+      return "/images/escalade-2025-esv.webp";
     }
     if (nameToSearch.includes("sprinter") || nameToSearch.includes("van")) {
       return "/images/sprinter-removebg.png";

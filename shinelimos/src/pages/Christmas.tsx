@@ -148,7 +148,7 @@ export default function Christmas() {
 
           <div className="relative">
             <img
-              src="/images/cadillac-escalade-removebg.png"
+              src="/images/escalade-2025-esv.webp"
               alt="Black Cadillac Escalade luxury SUV for Christmas and New Year's Eve in Washington, DC"
               className="mx-auto w-full max-w-xl drop-shadow-[0_35px_45px_rgba(255,255,255,0.18)]"
               loading="eager"
