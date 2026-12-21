@@ -10,6 +10,11 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     description: "Premium black car, limousine, and chauffeur service across the United States, headquartered in the Washington, DC area. Airport transfers, corporate travel, and special events.",
     keywords: "luxury transportation, professional chauffeur, premium car service, luxury fleet, luxury ground transportation, vip transportation, luxury travel experience, nationwide black car service, nationwide chauffeur service"
   },
+  "christmas": {
+    title: "Christmas Lights in DC | Luxury SUV $199/2h All-In | Shine Limos",
+    description: "Book a black Cadillac Escalade for Christmas lights tours, holiday parties, airport travel and family nights in DC. Luxury SUV $199/2h all-in, free cancellation up to 24 hours, no hidden fees. Call (202) 951-7172.",
+    keywords: "christmas lights dc, christmas lights tour washington dc, holiday limo dc, escalade rental dc, christmas party transportation dc",
+  },
   "about": {
     title: "About Shine Limos | Premium Chauffeur Service in the DMV",
     description: "Experienced chauffeurs, late-model fleet, and on-time service. Learn about our premier black car and limo service across DC, VA, and MD.",
