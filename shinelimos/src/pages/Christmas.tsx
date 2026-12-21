@@ -23,8 +23,8 @@ const OCCASIONS = [
   },
   {
     icon: Gift,
-    title: "Holiday parties",
-    text: "Arrive together and get home safely after office parties, dinners, and festive nights out.",
+    title: "New Year's Eve parties & dinners",
+    text: "Arrive together for the party or dinner, celebrate past midnight, and get home safely — no surge pricing, no parking.",
   },
   {
     icon: Plane,
@@ -34,7 +34,7 @@ const OCCASIONS = [
   {
     icon: Heart,
     title: "Family & date nights",
-    text: "Make a family outing or a romantic evening feel special with a black Escalade and a chauffeur who handles the driving.",
+    text: "Make a family outing, Christmas date night, or New Year's Eve celebration feel special with a black Escalade and a chauffeur who handles the driving.",
   },
 ];
 
@@ -67,14 +67,14 @@ const TRUST_POINTS = [
 
 const FAQS = [
   {
-    question: "How much is a Christmas lights tour in DC?",
+    question: "How much is a Christmas lights tour or New Year's Eve ride in DC?",
     answer:
       "A luxury SUV, including our black Cadillac Escalade, is $199 for 2 hours all-in. A luxury sedan is $160 for 2 hours and a Mercedes Sprinter is $343.61 for 2 hours. One price, no hidden fees.",
   },
   {
     question: "What occasions can I book this for?",
     answer:
-      "Christmas lights tours, holiday parties, airport holiday travel, and family or date nights anywhere in Washington, DC, Maryland, and Northern Virginia.",
+      "Christmas lights tours, New Year's Eve parties and dinners, airport holiday travel, and family or date nights anywhere in Washington, DC, Maryland, and Northern Virginia.",
   },
   {
     question: "Can I cancel for free?",
@@ -89,7 +89,7 @@ const FAQS = [
   {
     question: "How do I book?",
     answer:
-      "Tap Get Quote to book online in minutes, or call (202) 951-7172 and we will set up your Christmas ride for you.",
+      "Tap Get Quote to book online in minutes, or call (202) 951-7172 and we will set up your Christmas or New Year's Eve ride for you.",
   },
 ];
 
@@ -106,11 +106,11 @@ export default function Christmas() {
               Shine Limos · Washington, DC
             </p>
             <h1 className="font-serif-lux mt-5 text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              Christmas Lights in DC — Luxury SUV $199/2h all-in
+              Christmas & New Year's Eve in DC — Luxury SUV $199/2h all-in
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-              Christmas lights tours, holiday parties, airport holiday travel,
-              and family or date nights — one professional chauffeur, one
+              Christmas lights tours, New Year's Eve parties and dinners, airport
+              holiday travel, and family or date nights — one chauffeur, one
               all-in price, zero parking stress.
             </p>
 
@@ -149,7 +149,7 @@ export default function Christmas() {
           <div className="relative">
             <img
               src="/images/cadillac-escalade-removebg.png"
-              alt="Black Cadillac Escalade luxury SUV for Christmas lights tours in Washington, DC"
+              alt="Black Cadillac Escalade luxury SUV for Christmas and New Year's Eve in Washington, DC"
               className="mx-auto w-full max-w-xl drop-shadow-[0_35px_45px_rgba(255,255,255,0.18)]"
               loading="eager"
             />
@@ -167,10 +167,10 @@ export default function Christmas() {
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-            Holiday occasions
+            Christmas & New Year's Eve occasions
           </p>
           <h2 className="font-serif-lux mt-4 text-3xl font-semibold sm:text-4xl">
-            One chauffeur for every Christmas plan
+            One chauffeur for every Christmas & New Year's Eve plan
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -219,7 +219,7 @@ export default function Christmas() {
               >
                 {option.featured && (
                   <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
-                    Most booked for Christmas
+                    Most booked for the holidays
                   </p>
                 )}
                 <h3 className="text-lg font-semibold">{option.name}</h3>
@@ -271,7 +271,7 @@ export default function Christmas() {
             Questions
           </p>
           <h2 className="font-serif-lux mt-4 text-3xl font-semibold sm:text-4xl">
-            Christmas booking FAQ
+            Christmas & New Year's Eve booking FAQ
           </h2>
         </Reveal>
         <div className="mt-10 space-y-4">
@@ -292,7 +292,7 @@ export default function Christmas() {
 
         <div className="mt-14 text-center">
           <h2 className="font-serif-lux text-3xl font-semibold">
-            Ready to see the lights in style?
+            Ready for Christmas lights or New Year's Eve in style?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-white/70">
             Rated 5.0 from 10 reviews. Book your black Escalade for $199/2h
