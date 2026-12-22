@@ -4,6 +4,26 @@
  * vehicle rates, airport fees, waiting time rules, child seats, surcharges, gratuity, and credit card processing fee.
  */
 
+/* Honor 199 waiver: waive the 20% holiday surcharge only for an exactly 2-hour hourly Luxury SUV on Dec 24, 25, or 31, 2026. */
+const HOLIDAY_SURCHARGE_WAIVER_DATES = new Set(['2026-12-24', '2026-12-25', '2026-12-31']);
+
+function normalizePickupDate(pickupDate) {
+  if (!pickupDate) return '';
+  if (pickupDate instanceof Date) {
+    if (Number.isNaN(pickupDate.getTime())) return '';
+    const month = String(pickupDate.getMonth() + 1).padStart(2, '0');
+    const day = String(pickupDate.getDate()).padStart(2, '0');
+    return pickupDate.getFullYear() + '-' + month + '-' + day;
+  }
+  const match = String(pickupDate).trim().match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : '';
+}
+
+function isHolidaySurchargeWaived(options, tierKey, isHourly) {
+  if (!isHourly || tierKey !== 'suv') return false;
+  if (!HOLIDAY_SURCHARGE_WAIVER_DATES.has(normalizePickupDate(options && options.pickupDate))) return false;
+  return parseHours(options.durationHours || options.duration) === 2;
+}
 // Vehicle Rates Configuration
 const VEHICLE_RATES = {
   sedan: {
@@ -360,7 +380,8 @@ function calculateQuote(options = {}) {
 
   // 10. Late Night & Holiday Surcharges
   const lateNight = options.isLateNight !== undefined ? Boolean(options.isLateNight) : isLateNightTime(options.pickupTime);
-  const holiday = options.isHoliday !== undefined ? Boolean(options.isHoliday) : isHolidayDate(options.pickupDate, options.isHoliday);
+  const holidaySurchargeWaived = isHolidaySurchargeWaived(options, tierKey, isHourly);
+  const holiday = holidaySurchargeWaived ? false : (options.isHoliday !== undefined ? Boolean(options.isHoliday) : isHolidayDate(options.pickupDate, options.isHoliday));
 
   const lateNightSurcharge = lateNight ? round2(subtotal * 0.15) : 0;
   const holidaySurcharge = holiday ? round2(subtotal * 0.20) : 0;
@@ -427,6 +448,7 @@ function calculateQuote(options = {}) {
       isLateNight: lateNight,
       holidaySurcharge,
       isHoliday: holiday,
+      holidaySurchargeWaived,
       subtotalWithSurcharges: presentedSubtotalWithSurcharges,
       gratuity: 0,
       includeGratuity: isGratuityEnabled,
@@ -450,4 +472,6 @@ module.exports = {
   isAirportPickup,
   isLateNightTime,
   isHolidayDate,
+  isHolidaySurchargeWaived,
+  HOLIDAY_SURCHARGE_WAIVER_DATES,
 };
