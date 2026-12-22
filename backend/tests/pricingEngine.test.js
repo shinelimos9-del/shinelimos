@@ -521,6 +521,28 @@ test("Optional Airport Meet & Greet Behavior Across All Scenarios", () => {
 });
 
 console.log("\n=================================================");
+// Honor 199: holiday surcharge waived only for exactly 2h hourly Luxury SUV on Dec 24/25/31, 2026
+test('Honor 199 holiday surcharge waiver (2h hourly SUV Dec 24/25/31 2026 only)', () => {
+  const base = { vehicle: 'suv', bookingType: 'hourly', durationHours: 2, pickupTime: '10:00 AM' };
+  for (const pickupDate of ['2026-12-24', '2026-12-25', '2026-12-31']) {
+    const quote = calculateQuote({ ...base, pickupDate, isHoliday: true });
+    assert.strictEqual(quote.breakdown.holidaySurchargeWaived, true, pickupDate);
+    assert.strictEqual(quote.breakdown.isHoliday, false, pickupDate);
+    assert.strictEqual(quote.breakdown.holidaySurcharge, 0, pickupDate);
+  }
+  const notWaived = [
+    { ...base, pickupDate: '2026-12-25', durationHours: 3 },
+    { ...base, pickupDate: '2026-12-25', vehicle: 'sedan' },
+    { ...base, pickupDate: '2026-12-25', bookingType: 'one-way', distanceMiles: 10, durationMinutes: 30 },
+    { ...base, pickupDate: '2027-12-25' },
+  ];
+  for (const options of notWaived) {
+    const quote = calculateQuote(options);
+    assert.strictEqual(quote.breakdown.holidaySurchargeWaived, false);
+    assert.ok(quote.breakdown.holidaySurcharge > 0);
+  }
+});
+
 console.log(`  TEST RESULTS: ${passedCount} / ${totalCount} PASSED  `);
 console.log("=================================================\n");
 
