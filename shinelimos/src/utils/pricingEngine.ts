@@ -3,8 +3,9 @@
  * Identical mirror of backend pricing logic to ensure zero divergence.
  */
 
-/* Honor 199 waiver: waive the 20% holiday surcharge only for an exactly 2-hour hourly Luxury SUV on Dec 24, 25, or 31, 2026. */
+/* Honor all landing prices: waive holiday + late-night surcharges only for an exactly 2-hour hourly Sedan/SUV/Sprinter (never First Class) on Dec 24, 25, or 31, 2026. */
 export const HOLIDAY_SURCHARGE_WAIVER_DATES = new Set(['2026-12-24', '2026-12-25', '2026-12-31']);
+export const HOLIDAY_SURCHARGE_WAIVER_TIERS = new Set(['sedan', 'suv', 'sprinter']);
 
 export function normalizePickupDate(pickupDate?: string | Date): string {
   if (!pickupDate) return '';
@@ -19,7 +20,10 @@ export function normalizePickupDate(pickupDate?: string | Date): string {
 }
 
 export function isHolidaySurchargeWaived(options: QuoteOptions, tierKey: string, isHourly: boolean): boolean {
-  if (!isHourly || tierKey !== 'suv') return false;
+  if (!isHourly || !HOLIDAY_SURCHARGE_WAIVER_TIERS.has(tierKey)) return false;
+  const vehicle = (options && options.vehicle) || {};
+  const vehicleLabel = [typeof vehicle === 'string' ? vehicle : vehicle.name, vehicle.vehicle_name, vehicle.vehicle_class_name, vehicle.category, vehicle.slug, vehicle.label].filter(Boolean).join(' ').toLowerCase();
+  if (vehicleLabel.includes('first class') || vehicleLabel.includes('first-class') || vehicleLabel.includes('s-class') || vehicleLabel.includes('sclass')) return false;
   if (!HOLIDAY_SURCHARGE_WAIVER_DATES.has(normalizePickupDate(options && options.pickupDate))) return false;
   return parseHours(options.durationHours || options.duration) === 2;
 }
@@ -254,6 +258,7 @@ export interface QuoteBreakdown {
   holidaySurcharge: number;
   isHoliday: boolean;
   holidaySurchargeWaived?: boolean;
+  lateNightSurchargeWaived?: boolean;
   subtotalWithSurcharges: number;
   gratuity: number;
   includeGratuity: boolean;
@@ -404,8 +409,9 @@ export function calculateQuote(options: QuoteOptions = {}): QuoteResult {
     parking
   );
 
-  const lateNight = options.isLateNight !== undefined ? Boolean(options.isLateNight) : isLateNightTime(options.pickupTime);
   const holidaySurchargeWaived = isHolidaySurchargeWaived(options, tierKey, isHourly);
+  const lateNightSurchargeWaived = holidaySurchargeWaived;
+  const lateNight = lateNightSurchargeWaived ? false : (options.isLateNight !== undefined ? Boolean(options.isLateNight) : isLateNightTime(options.pickupTime));
   const holiday = holidaySurchargeWaived ? false : (options.isHoliday !== undefined ? Boolean(options.isHoliday) : isHolidayDate(options.pickupDate, options.isHoliday));
 
   const lateNightSurcharge = lateNight ? round2(subtotal * 0.15) : 0;
@@ -474,6 +480,7 @@ export function calculateQuote(options: QuoteOptions = {}): QuoteResult {
       holidaySurcharge,
       isHoliday: holiday,
       holidaySurchargeWaived,
+      lateNightSurchargeWaived,
       subtotalWithSurcharges: presentedSubtotalWithSurcharges,
       gratuity: 0,
       includeGratuity: isGratuityEnabled,

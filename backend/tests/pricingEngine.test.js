@@ -521,25 +521,38 @@ test("Optional Airport Meet & Greet Behavior Across All Scenarios", () => {
 });
 
 console.log("\n=================================================");
-// Honor 199: holiday surcharge waived only for exactly 2h hourly Luxury SUV on Dec 24/25/31, 2026
-test('Honor 199 holiday surcharge waiver (2h hourly SUV Dec 24/25/31 2026 only)', () => {
-  const base = { vehicle: 'suv', bookingType: 'hourly', durationHours: 2, pickupTime: '10:00 AM' };
+// Honor all landing prices: holiday + late-night surcharges waived only for exactly 2h hourly Sedan/SUV/Sprinter (never First Class) on Dec 24/25/31, 2026
+test('Honor all landing prices waiver (2h Sedan 160 / SUV 199 / Sprinter 343.61, Dec 24/25/31 2026)', () => {
+  const vehicles = [
+    [{ name: 'Executive Sedan', vehicle_class_name: 'Executive Sedan', price_per_hour: 64.725 }, 160],
+    [{ name: 'Executive-Luxury-SUV', vehicle_class_name: 'Executive-Luxury-SUV', price_per_hour: 80.5 }, 199],
+    [{ name: 'Executive Sprinter Van', vehicle_class_name: 'Executive Sprinter Van', price_per_hour: 139 }, 343.61],
+  ];
   for (const pickupDate of ['2026-12-24', '2026-12-25', '2026-12-31']) {
-    const quote = calculateQuote({ ...base, pickupDate, isHoliday: true });
-    assert.strictEqual(quote.breakdown.holidaySurchargeWaived, true, pickupDate);
-    assert.strictEqual(quote.breakdown.isHoliday, false, pickupDate);
-    assert.strictEqual(quote.breakdown.holidaySurcharge, 0, pickupDate);
+    for (const pickupTime of ['7:00 PM', '11:00 PM']) {
+      for (const [vehicle, expected] of vehicles) {
+        const quote = calculateQuote({ vehicle, bookingType: 'hourly', durationHours: 2, pickupDate, pickupTime, isHoliday: true, isLateNight: true });
+        assert.strictEqual(quote.breakdown.holidaySurchargeWaived, true, vehicle.name + ' ' + pickupDate + ' ' + pickupTime);
+        assert.strictEqual(quote.breakdown.lateNightSurchargeWaived, true, vehicle.name + ' ' + pickupDate + ' ' + pickupTime);
+        assert.strictEqual(quote.breakdown.holidaySurcharge, 0);
+        assert.strictEqual(quote.breakdown.lateNightSurcharge, 0);
+        assert.strictEqual(quote.breakdown.grandTotal, expected, vehicle.name + ' ' + pickupDate + ' ' + pickupTime);
+      }
+    }
   }
+  const suv = vehicles[1][0];
   const notWaived = [
-    { ...base, pickupDate: '2026-12-25', durationHours: 3 },
-    { ...base, pickupDate: '2026-12-25', vehicle: 'sedan' },
-    { ...base, pickupDate: '2026-12-25', bookingType: 'one-way', distanceMiles: 10, durationMinutes: 30 },
-    { ...base, pickupDate: '2027-12-25' },
+    { vehicle: { name: 'First Class', vehicle_class_name: 'Executive Sedan', price_per_hour: 64.725 }, bookingType: 'hourly', durationHours: 2, pickupDate: '2026-12-25', pickupTime: '11:00 PM' },
+    { vehicle: suv, bookingType: 'hourly', durationHours: 3, pickupDate: '2026-12-25', pickupTime: '11:00 PM' },
+    { vehicle: suv, bookingType: 'hourly', durationHours: 2, pickupDate: '2027-01-01', pickupTime: '11:00 PM' },
+    { vehicle: suv, bookingType: 'one-way', distanceMiles: 10, durationMinutes: 30, pickupDate: '2026-12-25', pickupTime: '11:00 PM' },
   ];
   for (const options of notWaived) {
     const quote = calculateQuote(options);
     assert.strictEqual(quote.breakdown.holidaySurchargeWaived, false);
+    assert.strictEqual(quote.breakdown.lateNightSurchargeWaived, false);
     assert.ok(quote.breakdown.holidaySurcharge > 0);
+    assert.ok(quote.breakdown.lateNightSurcharge > 0);
   }
 });
 
