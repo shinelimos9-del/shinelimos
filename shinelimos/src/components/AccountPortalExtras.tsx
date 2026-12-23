@@ -51,7 +51,7 @@ export default function AccountPortalExtras() {
         <h3 className="font-semibold">Support</h3>
         <p className="mt-2 text-sm opacity-80">For an active trip, call dispatch for the fastest help. Include your booking reference for invoice or receipt requests.</p>
         <p className="mt-3 flex flex-wrap gap-4 text-sm">
-          <a className="underline" href="tel:+12025550100">Call support</a>
+          <a className="underline" href="tel:+15713773330">Call support</a>
           <a className="underline" href="mailto:support@shinelimos.com">Email support</a>
           <a className="underline" href="/contact">Contact page</a>
         </p>
