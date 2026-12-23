@@ -29,21 +29,21 @@ export type Vehicle = {
 export const FLEET: Vehicle[] = [
   {
     slug: "s-class",
-    name: "First Class", examples: "Mercedes-Benz S-Class, BMW 5 Series or similar",
+    name: "First Class", examples: "Mercedes S-Class or similar",
     category: "First Class",
     passengers: 3,
     luggage: 3,
     features: ["Heated Nappa Leather", "Climate Zones", "Burmester® Audio", "Privacy Glass", "Massage Seats", "Executive Headrests"],
-    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp",
+    image: "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
     images: [
-      "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp",
+      "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
       "/car image/Mercedes E-Class 3.png",
       "/car image/Mercedes E-Class 1.jpg",
       "/car image/Mercedes E-Class 4.jpg",
       "/car image/Mercedes E-Class 5.avif",
     ],
     blurb: "The defining flagship of executive travel — silent, swift and unmistakably refined.",
-    description: "First Class (Mercedes-Benz S-Class, BMW 5 Series or similar) is the pinnacle of automotive luxury. With Nappa leather seating, Burmester® surround sound, and whisper-quiet ride, every journey becomes an experience. Ideal for corporate executives, airport transfers, and VIP travel.",
+    description: "First Class (Mercedes S-Class or similar) is the pinnacle of automotive luxury. With Nappa leather seating, Burmester® surround sound, and whisper-quiet ride, every journey becomes an experience. Ideal for corporate executives, airport transfers, and VIP travel.",
     amenities: [
       { label: "Phone Chargers", icon: "🔌" },
       { label: "Refreshments", icon: "🥤" },
@@ -58,9 +58,9 @@ export const FLEET: Vehicle[] = [
     passengers: 6,
     luggage: 6,
     features: ["Captain's Chairs", "Panoramic Roof", "AKG Studio Audio", "Massage Seats", "Privacy Partition", "Ambient Lighting"],
-    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
+    image: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
     images: [
-      "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
+      "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
       "/images/pexels-photo-9411658.webp",
       "/images/pexels-photo-8425035.webp",
       "/images/pexels-photo-9488191.webp",
@@ -150,9 +150,9 @@ export const FLEET: Vehicle[] = [
     passengers: 28,
     luggage: 20,
     features: ["Reclining Seats", "Laser Lighting", "Premium Bar", "Subwoofer Audio", "LED Strip Lighting", "Leather Perimeter Seating"],
-    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-36292b3d-f25d-49e1-b12e-e0194d9a523b.webp",
+    image: "/images/media-generation-edit-this-black-mini-bus-same-0-82f8c9c6-3328-439d-b2ae-5ef117e95ae9.webp",
     images: [
-      "/images/media-generation-photorealistic-luxury-fleet-ph-0-36292b3d-f25d-49e1-b12e-e0194d9a523b.webp",
+      "/images/media-generation-edit-this-black-mini-bus-same-0-82f8c9c6-3328-439d-b2ae-5ef117e95ae9.webp",
       "/images/pexels-photo-2034851.webp",
       "/images/pexels-photo-8425035.webp",
       "/images/pexels-photo-9411658.webp",
@@ -257,7 +257,7 @@ export const SERVICES: Service[] = [
     slug: "party-bus-rental",
     title: "Party Bus Rental",
     short: "The ultimate event transportation experience with luxury amenities for nightlife transportation.",
-    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-36292b3d-f25d-49e1-b12e-e0194d9a523b.webp",
+    hero: "/images/media-generation-edit-this-black-mini-bus-same-0-82f8c9c6-3328-439d-b2ae-5ef117e95ae9.webp",
     intro:
       "The ultimate group transport experience. Celebrate in style with our state-of-the-art party bus limo rental DC. Perfect for event transportation, a premium party bus tour Washington DC, or unforgettable nightlife transportation.",
     highlights: [
@@ -303,7 +303,7 @@ export const SERVICES: Service[] = [
     slug: "suv-limo-service",
     title: "SUV Limo Service",
     short: "Spacious SUV limo service in Washington DC offering superior legroom and passenger comfort.",
-    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
+    hero: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
     intro:
       "Commanding road presence with superior comfort. Our SUV limo service in Washington DC provides a premier luxury SUV chauffeur service for executives and families. Enjoy spacious luxury suv transportation, ideal for business travel service or seamless group airport transportation.",
     highlights: [
@@ -349,7 +349,7 @@ export const SERVICES: Service[] = [
     slug: "luxury-car-rental",
     title: "Luxury Car Rental",
     short: "Chauffeur-driven executive car rental and premium car rental service for VIP clients.",
-    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp",
+    hero: "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
     intro:
       "Access our exclusive collection of the world's finest motorcars. Our executive car rental and premium car rental service provide elite chauffeur-driven luxury car hire. Perfect for embassy transportation, executive travel, and any high end transportation requirement, ensuring a first class transportation experience.",
     highlights: [
@@ -369,10 +369,10 @@ export const SERVICES: Service[] = [
     vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator"]
   },
   {
-    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
+    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
     title: "DC Private Tour",
     short: "See Washington, DC, from a Luxury SUV — higher seating, big windows, room for the whole family. Private chauffeur, your own route, two or three hours.",
-    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
+    hero: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
     intro:
       "Washington, DC, is best seen from a car that waits for you — and the best seat in the city is the back of a Luxury SUV. You sit higher than the traffic, the windows are big enough for real photos, and there is room for the family, the bags, and the cameras. Your chauffeur drives the route; you get out and walk the sights at every stop, on your own schedule. Two hours covers the monuments and the Capitol. Three hours adds Georgetown and the Iwo Jima memorial, with the skyline behind it.",
     highlights: [
