@@ -95,7 +95,7 @@ export default function BookingWidget({ compact = false, showVehicle = true }: {
 <Field icon={<MapPin />} label="Return Pickup Location"><AddressSearch value={returnPickup ?? dropoff} onChange={(v, d) => { setReturnPickup(v); setReturnPickupDetails(d); }} placeholder="Return pickup address" className="field" /></Field>
 <Field icon={<MapPin />} label="Return Drop-off Location"><AddressSearch value={returnDropoff ?? pickup} onChange={(v, d) => { setReturnDropoff(v); setReturnDropoffDetails(d); }} placeholder="Return drop-off address" className="field" /></Field>
 <Field icon={<Calendar />} label="Return Date"><input required type="date" min={date || todayInNewYork()} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className="field" /></Field>
-<Field icon={<Clock />} label="Return Time"><TimePicker required value={returnTime} onChange={setReturnTime} /></Field>
+<Field icon={<Clock />} label="Return Time"><TimePicker value={returnTime} onChange={setReturnTime} /></Field>
 </>)}
 <Field icon={<Users />} label="Passengers">
           <input type="number" min={1} max={56} value={pax} onChange={(e) => setPax(Number(e.target.value))} required className="field" />
