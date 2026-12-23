@@ -19,10 +19,10 @@ export function vehicleExamples(name?: string | null, className?: string | null)
 // Photorealistic black-studio images, matching the bus backgrounds.
 // Order: Executive Sedan, Luxury SUV Escalade ESV, First Class S-Class, Sprinter.
 export const FLEET_IMAGES = {
-  sedan: "/images/media-generation-photorealistic-black-mercedes-0-3787abd1-0192-4e4c-963f-3bbd0cbbb322.webp",
+  sedan: "/images/media-generation-photorealistic-black-mercedes-0-c3e94d5e-b361-484d-8867-d2ef9ef3f66c.webp",
   suv: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
-  first: "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
-  sprinter: "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
+  first: "/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp",
+  sprinter: "/images/media-generation-photorealistic-black-mercedes-0-7b74ad48-e23e-4c98-b08f-cdfdc8f75aae.webp",
   miniBus2428: "/images/media-generation-edit-this-black-mini-bus-same-0-82f8c9c6-3328-439d-b2ae-5ef117e95ae9.webp",
   miniBus3236: "/images/media-generation-photorealistic-luxury-fleet-ph-0-c7a82f4b-0aaf-4347-985c-67d15d8777b4.webp",
   motorCoach55: "/images/media-generation-photorealistic-luxury-fleet-ph-0-47c4e4c4-0a61-4c42-9f0f-2c24d11c2fba.webp",
