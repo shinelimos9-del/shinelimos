@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-const API=(import.meta as any).env?.VITE_API_URL||"";
-async function api(path:string,opts:any={}){const r=await fetch(API+"/api/customer"+path,{credentials:"include",headers:{"Content-Type":"application/json"},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Request failed");return d;}
+import { API_BASE_URL } from "../utils/api"; const API=API_BASE_URL;
+async function api(path:string,opts:any={}){const r=await fetch(API+"/customer"+path,{credentials:"include",headers:{"Content-Type":"application/json"},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Request failed");return d;}
 export default function Accounts(){
 const [params]=useSearchParams();const [section,setSection]=useState(params.get("section")||"rides");const [customer,setCustomer]=useState<any>(null);const [trips,setTrips]=useState<any[]>([]);const [payments,setPayments]=useState<any>(null);const [msg,setMsg]=useState("");const [form,setForm]=useState<any>({name:"",email:"",phone:"",password:""});const [mode,setMode]=useState("login");const [fav,setFav]=useState({label:"",address:""});const [passenger,setPassenger]=useState({name:"",email:"",phone:""});
 async function load(){try{const d=await api("/me");setCustomer(d.customer);const t=await api("/trips");setTrips(t.trips||[]);}catch{setCustomer(null);}}
