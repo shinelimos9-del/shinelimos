@@ -6,7 +6,7 @@ import TiltCard from "../components/TiltCard";
 import Parallax from "../components/Parallax";
 import SectionBackground from "../components/SectionBackground";
 import { getVehicles, ADMIN_BASE_URL } from "../utils/api";
-import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleImageClass, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { Users, Briefcase, ArrowRight, Check, Loader2, Phone, Sparkles } from "lucide-react";
 import SEO from "../components/SEO";
 
@@ -107,7 +107,7 @@ export default function Fleet() {
                       <TiltCard className="rounded-3xl">
                         <div className="relative group rounded-3xl overflow-hidden glass aspect-16/11 cursor-pointer flex items-center justify-center p-3 bg-black/40">
                           <img
-                            src={displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image?.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
+                            src={displayVehicleImage(v.vehicle_name, v.vehicle_class_name, v.image) ?? (v.image?.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
                             alt={displayVehicleName(v.vehicle_name, v.vehicle_class_name)}
                             loading="lazy"
                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
@@ -185,7 +185,7 @@ export default function Fleet() {
                           <TiltCard className="rounded-3xl">
                             <div className="relative group rounded-3xl overflow-hidden glass aspect-16/11 cursor-pointer flex items-center justify-center p-3 bg-black/40">
                               <img
-                                src={sv.image}
+                                src={displayVehicleImage(sv.name, sv.category, sv.image) ?? sv.image}
                                 alt={sv.slug === "30-pax-bus" ? "24-28 Passenger Mini Bus" : sv.slug === "50-pax-bus" ? "32-36 Passenger Mini Bus" : sv.name}
                                 loading="lazy"
                                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"

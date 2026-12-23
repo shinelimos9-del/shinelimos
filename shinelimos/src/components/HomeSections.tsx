@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { COMPANY, DISPLAY_FLEET, SERVICES } from "../data";
+import { COMPANY, DISPLAY_FLEET, SERVICES } from "../data";import { displayVehicleImage, displayVehicleImageClass } from "../utils/vehicleDisplay";
 export function TrustStrip() {
   return (
     <section
@@ -106,10 +106,10 @@ export function FleetCapacityCards() {
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
             >
               <img
-                src={vehicle.image}
+                src={displayVehicleImage(vehicle.name, vehicle.category, vehicle.image) ?? vehicle.image}
                 alt={vehicle.name}
                 loading="lazy"
-                className="h-44 w-full object-contain bg-zinc-900 p-3"
+                className={`h-44 w-full object-contain bg-zinc-900 p-1 ${displayVehicleImageClass(vehicle.name, vehicle.category, vehicle.slug)}`}
               />
               <div className="p-5">
                 <h3 className="font-serif-lux text-2xl">{vehicle.name}</h3>
