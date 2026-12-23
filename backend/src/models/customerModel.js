@@ -1,0 +1,5 @@
+const mongoose=require("mongoose");
+const favorite=new mongoose.Schema({label:{type:String,default:""},address:{type:String,required:true},postal_code:{type:String,default:""},lat:Number,lng:Number},{timestamps:true});
+const session=new mongoose.Schema({tokenHash:{type:String,required:true,index:true},expiresAt:{type:Date,required:true},createdAt:{type:Date,default:Date.now}});
+const customer=new mongoose.Schema({name:{type:String,required:true,trim:true},email:{type:String,required:true,unique:true,lowercase:true,trim:true,index:true},phone:{type:String,default:""},passwordHash:{type:String,required:true,select:false},emailVerifiedAt:Date,verificationTokenHash:{type:String,select:false},verificationExpiresAt:Date,resetTokenHash:{type:String,select:false},resetExpiresAt:Date,stripeCustomerId:{type:String,default:""},favorites:[favorite],passengers:[{name:String,email:String,phone:String}],company:{type:String,default:""},accountType:{type:String,enum:["personal","corporate"],default:"personal"},eaEmails:[String],sessions:[session]},{timestamps:true});
+module.exports=mongoose.models.Customer||mongoose.model("Customer",customer);

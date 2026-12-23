@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import AccountMenu from "./AccountMenu";
 import Logo from "./Logo";
 import { COMPANY, SERVICES, LOCATIONS } from "../data";
 
@@ -180,7 +181,8 @@ export default function Navbar() {
 
           {/* Right CTAs — the phone number is shown as text next to
               the icon (item 21), tap-to-call. */}
-          <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
+          <AccountMenu />
+ <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
             <a
               href={`tel:${COMPANY.phoneRaw}`}
               className="flex h-[42px] items-center justify-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 min-[1440px]:px-3.5 text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md hover:scale-105 whitespace-nowrap"
