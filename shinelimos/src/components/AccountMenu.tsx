@@ -1,2 +1,34 @@
-import { useState } from "react";import { Link } from "react-router-dom";
-export default function AccountMenu(){const [open,setOpen]=useState(false);const items=[["Sign In / Register","/accounts"],["Book Ride","/app"],["Rides","/accounts?section=rides"],["Favorites","/accounts?section=favorites"],["Payments","/accounts?section=payments"],["Support","/accounts?section=support"],["Install App","/install"]];return (<div className="relative shrink-0"><button aria-label="Account menu" onClick={()=>setOpen(!open)} className="glass rounded-full px-3 py-2 text-gold">Account</button>{open&&<div className="absolute right-0 mt-2 w-56 rounded-xl bg-black/95 border border-white/10 p-2 z-50">{items.map(([label,to])=><Link key={label} to={to} onClick={()=>setOpen(false)} className="block rounded-lg px-3 py-2 hover:bg-white/10">{label}</Link>)}</div>}</div>);}
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { MoreVertical } from "lucide-react";
+
+export default function AccountMenu() {
+  const [open, setOpen] = useState(false);
+  const items: [string, string][] = [
+    ["Account", "/accounts"],
+    ["Sign In", "/accounts"],
+    ["Register", "/accounts"],
+    ["My Trips", "/accounts?section=rides"],
+    ["Book Ride", "/app"],
+    ["Favorites", "/accounts?section=favorites"],
+    ["Payments", "/accounts?section=payments"],
+    ["Support", "/accounts?section=support"],
+    ["Install App", "/accounts?section=install"],
+  ];
+  return (
+    <div className="relative">
+      <button type="button" aria-label="More options" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} className="glass flex h-10 w-10 items-center justify-center rounded-full text-gold transition hover:text-white">
+        <MoreVertical size={20} aria-hidden="true" />
+      </button>
+      {open && (
+        <div role="menu" className="glass-strong absolute right-0 z-[90] mt-3 w-56 rounded-2xl p-2 shadow-2xl">
+          {items.map(([label, href]) => (
+            <Link key={label} role="menuitem" to={href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
+              {label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
