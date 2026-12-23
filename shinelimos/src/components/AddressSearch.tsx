@@ -6,15 +6,18 @@ import { MAPBOX_PUBLIC_TOKEN } from "../data";
 interface AddressSearchProps {
   value: string;
   onChange: (address: string, details: any) => void;
-  placeholder: string;
+  placeholder?: string;
+ showCurrentLocation?: boolean;
   className?: string;
   hint?: boolean;
 }
 
-export default function AddressSearch({ value, onChange, placeholder, className, hint = true }: AddressSearchProps) {
+export default function AddressSearch({ value, onChange, placeholder, className, hint = true, showCurrentLocation = false }: AddressSearchProps) {
   const [query, setQuery] = useState(value);
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+ const [locating, setLocating] = useState(false);
+ const [locationError, setLocationError] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +32,17 @@ export default function AddressSearch({ value, onChange, placeholder, className,
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    const useCurrentLocation = () => {
+ if (!navigator.geolocation) { setLocationError("Location is not available in this browser. Please type your pickup address."); return; }
+ setLocating(true); setLocationError("");
+ navigator.geolocation.getCurrentPosition(async (pos) => {
+  const lat = pos.coords.latitude; const lng = pos.coords.longitude;
+  let address = lat.toFixed(5) + ", " + lng.toFixed(5); let postal = "";
+  try { const res = await fetch("https://api.mapbox.com/geocoding/v5/mapbox.places/" + lng + "," + lat + ".json?access_token=" + MAPBOX_PUBLIC_TOKEN); const data = await res.json(); const f = data.features?.[0]; if (f?.place_name) address = f.place_name; postal = f?.context?.find((c: any) => String(c.id).startsWith("postcode"))?.text || ""; } catch { /* keep coordinates */ }
+  onChange(address, { formatted_address: address, postal_code: postal, coordinates: { lat, lng }, lat, lng }); setLocating(false);
+ }, () => { setLocating(false); setLocationError("Location permission denied. Please type your pickup address."); }, { enableHighAccuracy: true, timeout: 10000 });
+};
+return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const fetchSuggestions = async (searchText: string) => {
@@ -232,7 +245,8 @@ export default function AddressSearch({ value, onChange, placeholder, className,
         </div>
       </div>
 
-      {hint && (
+      {showCurrentLocation && (<><button type="button" onClick={useCurrentLocation} disabled={locating} className="mt-1 text-left text-xs text-amber-300 hover:text-amber-200 disabled:opacity-50">{locating ? "Finding your location..." : "◎ Set As My Current Location"}</button>{locationError && <p className="text-[11px] text-red-300 mt-1">{locationError}</p>}</>)}
+{hint && (
         <p className="text-[10px] text-white/40 mt-1 pl-1">
           Start typing and select your address from the list.
         </p>
