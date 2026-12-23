@@ -188,7 +188,7 @@ export const FLEET: Vehicle[] = [
       { label: "Restroom", icon: "🚻" },
       { label: "Free WiFi", icon: "📶" },
     ],
-      },    }
+      },
       ];
         
    FLEET.push({ slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/motor-coach-55.svg", images: ["/images/motor-coach-55.svg"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] });
