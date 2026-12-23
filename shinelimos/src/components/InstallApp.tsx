@@ -132,7 +132,7 @@ export function DownloadAppSection({
 }: {
   variant?: "home" | "footer";
 }) {
-  const { help, install, installed } = useInstall();
+  const { installed } = useInstall();
   if (variant === "footer") {
     return (
       <div className="mt-8 border-t border-white/10 pt-6">
@@ -143,9 +143,9 @@ export function DownloadAppSection({
           download.
         </p>
         <div className="mt-4">
-          <StoreButtons install={install} />
+          <StoreButtons />
         </div>
-        <Help help={help} />
+        
       </div>
     );
   }
@@ -171,9 +171,9 @@ export function DownloadAppSection({
             want to request a ride, get a quote, or call us.
           </p>
           <div className="mt-6">
-            <StoreButtons install={install} />
+            <StoreButtons />
           </div>
-          <Help help={help} />
+          
           {installed ? (
             <p className="mt-4 text-sm text-amber-200">
               You are using the installed Shine web app.
@@ -271,7 +271,7 @@ export function InstallPromptBanner() {
           >
             {canInstall ? "Install web app" : "How to add it"}
           </button>
-          <Help help={help} />
+          
         </div>
       </div>
     </div>

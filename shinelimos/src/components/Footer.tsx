@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { useState } from "react"; import { Link } from "react-router-dom";
+import { ChevronDown, Phone, Mail, MapPin, Clock } from "lucide-react";
 import Logo from "./Logo";
 import { COMPANY, SERVICES, LOCATIONS } from "../data"; import { DownloadAppSection } from "./InstallApp";
 
-export default function Footer() {
+export default function Footer() { const [locationsOpen, setLocationsOpen] = useState(false);
   return (
     <footer className="relative mt-32 border-t border-white/10">
       <div
@@ -62,8 +62,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif-lux text-gold text-lg mb-4">Locations</h4>
-            <ul className="space-y-2.5 text-sm">
+            <button type="button" onClick={() => setLocationsOpen((open) => !open)} aria-expanded={locationsOpen} aria-controls="footer-locations" className="font-serif-lux text-gold text-lg mb-4 inline-flex items-center gap-2">Locations <ChevronDown className={"h-5 w-5 transition-transform " + (locationsOpen ? "rotate-180" : "")} aria-hidden="true" /></button>
+            <ul id="footer-locations" className={"space-y-2.5 text-sm " + (locationsOpen ? "" : "hidden")}>
               {LOCATIONS.map((l) => (
                 <li key={l.slug}>
                   <Link to={`/locations/${l.slug}`} className="text-white/65 hover:text-gold transition-colors">
