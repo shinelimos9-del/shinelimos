@@ -185,7 +185,7 @@ export default function Fleet() {
                           <TiltCard className="rounded-3xl">
                             <div className="relative group rounded-3xl overflow-hidden glass aspect-16/11 cursor-pointer flex items-center justify-center p-3 bg-black/40">
                               <img
-                                src={sv.image}
+                                src={displayVehicleImage(sv.name, sv.category, sv.image) ?? sv.image}
                                 alt={sv.slug === "30-pax-bus" ? "24-28 Passenger Mini Bus" : sv.slug === "50-pax-bus" ? "32-36 Passenger Mini Bus" : sv.name}
                                 loading="lazy"
                                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
