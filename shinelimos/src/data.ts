@@ -127,9 +127,9 @@ export const FLEET: Vehicle[] = [
     passengers: 14,
     luggage: 14,
     features: ["Stand-Up Cabin", "LED Mood Lighting", "USB-C at Every Seat", "Onboard Bar", "Reclining Leather Seats", "Privacy Curtains"],
-    image: "/images/sprinter-removebg.png",
+    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
     images: [
-      "/images/sprinter-removebg.png",
+      "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
       "/images/pexels-photo-15200595.webp",
       "/images/pexels-photo-29580163.webp",
       "/images/pexels-photo-9488191.webp",
@@ -326,7 +326,7 @@ export const SERVICES: Service[] = [
     slug: "sprinter-van-rental",
     title: "Sprinter Van Rental",
     short: "Executive sprinter van rental for corporate teams, roadshows, and events.",
-    hero: "/images/sprinter-removebg.png",
+    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
     intro:
       "Experience the ultimate in group business travel. Our executive sprinter van rental is designed for top-tier corporate transportation and private van hire. Whether you need an executive shuttle for a roadshow or a corporate shuttle service for events, we ensure seamless executive mobility.",
     highlights: [
