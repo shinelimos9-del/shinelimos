@@ -180,7 +180,7 @@ export default function BookingDetailModal({
 
     // 3. Category based fallbacks
     if (nameToSearch.includes("suv") || nameToSearch.includes("escalade") || nameToSearch.includes("suburban") || nameToSearch.includes("navigator")) {
-      return "/images/escalade-2025-esv.webp";
+      return "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp";
     }
     if (nameToSearch.includes("sprinter") || nameToSearch.includes("van")) {
       return "/images/sprinter-removebg.png";
@@ -189,7 +189,7 @@ export default function BookingDetailModal({
       return "/images/30-pax-removebg.png";
     }
 
-    return "/images/S_class-removebg.png";
+    return "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp";
   };
 
   const resolvedVehicleImage = getVehicleImageUrl(booking);
@@ -668,7 +668,7 @@ export default function BookingDetailModal({
                       src={resolvedVehicleImage}
                       alt={vehicle.vehicle_name || "Vehicle"}
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/images/S_class-removebg.png";
+                        (e.target as HTMLImageElement).src = "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp";
                       }}
                       className="w-full h-full object-contain drop-shadow-md"
                     />
