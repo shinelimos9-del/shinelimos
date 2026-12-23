@@ -74,11 +74,9 @@ function StoreButtons({
     "flex min-w-52 items-center gap-3 rounded-xl border border-white/25 bg-black px-4 py-2.5 text-left text-white transition hover:border-amber-300/70 hover:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-300";
   return (
     <div className="flex flex-wrap gap-3">
-      <button
-        type="button"
-        onClick={() => install("ios")}
+      <Link to="/app"
         className={cls}
-        aria-label="Get the Shine App for iPhone and iPad - install the web app"
+        aria-label="Get the Shine App for iPhone and iPad"
       >
         <Apple className="h-8 w-8 shrink-0" aria-hidden="true" />
         <span>
@@ -89,10 +87,8 @@ function StoreButtons({
             iPhone &amp; iPad
           </span>
         </span>
-      </button>
-      <button
-        type="button"
-        onClick={() => install("android")}
+      </Link>
+      <Link to="/app"
         className={cls}
         aria-label="Get the Shine App for Android - install the web app"
       >
@@ -105,7 +101,7 @@ function StoreButtons({
             Android
           </span>
         </span>
-      </button>
+      </Link>
     </div>
   );
 }
@@ -132,7 +128,7 @@ export function DownloadAppSection({
 }: {
   variant?: "home" | "footer";
 }) {
-  const { help, install, installed } = useInstall();
+  const { installed } = useInstall();
   if (variant === "footer") {
     return (
       <div className="mt-8 border-t border-white/10 pt-6">
@@ -143,9 +139,9 @@ export function DownloadAppSection({
           download.
         </p>
         <div className="mt-4">
-          <StoreButtons install={install} />
+          <StoreButtons />
         </div>
-        <Help help={help} />
+        
       </div>
     );
   }
@@ -171,9 +167,9 @@ export function DownloadAppSection({
             want to request a ride, get a quote, or call us.
           </p>
           <div className="mt-6">
-            <StoreButtons install={install} />
+            <StoreButtons />
           </div>
-          <Help help={help} />
+          
           {installed ? (
             <p className="mt-4 text-sm text-amber-200">
               You are using the installed Shine web app.
@@ -271,7 +267,7 @@ export function InstallPromptBanner() {
           >
             {canInstall ? "Install web app" : "How to add it"}
           </button>
-          <Help help={help} />
+          
         </div>
       </div>
     </div>
