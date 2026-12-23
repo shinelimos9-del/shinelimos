@@ -7,3 +7,5 @@ Phase 1: registration/login/recovery, scrypt passwords, hashed session tokens in
 Isolation: only linked customer_id or verified-email trips; payload excludes margins/driver billing.
 
 Later phases: live tracking/notifications, admin queue/EA permissions, corporate invoice PDFs, Stripe Elements in portal, loyalty/discounts. Pricing/discounts/payment approval/driver assignment remain existing flows.
+
+Phase 2: invoice PDF download, deposits/balances on invoice, notifications + PWA push subscription storage (VAPID required to send), driver live GPS only when driver opt-in flag set, corporate authorized employees with owner/admin/ea/member roles, RBAC checks, audit log for invoice/corporate actions. Backups: enable MongoDB Atlas automated backups/PITR and test restore quarterly (ops setting, not code).
