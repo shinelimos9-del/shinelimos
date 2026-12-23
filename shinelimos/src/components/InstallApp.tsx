@@ -74,11 +74,9 @@ function StoreButtons({
     "flex min-w-52 items-center gap-3 rounded-xl border border-white/25 bg-black px-4 py-2.5 text-left text-white transition hover:border-amber-300/70 hover:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-300";
   return (
     <div className="flex flex-wrap gap-3">
-      <button
-        type="button"
-        onClick={() => install("ios")}
+      <Link to="/app"
         className={cls}
-        aria-label="Get the Shine App for iPhone and iPad - install the web app"
+        aria-label="Get the Shine App for iPhone and iPad"
       >
         <Apple className="h-8 w-8 shrink-0" aria-hidden="true" />
         <span>
@@ -89,10 +87,8 @@ function StoreButtons({
             iPhone &amp; iPad
           </span>
         </span>
-      </button>
-      <button
-        type="button"
-        onClick={() => install("android")}
+      </Link>
+      <Link to="/app"
         className={cls}
         aria-label="Get the Shine App for Android - install the web app"
       >
@@ -105,7 +101,7 @@ function StoreButtons({
             Android
           </span>
         </span>
-      </button>
+      </Link>
     </div>
   );
 }
