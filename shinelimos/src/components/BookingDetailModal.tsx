@@ -183,13 +183,13 @@ export default function BookingDetailModal({
       return "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp";
     }
     if (nameToSearch.includes("sprinter") || nameToSearch.includes("van")) {
-      return "/images/sprinter-removebg.png";
+      return "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp";
     }
-    if (nameToSearch.includes("bus") || nameToSearch.includes("pax")) {
-      return "/images/30-pax-removebg.png";
+    if (nameToSearch.includes("first") || nameToSearch.includes("s-class")) { return "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp"; } if (nameToSearch.includes("bus") || nameToSearch.includes("pax")) {
+      return "/images/media-generation-photorealistic-luxury-fleet-ph-0-c7a82f4b-0aaf-4347-985c-67d15d8777b4.webp";
     }
 
-    return "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp";
+    return "/images/media-generation-photorealistic-luxury-fleet-ph-0-a45eb116-1875-4852-8386-2f0c226027c7.webp";
   };
 
   const resolvedVehicleImage = getVehicleImageUrl(booking);
@@ -668,7 +668,7 @@ export default function BookingDetailModal({
                       src={resolvedVehicleImage}
                       alt={vehicle.vehicle_name || "Vehicle"}
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp";
+                        (e.target as HTMLImageElement).src = "/images/media-generation-photorealistic-luxury-fleet-ph-0-a45eb116-1875-4852-8386-2f0c226027c7.webp";
                       }}
                       className="w-full h-full object-contain drop-shadow-md"
                     />
