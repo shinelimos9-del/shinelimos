@@ -107,7 +107,7 @@ export default function Fleet() {
                       <TiltCard className="rounded-3xl">
                         <div className="relative group rounded-3xl overflow-hidden glass aspect-16/11 cursor-pointer flex items-center justify-center p-3 bg-black/40">
                           <img
-                            src={displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image?.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
+                            src={displayVehicleImage(v.vehicle_name, v.vehicle_class_name, v.image) ?? (v.image?.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
                             alt={displayVehicleName(v.vehicle_name, v.vehicle_class_name)}
                             loading="lazy"
                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
