@@ -109,7 +109,7 @@ export const FLEET: Vehicle[] = [
       "/images/lincoln-navigator-removebg.png",
       "/images/pexels-photo-2034851.webp",
       "/images/pexels-photo-9411658.webp",
-      "/images/escalade-2025-esv.webp",
+      "/images/pexels-photo-8425047.webp",
     ],
     blurb: "A sanctuary on wheels, combining bespoke craftsmanship with cutting-edge comfort.",
     description: "The Lincoln Navigator redefines luxury SUV travel. With 30-way perfect position seats featuring ActiveMotion® massage, Revel® Ultima 3D audio, and a panoramic Vista Roof, every passenger experiences true first-class comfort on the road.",
