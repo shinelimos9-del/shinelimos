@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import Logo from "./Logo";
-import { COMPANY, SERVICES, LOCATIONS } from "../data";
+import { COMPANY, SERVICES, LOCATIONS } from "../data"; import { DownloadAppSection } from "./InstallApp";
 
 export default function Footer() {
   return (
@@ -103,6 +103,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    <div className="mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8"><DownloadAppSection variant="footer" /></div></footer>
   );
 }

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"; import { DownloadAppSection } from "../components/InstallApp"; import { FleetCapacityCards, OccasionLinks, TrustStrip } from "../components/HomeSections";
 import { useRef, useState, useEffect } from "react";
 import { ArrowRight, Plane, Heart, Briefcase, Crown, Wine, Star, MapPin } from "lucide-react";
 import gsap from "gsap";
@@ -220,7 +220,7 @@ export default function Home() {
         </div>
 
 
-      </section>
+      </section><TrustStrip /><DownloadAppSection /><FleetCapacityCards /><OccasionLinks />
 
       {/* TRUST STRIP — quiet, below the hero */}
       <section className="border-b border-white/5 bg-black py-4 px-6">
