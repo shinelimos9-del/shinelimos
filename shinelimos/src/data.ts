@@ -191,46 +191,10 @@ export const FLEET: Vehicle[] = [
       },    }
       ];
         
-          export type Service = {
-              slug: string;
-                    title: string;
-                            short: string;
-                                      hero: string;
-                                                  intro: string;
-                                                                highlights: string[];
-                                                                                benefits: { title: string; body: string }[];
-                                                                                                  seoTitle: string;
-                                                                                                                      seoDesc: string;
-                                                                                                                                            vehicles: string[];
-                                                                                                                                                                  };
-                                                                                                                                                                                        
-                                                                                                                                                                                                              export const SERVICES: Service[] = [
-                                                                                                                                                                                                                         { slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/motor-coach-55.svg", images: ["/images/motor-coach-55.svg"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] }    }
-  ];
-  
-  export type Service = {
-    slug: string;
-      title: string;
-        short: string;
-          hero: string;
-            intro: string;
-              highlights: string[];
-                benefits: { title: string; body: string }[];
-                  seoTitle: string;
-                    seoDesc: string;
-                      vehicles: string[];
-                      };
-                      
-                      export const SERVICES: Service[] = [
-                        {
-                            slug: "airport-limo-service",
-                                title: "Airport Limo Service",
-                                    short: "Stress-free Washington DC airport limo service. Flight monitoring and luxury airport transfers.",
-                                        hero  { slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/motor-coach-55.svg", images: ["/images/motor-coach-55.svg"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] },  }
-];
+   FLEET.push({ slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/motor-coach-55.svg", images: ["/images/motor-coach-55.svg"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] });
 
 export type Service = {
-  slug: string;
+   slug: string;
   title: string;
   short: string;
   hero: string;
