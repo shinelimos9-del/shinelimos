@@ -144,55 +144,57 @@ export const FLEET: Vehicle[] = [
     ],
   },
   {
-    slug: "30-pax-bus",
-    name: "30-Passenger Party Bus",
-    category: "Party Bus",
-    passengers: 30,
-    luggage: 10,
-    features: ["Dance Floor", "Laser Lighting", "Premium Bar", "Subwoofer Audio", "LED Strip Lighting", "Leather Perimeter Seating"],
-    image: "/images/30-pax-removebg.png",
+    slug: "24-28-passenger-mini-bus",
+    name: "24-28 Passenger Mini Bus",
+    category: "Mini Bus",
+    passengers: 28,
+    luggage: 20,
+    features: ["Reclining Seats", "Laser Lighting", "Premium Bar", "Subwoofer Audio", "LED Strip Lighting", "Leather Perimeter Seating"],
+    image: "/images/mini-bus-24-28.svg",
     images: [
-      "/images/30-pax-removebg.png",
+      "/images/mini-bus-24-28.svg",
       "/images/pexels-photo-2034851.webp",
       "/images/pexels-photo-8425035.webp",
       "/images/pexels-photo-9411658.webp",
     ],
     blurb: "The destination becomes the journey — your private lounge on wheels.",
-    description: "Our 30-Passenger Party Bus is the ultimate celebration vehicle. Featuring a dance floor, laser lighting, premium bar, and thunderous subwoofer audio, it transforms every mile into a party. Perfect for bachelorette parties, corporate events, and nightlife tours.",
+    description: "Our black Ford F-550-style 24-28 Passenger Mini Bus (28 passengers, 20 bags) is the ultimate celebration vehicle. Featuring a Reclining Seats, laser lighting, premium bar, and thunderous subwoofer audio, it transforms every mile into a party. Perfect for bachelorette parties, corporate events, and nightlife tours.",
     amenities: [
       { label: "Premium Bar", icon: "🍾" },
       { label: "LED Lighting", icon: "💡" },
-      { label: "Dance Floor", icon: "🎵" },
+      { label: "Reclining Seats", icon: "🎵" },
       { label: "Free WiFi", icon: "📶" },
     ],
   },
   {
-    slug: "50-pax-bus",
-    name: "50-Passenger Executive Coach",
-    category: "Executive Coach",
-    passengers: 50,
-    luggage: 50,
+    slug: "32-36-passenger-mini-bus",
+    name: "32-36 Passenger Mini Bus",
+    category: "Mini Bus",
+    passengers: 36,
+    luggage: 25,
     features: ["Under-Coach Luggage", "Reclining Seats", "Overhead Storage", "PA System", "Restroom Onboard", "DVD Entertainment"],
-    image: "/images/50-pax-removebg.png",
+    image: "/images/mini-bus-32-36.svg",
     images: [
-      "/images/50-pax-removebg.png",
+      "/images/mini-bus-32-36.svg",
       "/images/pexels-photo-30096223.webp",
       "/images/pexels-photo-8605325.webp",
       "/images/pexels-photo-9411653.webp",
     ],
     blurb: "Elite long-distance transit for large-scale corporate events, conventions, and wedding parties.",
-    description: "The 50-Passenger Executive Coach is our flagship group transport solution. With reclining seats, ample overhead and under-coach luggage storage, a PA system, and onboard restroom, it handles conventions, corporate retreats, and wedding parties with ease.",
+    description: "The black Freightliner-style 32-36 Passenger Mini Bus (36 passengers, 25 bags) is our flagship group transport solution. With reclining seats, ample overhead and under-coach luggage storage, a PA system, and onboard restroom, it handles conventions, corporate retreats, and wedding parties with ease.",
     amenities: [
       { label: "Phone Chargers", icon: "🔌" },
       { label: "PA System", icon: "🎤" },
       { label: "Restroom", icon: "🚻" },
       { label: "Free WiFi", icon: "📶" },
     ],
-  }
-];
+      },    }
+      ];
+        
+   FLEET.push({ slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/motor-coach-55.svg", images: ["/images/motor-coach-55.svg"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] });
 
 export type Service = {
-  slug: string;
+   slug: string;
   title: string;
   short: string;
   hero: string;
@@ -249,13 +251,13 @@ export const SERVICES: Service[] = [
     seoTitle: "Wedding Limo Washington DC & Luxury Wedding Transportation",
     seoDesc:
       "Trust the top wedding limo companies for your big day. We provide special event transportation, a stunning wedding limousine, and dedicated groom transportation.",
-    vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator", "sprinter-van", "30-pax-bus", "50-pax-bus"]
+    vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator", "sprinter-van", "24-28-passenger-mini-bus", "32-36-passenger-mini-bus"]
   },
   {
     slug: "party-bus-rental",
     title: "Party Bus Rental",
     short: "The ultimate event transportation experience with luxury amenities for nightlife transportation.",
-    hero: "/images/30-pax-removebg.png",
+    hero: "/images/mini-bus-24-28.svg",
     intro:
       "The ultimate group transport experience. Celebrate in style with our state-of-the-art party bus limo rental DC. Perfect for event transportation, a premium party bus tour Washington DC, or unforgettable nightlife transportation.",
     highlights: [
@@ -272,7 +274,7 @@ export const SERVICES: Service[] = [
     seoTitle: "Party Bus Limo Rental DC & Nightlife Transportation",
     seoDesc:
       "Celebrate in style with event transportation. Our party bus tour washington dc options offer nightlife transportation and celebration transportation.",
-    vehicles: ["30-pax-bus", "50-pax-bus", "sprinter-van"]
+    vehicles: ["24-28-passenger-mini-bus", "32-36-passenger-mini-bus", "sprinter-van"]
   },
   {
     slug: "black-car-service",
@@ -341,7 +343,7 @@ export const SERVICES: Service[] = [
     seoTitle: "Executive Sprinter Van Rental & Corporate Transportation",
     seoDesc:
       "Need an executive shuttle or private van hire? Our corporate shuttle service offers corporate event transportation and executive mobility.",
-    vehicles: ["sprinter-van", "30-pax-bus", "50-pax-bus"]
+    vehicles: ["sprinter-van", "24-28-passenger-mini-bus", "32-36-passenger-mini-bus"]
   },
   {
     slug: "luxury-car-rental",
@@ -387,7 +389,7 @@ export const SERVICES: Service[] = [
     ],
     seoTitle: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
     seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $199 all-in, 3 hours $298.50 all-in. Sedan $160 all-in for 2 hours ($80 per hour all-in); First Class $296.64 all-in for 2 hours.",
-    vehicles: ["cadillac-escalade", "chevrolet-suburban", "lincoln-navigator", "s-class", "sprinter-van", "30-pax-bus", "50-pax-bus"]
+    vehicles: ["cadillac-escalade", "chevrolet-suburban", "lincoln-navigator", "s-class", "sprinter-van", "24-28-passenger-mini-bus", "32-36-passenger-mini-bus"]
   }
 ];
 
@@ -2558,4 +2560,4 @@ export const TESTIMONIALS = [
       "Used Shine Limos for a family transfer from BWI Airport to McLean, VA. The child car seat was installed safely before pickup and the vehicle was exceptionally clean. Truly first-class luxury transportation.",
   },
 ];
-export const DISPLAY_FLEET = (() => { const pick = (slug: string) => FLEET.find((v) => v.slug === slug); const sedan = pick('executive-sedan') || FLEET[0]; const suv = pick('luxury-suv') || pick('cadillac-escalade'); const first = pick('s-class'); const sprinter = pick('sprinter-van'); const bus30 = pick('30-pax-bus'); const bus50 = pick('50-pax-bus'); return [sedan && { ...sedan, name: 'Executive Sedan' }, suv && { ...suv, name: 'Luxury SUV' }, first && { ...first, name: 'First Class' }, sprinter && { ...sprinter, name: 'Sprinter' }, bus30 && { ...bus30, slug: '24-28-passenger-mini-bus', name: '24-28 Passenger Mini Bus', passengers: 28, examples: 'Call for quote', callForQuote: true }, bus50 && { ...bus50, slug: '32-36-passenger-mini-bus', name: '32-36 Passenger Mini Bus', passengers: 36, examples: 'Call for quote', callForQuote: true }].filter(Boolean) as (typeof FLEET[number] & { callForQuote?: boolean })[]; })();
+export const DISPLAY_FLEET = (() => { const pick = (slug: string) => FLEET.find((v) => v.slug === slug); const sedan = pick('executive-sedan') || FLEET[0]; const suv = pick('luxury-suv') || pick('cadillac-escalade'); const first = pick('s-class'); const sprinter = pick('sprinter-van'); const bus30 = pick('24-28-passenger-mini-bus'); const bus50 = pick('32-36-passenger-mini-bus'), pick('55-passenger-motor-coach'); return [sedan && { ...sedan, name: 'Executive Sedan' }, suv && { ...suv, name: 'Luxury SUV' }, first && { ...first, name: 'First Class' }, sprinter && { ...sprinter, name: 'Sprinter' }, bus30 && { ...bus30, slug: '24-28-passenger-mini-bus', name: '24-28 Passenger Mini Bus', passengers: 28, examples: 'Call for quote', callForQuote: true }, bus50 && { ...bus50, slug: '32-36-passenger-mini-bus', name: '32-36 Passenger Mini Bus', passengers: 36, examples: 'Call for quote', callForQuote: true }].filter(Boolean) as (typeof FLEET[number] & { callForQuote?: boolean })[]; })();
