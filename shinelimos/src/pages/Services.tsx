@@ -9,7 +9,7 @@ import SEO from "../components/SEO";
 
 const BG = "/images/pexels-photo-29580163.webp";
 
-export default function Services() {
+const OCCASIONS = [{title:'Airport Transfers',text:'DCA, IAD and BWI pickups and drop-offs.',to:'/services/airport-transfers'},{title:'Corporate Travel',text:'Executive and team travel in DC and NoVA.',to:'/corporate'},{title:'Weddings',text:'Chauffeurs for your wedding day.',to:'/services/wedding-limo-service'},{title:'Prom',text:'Prom night rides for groups.',to:'/prom'},{title:'Wine Tours',text:'Hourly chauffeur for winery days.',to:'/services/hourly-chauffeur-service'},{title:'Events & Party Bus',text:'Group transport for events.',to:'/services/party-bus-rental'},{title:'Hourly Chauffeur',text:'Keep your driver by the hour.',to:'/services/hourly-chauffeur-service'},{title:'DC Private Tour',text:'See Washington with a chauffeur.',to:'/services/dc-private-tour'}]; export default function Services() {
   return (
     <div className="route-fade">
       <SEO pageKey="services" />
@@ -21,7 +21,7 @@ export default function Services() {
         subtitle="We provide VIP service and executive transportation service tailored to your exact itinerary."
       />
 
-      <SectionBackground image={BG} overlay="dark" parallax className="py-20 px-6">
+      <section aria-labelledby="occasions-heading" className="mx-auto max-w-7xl px-5 pb-4 pt-16 sm:px-8"><h2 id="occasions-heading" className="font-serif-lux text-4xl text-white">Browse by occasion</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{OCCASIONS.map((o) => (<Link key={o.title} to={o.to} className="rounded-2xl border border-white/10 bg-white/5 p-5 text-white transition hover:border-amber-300/50"><span className="font-serif-lux text-2xl">{o.title}</span><span className="mt-2 block text-sm text-white/60">{o.text}</span></Link>))}</div><p className="mt-6 text-sm text-white/60">Planning by budget? <Link to="/rates" className="text-amber-200">See limo rates in Washington, DC</Link>.</p></section><SectionBackground image={BG} overlay="dark" parallax className="py-20 px-6">
         <div className="mx-auto max-w-7xl grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <Reveal key={s.slug} variant="3d" delay={i * 90}>
