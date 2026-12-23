@@ -8,7 +8,7 @@ exports.create_newBooking = async (req, res) => {
 		if (payload.trip_details && !payload.vehicle_details && !payload.contact_details) {
 			const result = await bookingService.initiateBooking(payload.trip_details, {
 				code: payload.loyalty_code,
-				email: payload.email, }, { skipLeadTime: isAdminRequest(req) });
+				email: payload.email, }, { skipLeadTime: isAdminRequest(req), customerId: (await customerRoutes.currentCustomer(req).catch(()=>null))?._id });
 			
 			if (!result.success) return res.status(400).json(result);
 			return res.status(201).json(result);

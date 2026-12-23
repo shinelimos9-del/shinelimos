@@ -16,6 +16,7 @@ import HourlyChauffeur from "./pages/HourlyChauffeur"; import Christmas from "./
 // are the ad landing pages, and a lazy chunk + the black PageLoader
 // fallback is the black screen + spinner visitors saw for seconds on
 // first paint. Every other page stays code-split.
+const Accounts = React.lazy(() => import("./pages/Accounts"));
 const About = React.lazy(() => import("./pages/About"));
 const Fleet = React.lazy(() => import("./pages/Fleet"));
 const FleetDetail = React.lazy(() => import("./pages/FleetDetail"));
@@ -86,7 +87,9 @@ function AppContent() {
             <Route path="/faq" element={<Faq />} />
             
             {/* Customer booking lookup (Phase 2) */}
-            <Route path="/my-booking" element={<MyBooking />} />
+            <Route path="/accounts" element={<Accounts />} />
+ <Route path="/account" element={<Navigate to="/accounts" replace />} />
+ <Route path="/my-booking" element={<MyBooking />} />
 
             {/* Driver Portal Routes (Phase 2) */}
             <Route path="/driver-login" element={<DriverLogin />} />
