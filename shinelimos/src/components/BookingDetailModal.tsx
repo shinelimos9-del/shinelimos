@@ -183,13 +183,13 @@ export default function BookingDetailModal({
       return "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp";
     }
     if (nameToSearch.includes("sprinter") || nameToSearch.includes("van")) {
-      return "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp";
+      return "/images/media-generation-photorealistic-black-mercedes-0-7b74ad48-e23e-4c98-b08f-cdfdc8f75aae.webp";
     }
-    if (nameToSearch.includes("first") || nameToSearch.includes("s-class")) { return "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp"; } if (nameToSearch.includes("bus") || nameToSearch.includes("pax")) {
+    if (nameToSearch.includes("first") || nameToSearch.includes("s-class")) { return "/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp"; } if (nameToSearch.includes("bus") || nameToSearch.includes("pax")) {
       return "/images/media-generation-photorealistic-luxury-fleet-ph-0-c7a82f4b-0aaf-4347-985c-67d15d8777b4.webp";
     }
 
-    return "/images/media-generation-photorealistic-black-mercedes-0-3787abd1-0192-4e4c-963f-3bbd0cbbb322.webp";
+    return "/images/media-generation-photorealistic-black-mercedes-0-c3e94d5e-b361-484d-8867-d2ef9ef3f66c.webp";
   };
 
   const resolvedVehicleImage = getVehicleImageUrl(booking);
@@ -668,7 +668,7 @@ export default function BookingDetailModal({
                       src={resolvedVehicleImage}
                       alt={vehicle.vehicle_name || "Vehicle"}
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/images/media-generation-photorealistic-black-mercedes-0-3787abd1-0192-4e4c-963f-3bbd0cbbb322.webp";
+                        (e.target as HTMLImageElement).src = "/images/media-generation-photorealistic-black-mercedes-0-c3e94d5e-b361-484d-8867-d2ef9ef3f66c.webp";
                       }}
                       className="w-full h-full object-contain drop-shadow-md"
                     />
