@@ -8,7 +8,7 @@ output_dir = r"C:\Users\user\Desktop\tripbookingMethod (1)\tripbookingMethod\shi
 
 files_to_process = {
     "s_class_1781517488412.png": ["S class.webp", "sedan.webp", "Mercedes Benz S Class  luxury sedan.webp"],
-    "cadillac_escalade_1781517501655.png": ["Cadillac Escalade.webp"],
+    "cadillac_escalade_1781517501655.png": ["escalade-2025-esv.webp"],
     "chevrolet_suburban_1781517514245.png": ["Chevrolet Suburban.webp"],
     "lincoln_navigator_1781517527474.png": ["Lincoln navigator-SUV.webp"],
     "sprinter_van_1781517541694.png": ["sprinter (mercedes van).webp"],

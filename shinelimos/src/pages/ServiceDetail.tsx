@@ -273,7 +273,7 @@ export default function ServiceDetail() {
       {service.slug === "dc-private-tour" && (
         <>
           <GoldDivider />
-          <SectionBackground image="/images/pexels-photo-8425047.webp" overlay="dark" parallax className="py-20 px-6">
+          <SectionBackground image="/images/escalade-2025-esv.webp" overlay="dark" parallax className="py-20 px-6">
             <div className="mx-auto max-w-6xl">
               <Reveal>
                 <SectionHeading

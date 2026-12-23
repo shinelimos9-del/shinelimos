@@ -9,7 +9,7 @@ async function processImages() {
   
   const filesToProcess = [
     { src: 's_class_1781517488412.png', dests: ['S class.webp', 'sedan.webp', 'Mercedes Benz S Class  luxury sedan.webp'] },
-    { src: 'cadillac_escalade_1781517501655.png', dests: ['Cadillac Escalade.webp'] },
+    { src: 'cadillac_escalade_1781517501655.png', dests: ['escalade-2025-esv.webp'] },
     { src: 'chevrolet_suburban_1781517514245.png', dests: ['Chevrolet Suburban.webp'] },
     { src: 'lincoln_navigator_1781517527474.png', dests: ['Lincoln navigator-SUV.webp'] },
     { src: 'sprinter_van_1781517541694.png', dests: ['sprinter (mercedes van).webp'] },

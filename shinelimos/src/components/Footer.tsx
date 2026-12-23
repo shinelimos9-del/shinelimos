@@ -49,7 +49,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif-lux text-gold text-lg mb-4">Services</h4>
+            <h4 className="font-serif-lux text-gold text-lg mb-4">Services</h4><p className="mt-3"><Link to="/christmas" className="text-amber-300 hover:text-amber-200">Christmas Chauffeur Washington DC</Link></p>
             <ul className="space-y-2.5 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
