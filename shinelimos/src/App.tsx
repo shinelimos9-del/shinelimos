@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Background from "./components/Background";
 import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import Footer from "./components/Footer"; import { InstallPromptBanner } from "./components/InstallApp";
 import ScrollToTop from "./components/ScrollToTop";
 import WhatsAppButton from "./components/WhatsAppButton";
 
@@ -113,7 +113,7 @@ function AppContent() {
         </Suspense>
       </main>
 
-      {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <Footer />} {!isAdminRoute && <InstallPromptBanner />}
       {!isAdminRoute && <WhatsAppButton />}
     </>
   );
