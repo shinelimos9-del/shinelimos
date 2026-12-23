@@ -150,9 +150,9 @@ export const FLEET: Vehicle[] = [
     passengers: 28,
     luggage: 20,
     features: ["Reclining Seats", "Laser Lighting", "Premium Bar", "Subwoofer Audio", "LED Strip Lighting", "Leather Perimeter Seating"],
-    image: "/images/mini-bus-24-28.svg",
+    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-36292b3d-f25d-49e1-b12e-e0194d9a523b.webp",
     images: [
-      "/images/mini-bus-24-28.svg",
+      "/images/media-generation-photorealistic-luxury-fleet-ph-0-36292b3d-f25d-49e1-b12e-e0194d9a523b.webp",
       "/images/pexels-photo-2034851.webp",
       "/images/pexels-photo-8425035.webp",
       "/images/pexels-photo-9411658.webp",
@@ -173,9 +173,9 @@ export const FLEET: Vehicle[] = [
     passengers: 36,
     luggage: 25,
     features: ["Under-Coach Luggage", "Reclining Seats", "Overhead Storage", "PA System", "Restroom Onboard", "DVD Entertainment"],
-    image: "/images/mini-bus-32-36.svg",
+    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-c7a82f4b-0aaf-4347-985c-67d15d8777b4.webp",
     images: [
-      "/images/mini-bus-32-36.svg",
+      "/images/media-generation-photorealistic-luxury-fleet-ph-0-c7a82f4b-0aaf-4347-985c-67d15d8777b4.webp",
       "/images/pexels-photo-30096223.webp",
       "/images/pexels-photo-8605325.webp",
       "/images/pexels-photo-9411653.webp",
@@ -191,7 +191,7 @@ export const FLEET: Vehicle[] = [
       },
       ];
         
-   FLEET.push({ slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/motor-coach-55.svg", images: ["/images/motor-coach-55.svg"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] });
+   FLEET.push({ slug: "55-passenger-motor-coach", name: "55 Passenger Motor Coach", category: "Motor Coach", passengers: 55, luggage: 55, features: ["Under-Coach Luggage", "Reclining Seats", "Restroom", "PA System", "Free WiFi"], image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-47c4e4c4-0a61-4c42-9f0f-2c24d11c2fba.webp", images: ["/images/media-generation-photorealistic-luxury-fleet-ph-0-47c4e4c4-0a61-4c42-9f0f-2c24d11c2fba.webp"], blurb: "Black MCI-style motor coach for large groups.", description: "Our black MCI-style 55 Passenger Motor Coach (55 passengers, 55 bags) is ideal for conventions, tours, and large group travel.", amenities: [{ label: "Phone Chargers", icon: "plug" }, { label: "PA System", icon: "mic" }, { label: "Restroom", icon: "restroom" }, { label: "Free WiFi", icon: "wifi" }] });
 
 export type Service = {
    slug: string;
@@ -257,7 +257,7 @@ export const SERVICES: Service[] = [
     slug: "party-bus-rental",
     title: "Party Bus Rental",
     short: "The ultimate event transportation experience with luxury amenities for nightlife transportation.",
-    hero: "/images/mini-bus-24-28.svg",
+    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-36292b3d-f25d-49e1-b12e-e0194d9a523b.webp",
     intro:
       "The ultimate group transport experience. Celebrate in style with our state-of-the-art party bus limo rental DC. Perfect for event transportation, a premium party bus tour Washington DC, or unforgettable nightlife transportation.",
     highlights: [
