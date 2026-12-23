@@ -34,9 +34,9 @@ export const FLEET: Vehicle[] = [
     passengers: 3,
     luggage: 3,
     features: ["Heated Nappa Leather", "Climate Zones", "Burmester® Audio", "Privacy Glass", "Massage Seats", "Executive Headrests"],
-    image: "/images/S_class-removebg.png",
+    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp",
     images: [
-      "/images/S_class-removebg.png",
+      "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp",
       "/car image/Mercedes E-Class 3.png",
       "/car image/Mercedes E-Class 1.jpg",
       "/car image/Mercedes E-Class 4.jpg",
@@ -58,9 +58,9 @@ export const FLEET: Vehicle[] = [
     passengers: 6,
     luggage: 6,
     features: ["Captain's Chairs", "Panoramic Roof", "AKG Studio Audio", "Massage Seats", "Privacy Partition", "Ambient Lighting"],
-    image: "/images/escalade-2025-esv.webp",
+    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
     images: [
-      "/images/escalade-2025-esv.webp",
+      "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
       "/images/pexels-photo-9411658.webp",
       "/images/pexels-photo-8425035.webp",
       "/images/pexels-photo-9488191.webp",
@@ -303,7 +303,7 @@ export const SERVICES: Service[] = [
     slug: "suv-limo-service",
     title: "SUV Limo Service",
     short: "Spacious SUV limo service in Washington DC offering superior legroom and passenger comfort.",
-    hero: "/images/escalade-2025-esv.webp",
+    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
     intro:
       "Commanding road presence with superior comfort. Our SUV limo service in Washington DC provides a premier luxury SUV chauffeur service for executives and families. Enjoy spacious luxury suv transportation, ideal for business travel service or seamless group airport transportation.",
     highlights: [
@@ -349,7 +349,7 @@ export const SERVICES: Service[] = [
     slug: "luxury-car-rental",
     title: "Luxury Car Rental",
     short: "Chauffeur-driven executive car rental and premium car rental service for VIP clients.",
-    hero: "/images/S_class-removebg.png",
+    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-2fa8f3ff-6fe9-4120-91df-b33391f6f162.webp",
     intro:
       "Access our exclusive collection of the world's finest motorcars. Our executive car rental and premium car rental service provide elite chauffeur-driven luxury car hire. Perfect for embassy transportation, executive travel, and any high end transportation requirement, ensuring a first class transportation experience.",
     highlights: [
@@ -369,10 +369,10 @@ export const SERVICES: Service[] = [
     vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator"]
   },
   {
-    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/escalade-2025-esv.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
+    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
     title: "DC Private Tour",
     short: "See Washington, DC, from a Luxury SUV — higher seating, big windows, room for the whole family. Private chauffeur, your own route, two or three hours.",
-    hero: "/images/escalade-2025-esv.webp",
+    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
     intro:
       "Washington, DC, is best seen from a car that waits for you — and the best seat in the city is the back of a Luxury SUV. You sit higher than the traffic, the windows are big enough for real photos, and there is room for the family, the bags, and the cameras. Your chauffeur drives the route; you get out and walk the sights at every stop, on your own schedule. Two hours covers the monuments and the Capitol. Three hours adds Georgetown and the Iwo Jima memorial, with the skyline behind it.",
     highlights: [
