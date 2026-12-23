@@ -6,7 +6,7 @@ import TiltCard from "../components/TiltCard";
 import Parallax from "../components/Parallax";
 import SectionBackground from "../components/SectionBackground";
 import { getVehicles, ADMIN_BASE_URL } from "../utils/api";
-import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleImageClass, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 import { Users, Briefcase, ArrowRight, Check, Loader2, Phone, Sparkles } from "lucide-react";
 import SEO from "../components/SEO";
 
