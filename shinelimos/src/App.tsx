@@ -76,7 +76,7 @@ function AppContent() {
             <Route path="/locations/:slug" element={<LocationDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/booking" element={<Booking />} />
-            <Route path="/christmas" element={<Christmas />} /><Route path="/services/hourly-chauffeur-service" element={<HourlyChauffeur />} /><Route path="/services/hourly-chauffeur-service" element={<HourlyChauffeur />} />
+            <Route path="/christmas" element={<Christmas />} /><Route path="/services/hourly-chauffeur-service" element={<HourlyChauffeur/>} />
             <Route path="/new-year" element={<Navigate to="/christmas" replace />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/payment-cancelled" element={<div className="text-white text-center py-20">Payment was cancelled. Please contact support if you have any questions.</div>} />
