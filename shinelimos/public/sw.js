@@ -1,4 +1,4 @@
-const CACHE = "shine-static-v1";
+const CACHE = "shine-static-v2";
 const PRECACHE = [
   "/offline.html",
   "/manifest.webmanifest",
