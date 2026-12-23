@@ -34,9 +34,9 @@ export const FLEET: Vehicle[] = [
     passengers: 3,
     luggage: 3,
     features: ["Heated Nappa Leather", "Climate Zones", "Burmester® Audio", "Privacy Glass", "Massage Seats", "Executive Headrests"],
-    image: "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
+    image: "/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp",
     images: [
-      "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
+      "/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp",
       "/car image/Mercedes E-Class 3.png",
       "/car image/Mercedes E-Class 1.jpg",
       "/car image/Mercedes E-Class 4.jpg",
@@ -127,9 +127,9 @@ export const FLEET: Vehicle[] = [
     passengers: 14,
     luggage: 14,
     features: ["Stand-Up Cabin", "LED Mood Lighting", "USB-C at Every Seat", "Onboard Bar", "Reclining Leather Seats", "Privacy Curtains"],
-    image: "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
+    image: "/images/media-generation-photorealistic-black-mercedes-0-7b74ad48-e23e-4c98-b08f-cdfdc8f75aae.webp",
     images: [
-      "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
+      "/images/media-generation-photorealistic-black-mercedes-0-7b74ad48-e23e-4c98-b08f-cdfdc8f75aae.webp",
       "/images/pexels-photo-15200595.webp",
       "/images/pexels-photo-29580163.webp",
       "/images/pexels-photo-9488191.webp",
@@ -326,7 +326,7 @@ export const SERVICES: Service[] = [
     slug: "sprinter-van-rental",
     title: "Sprinter Van Rental",
     short: "Executive sprinter van rental for corporate teams, roadshows, and events.",
-    hero: "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
+    hero: "/images/media-generation-photorealistic-black-mercedes-0-7b74ad48-e23e-4c98-b08f-cdfdc8f75aae.webp",
     intro:
       "Experience the ultimate in group business travel. Our executive sprinter van rental is designed for top-tier corporate transportation and private van hire. Whether you need an executive shuttle for a roadshow or a corporate shuttle service for events, we ensure seamless executive mobility.",
     highlights: [
@@ -349,7 +349,7 @@ export const SERVICES: Service[] = [
     slug: "luxury-car-rental",
     title: "Luxury Car Rental",
     short: "Chauffeur-driven executive car rental and premium car rental service for VIP clients.",
-    hero: "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
+    hero: "/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp",
     intro:
       "Access our exclusive collection of the world's finest motorcars. Our executive car rental and premium car rental service provide elite chauffeur-driven luxury car hire. Perfect for embassy transportation, executive travel, and any high end transportation requirement, ensuring a first class transportation experience.",
     highlights: [
@@ -2560,4 +2560,4 @@ export const TESTIMONIALS = [
       "Used Shine Limos for a family transfer from BWI Airport to McLean, VA. The child car seat was installed safely before pickup and the vehicle was exceptionally clean. Truly first-class luxury transportation.",
   },
 ];
-export const DISPLAY_FLEET = (() => { const pick = (slug: string) => FLEET.find((v) => v.slug === slug); const sedan = pick('executive-sedan') || FLEET[0]; const suv = pick('luxury-suv') || pick('cadillac-escalade'); const first = pick('s-class'); const sprinter = pick('sprinter-van'); const bus30 = pick('24-28-passenger-mini-bus'); const bus50 = pick('32-36-passenger-mini-bus'); const coach55 = pick('55-passenger-motor-coach'); return [sedan && { ...sedan, name: 'Executive Sedan', examples: 'Mercedes E-Class or similar', image: '/images/media-generation-photorealistic-black-mercedes-0-3787abd1-0192-4e4c-963f-3bbd0cbbb322.webp' }, suv && { ...suv, name: 'Luxury SUV' }, first && { ...first, name: 'First Class', examples: 'Mercedes S-Class or similar', image: '/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp' }, sprinter && { ...sprinter, name: 'Sprinter' }, bus30 && { ...bus30, slug: '24-28-passenger-mini-bus', name: '24-28 Passenger Mini Bus', passengers: 28, luggage: 20, examples: 'Call for quote', callForQuote: true }, bus50 && { ...bus50, slug: '32-36-passenger-mini-bus', name: '32-36 Passenger Mini Bus', passengers: 36, luggage: 25, examples: 'Call for quote', callForQuote: true }, coach55 && { ...coach55, slug: '55-passenger-motor-coach', name: '55 Passenger Motor Coach', passengers: 55, luggage: 55, examples: 'Call for quote', callForQuote: true }].filter(Boolean) as (typeof FLEET[number] & { callForQuote?: boolean })[]; })();
+export const DISPLAY_FLEET = (() => { const pick = (slug: string) => FLEET.find((v) => v.slug === slug); const sedan = pick('executive-sedan') || FLEET[0]; const suv = pick('luxury-suv') || pick('cadillac-escalade'); const first = pick('s-class'); const sprinter = pick('sprinter-van'); const bus30 = pick('24-28-passenger-mini-bus'); const bus50 = pick('32-36-passenger-mini-bus'); const coach55 = pick('55-passenger-motor-coach'); return [sedan && { ...sedan, name: 'Executive Sedan', examples: 'Mercedes E-Class or similar', image: '/images/media-generation-photorealistic-black-mercedes-0-c3e94d5e-b361-484d-8867-d2ef9ef3f66c.webp' }, suv && { ...suv, name: 'Luxury SUV' }, first && { ...first, name: 'First Class', examples: 'Mercedes S-Class or similar', image: '/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp' }, sprinter && { ...sprinter, name: 'Sprinter' }, bus30 && { ...bus30, slug: '24-28-passenger-mini-bus', name: '24-28 Passenger Mini Bus', passengers: 28, luggage: 20, examples: 'Call for quote', callForQuote: true }, bus50 && { ...bus50, slug: '32-36-passenger-mini-bus', name: '32-36 Passenger Mini Bus', passengers: 36, luggage: 25, examples: 'Call for quote', callForQuote: true }, coach55 && { ...coach55, slug: '55-passenger-motor-coach', name: '55 Passenger Motor Coach', passengers: 55, luggage: 55, examples: 'Call for quote', callForQuote: true }].filter(Boolean) as (typeof FLEET[number] & { callForQuote?: boolean })[]; })();
