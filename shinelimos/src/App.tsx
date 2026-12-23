@@ -29,7 +29,7 @@ const Terms = React.lazy(() => import("./pages/Terms"));
 const Privacy = React.lazy(() => import("./pages/Privacy"));
 const CancellationPolicy = React.lazy(() => import("./pages/CancellationPolicy"));
 const Faq = React.lazy(() => import("./pages/Faq"));
-const Corporate = React.lazy(() => import("./pages/Corporate"));
+const Corporate = React.lazy(() => import("./pages/Corporate")); const AppQuote = React.lazy(() => import("./pages/AppQuote")); const Rates = React.lazy(() => import("./pages/Rates"));
 
 const AdminLogin = React.lazy(() => import("./pages/admin/AdminLogin"));
 const ForgotPassword = React.lazy(() => import("./pages/admin/ForgotPassword"));
