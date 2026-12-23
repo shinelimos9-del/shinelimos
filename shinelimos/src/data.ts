@@ -367,7 +367,7 @@ export const SERVICES: Service[] = [
     vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator"]
   },
   {
-    slug: "dc-private-tour",
+    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/escalade-2025-esv.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
     title: "DC Private Tour",
     short: "See Washington, DC, from a Luxury SUV — higher seating, big windows, room for the whole family. Private chauffeur, your own route, two or three hours.",
     hero: "/images/escalade-2025-esv.webp",

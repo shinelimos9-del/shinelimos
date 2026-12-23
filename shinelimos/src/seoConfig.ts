@@ -10,9 +10,9 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     description: "Premium black car, limousine, and chauffeur service across the United States, headquartered in the Washington, DC area. Airport transfers, corporate travel, and special events.",
     keywords: "luxury transportation, professional chauffeur, premium car service, luxury fleet, luxury ground transportation, vip transportation, luxury travel experience, nationwide black car service, nationwide chauffeur service"
   },
-  "christmas": {
-    title: "Christmas & New Year's Eve in DC | Luxury SUV $199/2h All-In | Shine Limos",
-    description: "Book a black Cadillac Escalade for Christmas lights tours, New Year's Eve parties and dinners, airport travel and family nights in DC. Luxury SUV $199/2h all-in, free cancellation up to 24 hours, no hidden fees. Call (202) 951-7172.",
+  "hourly": { title: "Hourly Chauffeur Service in Washington DC | Shine Limos", description: "Hourly chauffeur service in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61. As-directed with multiple stops and waiting included.", keywords: "hourly chauffeur service Washington DC, chauffeur by the hour DC, hourly car service Washington DC" }, "christmas": {
+    }, "christmas": { title: "Christmas Chauffeur Washington DC | Christmas Holiday Car Service DC | Shine Limos",
+    description: "Christmas chauffeur Washington DC: our Christmas holiday car service DC and New Year's Eve chauffeur — book a black Cadillac Escalade for Christmas lights tours, New Year's Eve parties and dinners, airport travel and family nights in DC. Luxury SUV $199/2h all-in, free cancellation up to 24 hours, no hidden fees, and quoted prices honored, and quoted prices honored. Call (202) 951-7172.",
     keywords: "christmas lights dc, christmas lights tour washington dc, new years eve limo dc, new years eve transportation washington dc, holiday limo dc, escalade rental dc, christmas party transportation dc",
   },
   "about": {

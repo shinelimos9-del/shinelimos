@@ -65,7 +65,7 @@ const TRUST_POINTS = [
   { icon: BadgeCheck, text: "One price — no hidden fees" },
 ];
 
-const FAQS = [
+const FAQS = [{ question: "How much is a Christmas chauffeur in Washington DC?", answer: "Our Christmas holiday car service DC starts with a Luxury SUV at $199 for 2 hours, all-in. Quoted prices are honored, with no hidden fees." }, { question: "Do you offer a New Year's Eve chauffeur in DC?", answer: "Yes. Book a New Year's Eve chauffeur for parties, dinners and midnight rides across Washington DC, with quoted prices honored." },
   {
     question: "How much is a Christmas lights tour or New Year's Eve ride in DC?",
     answer:
@@ -74,7 +74,7 @@ const FAQS = [
   {
     question: "What occasions can I book this for?",
     answer:
-      "Christmas lights tours, New Year's Eve parties and dinners, airport holiday travel, and family or date nights anywhere in Washington, DC, Maryland, and Northern Virginia.",
+      "Christmas chauffeur Washington DC and Christmas holiday car service DC for Christmas lights tours, New Year's Eve chauffeur parties and dinners, airport holiday travel, and family or date nights anywhere in Washington, DC, Maryland, and Northern Virginia.",
   },
   {
     question: "Can I cancel for free?",
@@ -96,7 +96,7 @@ const FAQS = [
 export default function Christmas() {
   return (
     <main className="bg-black pb-28 text-white">
-      <SEO pageKey="christmas" />
+      <SEO pageKey="christmas" schema={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
 
       {/* Hero */}
       <section className="relative overflow-hidden pt-28 sm:pt-36">
@@ -106,10 +106,10 @@ export default function Christmas() {
               Shine Limos · Washington, DC
             </p>
             <h1 className="font-serif-lux mt-5 text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              Christmas & New Year's Eve in DC — Luxury SUV $199/2h all-in
+              Christmas Chauffeur Washington DC — Luxury SUV $199/2h all-in
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-              Christmas lights tours, New Year's Eve parties and dinners, airport
+              Christmas chauffeur Washington DC and Christmas holiday car service DC for Christmas lights tours, New Year's Eve chauffeur parties and dinners, airport
               holiday travel, and family or date nights — one chauffeur, one
               all-in price, zero parking stress.
             </p>
