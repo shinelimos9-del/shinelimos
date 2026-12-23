@@ -48,7 +48,7 @@ export default function Fleet() {
     if (name.includes("sprinter")) return 4;
     return 5;
   };
-  const orderedVehicles = vehicles.filter((v) => !/navigator|suburban/i.test(v.name || v.vehicle_name || "")).sort((a, b) => fleetRank(a) - fleetRank(b));
+  const orderedVehicles = vehicles.filter((v) => !/navigator|suburban|party bus|executive coach|mini bus|motor coach/i.test(v.name || v.vehicle_name || "")).sort((a, b) => fleetRank(a) - fleetRank(b));
 
   // Find specialty vehicles (Party Buses, Stretch Limos, 50-pax Coaches) from static data that are not in DB
   const specialtyVehicles = FLEET.filter((fv) => {
