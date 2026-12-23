@@ -20,7 +20,7 @@ export function vehicleExamples(name?: string | null, className?: string | null)
 // Order: Executive Sedan, Luxury SUV Escalade ESV, First Class S-Class, Sprinter.
 export const FLEET_IMAGES = {
   sedan: "/images/media-generation-photorealistic-black-mercedes-0-3787abd1-0192-4e4c-963f-3bbd0cbbb322.webp",
-  suv: "/images/media-generation-photorealistic-luxury-fleet-ph-0-526ec136-eba3-4539-90a9-399b6a4ce98e.webp",
+  suv: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
   first: "/images/media-generation-photorealistic-black-mercedes-0-92b0c6ed-d3cb-4258-9af4-065105e8401f.webp",
   sprinter: "/images/media-generation-photorealistic-luxury-fleet-ph-0-362dfec6-1a92-4c73-aee0-6e15ef11b483.webp",
   miniBus2428: "/images/media-generation-edit-this-black-mini-bus-same-0-82f8c9c6-3328-439d-b2ae-5ef117e95ae9.webp",
