@@ -57,7 +57,7 @@ export default function Fleet() {
       dbV.vehicle_name.toLowerCase().includes(fv.name.toLowerCase()) || 
       fv.name.toLowerCase().includes(dbV.vehicle_name.toLowerCase())
     );
-    return isSpecialty && !existsInDb;
+    return isSpecialty || fv.slug.includes("motor-coach");
   });
 
   if (loading) {
