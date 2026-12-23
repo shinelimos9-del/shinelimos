@@ -7,7 +7,7 @@ const bookingSchema = new mongoose.Schema({
   // The Mongo _id stays the internal key; customers only ever see this.
   // Sparse so bookings created before Phase 3 (no code yet) don't
   // collide on a null value; the backfill script fills those in.
-  customer_id:{type:require("mongoose").Schema.Types.ObjectId,ref:"Customer",index:true},customer_requests:[{type:{type:String,enum:["change","cancel"]},message:String,status:{type:String,default:"pending"},createdAt:{type:Date,default:Date.now}}],confirmation_code: {
+  customer_id:{type:require("mongoose").Schema.Types.ObjectId,ref:"Customer",index:true},driver_location:{lat:Number,lng:Number,updatedAt:Date,optIn:{type:Boolean,default:false}},customer_requests:[{type:{type:String,enum:["change","cancel"]},message:String,status:{type:String,default:"pending"},createdAt:{type:Date,default:Date.now}}],confirmation_code: {
     type: String,
     unique: true,
     sparse: true,
