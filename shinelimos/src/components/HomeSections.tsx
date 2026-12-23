@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { COMPANY, FLEET, SERVICES } from "../data";
+import { COMPANY, DISPLAY_FLEET, SERVICES } from "../data";
 export function TrustStrip() {
   return (
     <section
@@ -100,7 +100,7 @@ export function FleetCapacityCards() {
           </Link>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FLEET.map((vehicle) => (
+          {DISPLAY_FLEET.map((vehicle) => (
             <article
               key={vehicle.slug}
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
@@ -109,7 +109,7 @@ export function FleetCapacityCards() {
                 src={vehicle.image}
                 alt={vehicle.name}
                 loading="lazy"
-                className="h-44 w-full object-cover"
+                className="h-44 w-full object-contain bg-zinc-900 p-3"
               />
               <div className="p-5">
                 <h3 className="font-serif-lux text-2xl">{vehicle.name}</h3>

@@ -69,7 +69,7 @@ function AppContent() {
             <Route path="/fleet" element={<Fleet />} />
             <Route path="/fleet/:slug" element={<FleetDetail />} />
             <Route path="/fleet/executive-sedan-" element={<Navigate to="/fleet" replace />} />
-            <Route path="/corporate" element={<Corporate />} />
+            <Route path="/rates" element={<Rates />} /> <Route path="/corporate" element={<Corporate />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/locations" element={<Locations />} />
