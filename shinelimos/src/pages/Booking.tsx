@@ -143,7 +143,7 @@ export default function Booking() {
         id: 1,
         date: params.get("date") || defaultPickup.date,
         time: params.get("time") || defaultPickup.time,
-        duration: params.get("duration") || ((params.get("type") || "") === "hourly" ? "2 hours" : ""),
+        duration: (() => { const d = params.get("duration"); if (!d) return params.get("type") === "hourly" ? "2 hours" : ""; return /hour/.test(d) ? d : d + (d === "1" ? " hour" : " hours"); })(),
         pickup: params.get("pickup") || "",
         pickup_details: { 
           flat_no: "", 
@@ -226,8 +226,9 @@ export default function Booking() {
   // prices). Used by step 0 Continue (initiateBooking) and by the
   // Step 1 indicative fare (getQuote, item 22).
   const buildTripDetails = () => {
-    return data.segments.map((s: Segment) => ({
-      trip_type: data.type === "hourly" ? "Hourly" : data.type === "round-trip" ? "Round Trip" : "One Way",
+    return data.segments.map((s: Segment, legIndex: number) => ({
+      trip_type: data.type === "hourly" ? "Hourly" : data.type === "round-trip" && data.segments.length < 2 ? "Round Trip" : "One Way",
+ leg: data.type === "round-trip" ? (legIndex === 0 ? "outbound" : "return") : undefined,
       occasion: data.occasion || "Business",
       total_passengers: s.total_passengers || String(data.pax),
       total_luggage: s.total_luggage || String(data.bags),
@@ -254,6 +255,8 @@ export default function Booking() {
         return;
       }
       const isHourly = data.type === "hourly";
+ if (data.type === "round-trip" && data.segments.length < 2) { setError("Please add the return trip details."); return; }
+ if (data.type === "round-trip" && new Date(data.segments[1].date + "T" + data.segments[1].time) <= new Date(data.segments[0].date + "T" + data.segments[0].time)) { setError("Return date and time must be after the outbound trip."); return; }
       for (let i = 0; i < data.segments.length; i++) {
         const seg = data.segments[i];
         if (!seg.date || !seg.time || !seg.pickup || (!isHourly && !seg.dropoff)) {
@@ -1155,7 +1158,7 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
                       <AddressSearch
                         value={seg.pickup}
                         onChange={(addr, details) => updateSegmentLocation(seg.id, "pickup", addr, details)}
-                        placeholder="Enter pickup address"
+                        showCurrentLocation={index === 0} placeholder="Enter pickup address"
                         className={inputCls()}
                       />
                     </Field>
@@ -1280,6 +1283,9 @@ function Step1({ data, update, onOpenFlightInfo, indicativeFare, indicativeFareL
             <select className={inputCls()} value={data.type} onChange={(e) => {
               const v = e.target.value;
               update("type", v);
+ invalidateVehicleSelection();
+ if (v === "round-trip") update("segments", (prev: Segment[]) => prev.length >= 2 ? prev : [...prev, { ...prev[0], id: Date.now(), duration: "", pickup: prev[0].dropoff, pickup_details: prev[0].dropoff_details, dropoff: prev[0].pickup, dropoff_details: prev[0].pickup_details, comments: "" }]);
+ else if (data.type === "round-trip") update("segments", (prev: Segment[]) => prev.slice(0, 1));
               invalidateVehicleSelection();
               // Duration belongs to the trip type (round 2): an hourly
               // "2 hours" carried into a One Way / Round Trip is priced

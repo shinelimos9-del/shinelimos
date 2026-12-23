@@ -363,7 +363,7 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 
 			const quote = pricingEngine.calculateQuote({
 				vehicle: vehicle,
-				bookingType: segment.trip_type,
+				bookingType: processedTripData.length > 1 && String(segment.trip_type || "").toLowerCase().includes("round") ? "One Way" : segment.trip_type,
 				distanceMiles: distanceMiles,
 				durationMinutes: durationMinutes,
 				durationHours: durationHours,
@@ -372,7 +372,7 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 				pickupDate: segment.date,
 				flightInfo: segment.flight_details,
 				occasion: segment.occasion,
-				additionalStopsCount: (Array.isArray(segment.stops) ? segment.stops.length : 0) + (processedTripData.length > 1 ? processedTripData.length - 1 : 0),
+				additionalStopsCount: (segment.stops?.length || 0) + (processedTripData.some((s) => s.leg === "return") ? 0 : Math.max(0, processedTripData.length - 1)),
 			});
 
 			lastQuote = quote;

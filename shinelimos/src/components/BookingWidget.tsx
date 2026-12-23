@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { ArrowRight, MapPin, Calendar, Users, Car } from "lucide-react";
+import { ArrowRight, MapPin, Calendar, Users, Car, Clock } from "lucide-react";
 import { GoldButton } from "./ui";
 import TimePicker from "./TimePicker";
 import { FLEET } from "../data";
 import { useNavigate } from "react-router-dom";
 import AddressSearch from "./AddressSearch"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
 
-export default function BookingWidget({ compact = false }: { compact?: boolean }) {
+export default function BookingWidget({ compact = false, showVehicle = true }: { compact?: boolean; showVehicle?: boolean }) {
   const navigate = useNavigate();
   const [tab, setTab] = useState<"one-way" | "round-trip" | "hourly">("one-way");
   const [pickup, setPickup] = useState("");
@@ -17,7 +17,14 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
   const [time, setTime] = useState(defaultPickup.time);
   const [pax, setPax] = useState(2);
   const [vehicle, setVehicle] = useState(FLEET[0].slug);
-  const [error, setError] = useState<string | null>(null);
+  const [returnPickup, setReturnPickup] = useState<string | null>(null);
+ const [returnPickupDetails, setReturnPickupDetails] = useState<any>(null);
+ const [returnDropoff, setReturnDropoff] = useState<string | null>(null);
+ const [returnDropoffDetails, setReturnDropoffDetails] = useState<any>(null);
+ const [returnDate, setReturnDate] = useState("");
+ const [returnTime, setReturnTime] = useState("");
+ const [duration, setDuration] = useState("2");
+ const [error, setError] = useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,26 +34,14 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
     }
     setError(null);
     
-    const q = new URLSearchParams({
-      type: tab,
-      pickup: pickup,
-      pickup_zip: pickupDetails?.postal_code || "",
-      pickup_city: pickupDetails?.city || "",
-      pickup_state: pickupDetails?.state || "",
-      pickup_lat: pickupDetails?.lat || "",
-      pickup_lng: pickupDetails?.lng || "",
-      dropoff: dropoff,
-      dropoff_zip: dropoffDetails?.postal_code || "",
-      dropoff_city: dropoffDetails?.city || "",
-      dropoff_state: dropoffDetails?.state || "",
-      dropoff_lat: dropoffDetails?.lat || "",
-      dropoff_lng: dropoffDetails?.lng || "",
-      date,
-      time,
-      pax: String(pax),
-      vehicle,
-    });
-    navigate(`/booking?${q.toString()}`);
+    const isHourly = tab === "hourly";
+ const isRoundTrip = tab === "round-trip";
+ const effectiveReturnPickup = returnPickup ?? dropoff;
+ const effectiveReturnDropoff = returnDropoff ?? pickup;
+ if (isRoundTrip && (!effectiveReturnPickup || !effectiveReturnDropoff || !returnDate || !returnTime)) { setError("Please add the return pickup, drop-off, date and time."); return; }
+ if (isRoundTrip && new Date(returnDate + "T" + returnTime) <= new Date(date + "T" + time)) { setError("Return date and time must be after the outbound trip."); return; }
+ const q = new URLSearchParams({ type: tab, pickup, pickup_zip: pickupDetails?.postal_code || "", ...(isHourly ? {} : { dropoff, dropoff_zip: dropoffDetails?.postal_code || "" }), date, time, pax: String(pax), ...(showVehicle ? { vehicle } : {}), ...(isHourly ? { duration } : {}), ...(isRoundTrip ? { return_pickup: effectiveReturnPickup, return_pickup_zip: (returnPickupDetails ?? dropoffDetails)?.postal_code || "", return_dropoff: effectiveReturnDropoff, return_dropoff_zip: (returnDropoffDetails ?? pickupDetails)?.postal_code || "", return_date: returnDate, return_time: returnTime } : {}) });
+ navigate("/booking?" + q.toString());
   };
 
   return (
@@ -74,11 +69,11 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
               setPickup(addr);
               setPickupDetails(details);
             }}
-            placeholder="Enter pickup address"
+            showCurrentLocation placeholder="Enter pickup address"
             className="field"
           />
         </Field>
-        <Field icon={<MapPin />} label="Drop-off Location">
+        {tab !== "hourly" && (<Field icon={<MapPin />} label="Drop-off Location">
           <AddressSearch
             value={dropoff}
             onChange={(addr, details) => {
@@ -88,17 +83,24 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
             placeholder="Enter drop-off address"
             className="field"
           />
-        </Field>
+        </Field>)}
         <Field icon={<Calendar />} label="Date">
           <input type="date" min={todayInNewYork()} value={date} onChange={(e) => setDate(e.target.value)} required className="field" />
         </Field>
         <Field icon={<Calendar />} label="Time">
           <TimePicker value={time} onChange={(v) => setTime(v)} className="field" />
         </Field>
-        <Field icon={<Users />} label="Passengers">
+        {tab === "hourly" && (<Field icon={<Clock />} label="Duration (hours)"><select required value={duration} onChange={(e) => setDuration(e.target.value)} className="field">{[1,2,3,4,5,6,7,8,9,10,11,12].map((h) => (<option key={h} value={h}>{h} hour{h > 1 ? "s" : ""}</option>))}</select></Field>)}
+{tab === "round-trip" && (<>
+<Field icon={<MapPin />} label="Return Pickup Location"><AddressSearch value={returnPickup ?? dropoff} onChange={(v, d) => { setReturnPickup(v); setReturnPickupDetails(d); }} placeholder="Return pickup address" className="field" /></Field>
+<Field icon={<MapPin />} label="Return Drop-off Location"><AddressSearch value={returnDropoff ?? pickup} onChange={(v, d) => { setReturnDropoff(v); setReturnDropoffDetails(d); }} placeholder="Return drop-off address" className="field" /></Field>
+<Field icon={<Calendar />} label="Return Date"><input required type="date" min={date || todayInNewYork()} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className="field" /></Field>
+<Field icon={<Clock />} label="Return Time"><TimePicker required value={returnTime} onChange={setReturnTime} /></Field>
+</>)}
+<Field icon={<Users />} label="Passengers">
           <input type="number" min={1} max={56} value={pax} onChange={(e) => setPax(Number(e.target.value))} required className="field" />
         </Field>
-        <Field icon={<Car />} label="Vehicle">
+        {showVehicle && (<Field icon={<Car />} label="Vehicle">
           <select value={vehicle} onChange={(e) => setVehicle(e.target.value)} className="field">
             {FLEET.map((v) => (
               <option key={v.slug} value={v.slug} className="bg-black">
@@ -106,7 +108,7 @@ export default function BookingWidget({ compact = false }: { compact?: boolean }
               </option>
             ))}
           </select>
-        </Field>
+        </Field>)}
 
         <div className="md:col-span-2 flex justify-center pt-2">
           <GoldButton type="submit">

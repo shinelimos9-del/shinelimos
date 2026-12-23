@@ -48,7 +48,7 @@ export default function AppQuote() {
               chauffeur. Continue to booking with your trip prefilled.
             </p>
             <div className="mt-8">
-              <BookingWidget />
+              <BookingWidget showVehicle={false} />
             </div>
             <p className="mt-5 text-center text-sm text-white/55">
               Instant quote first. No payment is taken on this page.
