@@ -21,7 +21,7 @@ export default function AccountMenu() {
         <MoreVertical size={20} aria-hidden="true" />
       </button>
       {open && (
-        <div role="menu" className="glass-strong absolute right-0 z-[90] mt-3 w-56 rounded-2xl p-2 shadow-2xl">
+        <div role="menu" className="border border-white/15 bg-black/95 backdrop-blur absolute right-0 z-[90] mt-3 w-56 rounded-2xl p-2 shadow-2xl">
           {items.map(([label, href]) => (
             <Link key={label} role="menuitem" to={href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/10 hover:text-white">
               {label}
