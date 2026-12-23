@@ -32,7 +32,10 @@ export default function AddressSearch({ value, onChange, placeholder, className,
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    const useCurrentLocation = () => {
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const useCurrentLocation = () => {
  if (!navigator.geolocation) { setLocationError("Location is not available in this browser. Please type your pickup address."); return; }
  setLocating(true); setLocationError("");
  navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -42,10 +45,7 @@ export default function AddressSearch({ value, onChange, placeholder, className,
   onChange(address, { formatted_address: address, postal_code: postal, coordinates: { lat, lng }, lat, lng }); setLocating(false);
  }, () => { setLocating(false); setLocationError("Location permission denied. Please type your pickup address."); }, { enableHighAccuracy: true, timeout: 10000 });
 };
-return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const fetchSuggestions = async (searchText: string) => {
+const fetchSuggestions = async (searchText: string) => {
     if (searchText.length < 3) {
       setSuggestions([]);
       return;
