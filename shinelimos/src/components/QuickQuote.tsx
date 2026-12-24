@@ -303,7 +303,7 @@ export default function QuickQuote() {
                 <div>
                   <div className="w-full h-36 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-2">
                     <img
-                      src={displayVehicleImage(v.image, v.vehicle_name) ?? (v.image.startsWith("http") ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
+                      src={displayVehicleImage(v.vehicle_name, v.vehicle_class_name, v.image) ?? (v.image.startsWith("http") ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
                       alt={displayVehicleName(v.vehicle_name)}
                       className="w-full h-full object-contain"
                       loading="lazy"

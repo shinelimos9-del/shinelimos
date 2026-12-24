@@ -55,7 +55,7 @@ export default function FleetCarousel3D({ vehicles = [] }: FleetCarousel3DProps)
               >
                 <div className="absolute inset-0 bg-black/60" />
                 <img
-                  src={displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
+                  src={displayVehicleImage(v.vehicle_name, v.vehicle_class_name, v.image) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)}
                   alt={displayVehicleName(v.vehicle_name, v.vehicle_class_name)}
                   loading={i === 0 ? "eager" : "lazy"}
                   className="absolute inset-0 w-full h-full object-contain p-3"

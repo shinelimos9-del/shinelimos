@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Users, Briefcase, Check, ArrowRight, ArrowLeft, Loader2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples, isLuxurySuvVehicle } from "../utils/vehicleDisplay";
 import { GoldButton, GoldDivider } from "../components/ui";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
@@ -68,7 +68,7 @@ export default function FleetDetail() {
             name: displayVehicleName(v.vehicle_name, v.vehicle_class_name),
             category: displayVehicleClass(v.vehicle_class_name, v.vehicle_name), examples: vehicleExamples(v.vehicle_name, v.vehicle_class_name),
             blurb: v.discription,
-            image: displayVehicleImage(v.image, v.vehicle_name, v.vehicle_class_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`),
+            image: displayVehicleImage(v.vehicle_name, v.vehicle_class_name, v.image) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`),
             passengers: parseInt(v.passenger_capacity) || 3,
             luggage: parseInt(v.luggage_capacity) || 3,
           }));
@@ -95,8 +95,8 @@ export default function FleetDetail() {
             passengers: parseInt(dbVehicle.passenger_capacity) || 3,
             luggage: parseInt(dbVehicle.luggage_capacity) || 3,
             features: dbVehicle.features || [],
-            image: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ?? (dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`),
-            images: displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.image, dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) as string, "/images/executive-sedan-interior.jpg", "/images/executive-sedan-trunk.jpg"] : (dbVehicle.images && dbVehicle.images.length > 0)
+            image: displayVehicleImage(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.image) ?? (dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`),
+            images: isLuxurySuvVehicle(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name) ? [displayVehicleImage(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.image) as string] : displayVehicleImage(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.image) ? [displayVehicleImage(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.image) as string, "/images/executive-sedan-interior.jpg", "/images/executive-sedan-trunk.jpg"] : (dbVehicle.images && dbVehicle.images.length > 0)
               ? dbVehicle.images.map((img: string) => img.startsWith('http') ? img : `${ADMIN_BASE_URL}${img}`)
               : [dbVehicle.image.startsWith('http') ? dbVehicle.image : `${ADMIN_BASE_URL}${dbVehicle.image}`],
             blurb: dbVehicle.discription,
