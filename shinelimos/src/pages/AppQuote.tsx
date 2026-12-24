@@ -1,61 +1,471 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft, Phone } from "lucide-react";
-import BookingWidget from "../components/BookingWidget";
-import SEO from "../components/SEO";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowLeft, ArrowRight, ArrowUpDown, Briefcase, Calendar, Car, Check, ChevronRight,
+  Clock, CreditCard, Download, Eye, EyeOff, Heart, LifeBuoy, Loader2, LogIn, LogOut,
+  MapPin, Menu, Minus, MoreVertical, Phone, Plane, Plus, Route, ShieldCheck,
+  Sparkles, UserPlus, Users, X,
+} from "lucide-react";
+import AddressSearch, { type AddressMeta } from "../components/AddressSearch";
+import { useInstallPrompt } from "../components/InstallApp";
 import { COMPANY } from "../data";
+import { API_BASE_URL, getQuote } from "../utils/api";
+import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
+import { displayVehicleDescription, displayVehicleExamples, displayVehicleImage, displayVehicleName } from "../utils/vehicleDisplay";
+
+type TripType = "one-way" | "round-trip" | "hourly";
+type Sheet = "quote" | "location" | "results" | "auth" | null;
+type Loc = { address: string; zip: string; lat: number | null; lng: number | null };
+type Customer = { id?: number | string; name?: string; email?: string };
+type VehicleResult = {
+  id?: number | string; vehicle_id?: number | string; vehicle_name?: string; name?: string;
+  vehicle_class?: string; vehicle_class_name?: string; class?: string; description?: string; discription?: string; images?: string[]; image?: string; image_url?: string;
+  passenger_capacity?: number; passengers?: number; luggage_capacity?: number; luggage?: number;
+  estimated_price?: number; total_price?: number; price?: number;
+};
+
+const emptyLoc = (): Loc => ({ address: "", zip: "", lat: null, lng: null });
+const money = (n?: number) =>
+  typeof n === "number" && Number.isFinite(n)
+    ? n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n % 1 ? 2 : 0 })
+    : "—";
+const to24Hour = (t: string) => { const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec(t.trim()); if (!m) return t; let h = Number(m[1]); const ap = m[3]?.toUpperCase(); if (ap === "PM" && h < 12) h += 12; if (ap === "AM" && h === 12) h = 0; return `${String(h).padStart(2, "0")}:${m[2]}`; };
+const prettyDate = (date: string, time: string) => {
+  if (!date) return "Choose date & time";
+  const d = new Date(`${date}T${time || "12:00"}:00`);
+  return Number.isNaN(d.getTime()) ? `${date} ${time}` : d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+};
+
 export default function AppQuote() {
+  const navigate = useNavigate();
+  const install = useInstallPrompt();
+  const [defaultPickup] = useState(getDefaultPickup);
+  const [tripType, setTripType] = useState<TripType>("one-way");
+  const [pickup, setPickup] = useState<Loc>(emptyLoc);
+  const [dropoff, setDropoff] = useState<Loc>(emptyLoc);
+  const [editing, setEditing] = useState<"pickup" | "dropoff">("pickup");
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [drawer, setDrawer] = useState(false);
+  const [date, setDate] = useState(defaultPickup.date);
+  const [time, setTime] = useState(() => to24Hour(defaultPickup.time));
+  const [returnDate, setReturnDate] = useState(defaultPickup.date);
+  const [returnTime, setReturnTime] = useState("17:00");
+  const [duration, setDuration] = useState(3);
+  const [passengers, setPassengers] = useState(2);
+  const [flight, setFlight] = useState("");
+  const [showFlight, setShowFlight] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [vehicles, setVehicles] = useState<VehicleResult[]>([]);
+  const [quoteNote, setQuoteNote] = useState("");
+  const [customer, setCustomer] = useState<Customer | null>(null);
+  const [authMode, setAuthMode] = useState<"login" | "register">("register");
+  const [auth, setAuth] = useState({ first: "", last: "", email: "", password: "" });
+  const [authErrors, setAuthErrors] = useState<Record<string, string>>({});
+  const [authError, setAuthError] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    document.title = "Shine Limos App — Get a Quote";
+    fetch(`${API_BASE_URL}/customer/me`, { credentials: "include" })
+      .then(async (r) => (r.ok ? r.json() : null))
+      .then((d) => setCustomer(d?.customer || d?.user || null))
+      .catch(() => undefined);
+  }, []);
+
+  const needsDropoff = tripType !== "hourly";
+  const routeLabel = useMemo(() => {
+    if (!pickup.address) return "Where are you going?";
+    if (tripType === "hourly") return `${pickup.address} · ${duration} hours`;
+    return dropoff.address ? `${pickup.address} → ${dropoff.address}` : pickup.address;
+  }, [pickup.address, dropoff.address, tripType, duration]);
+
+  const setLoc = (which: "pickup" | "dropoff") => (address: string, meta?: AddressMeta) => {
+    const next: Loc = {
+      address,
+      zip: meta?.zip || address.match(/\b\d{5}(?:-\d{4})?\b/)?.[0] || "",
+      lat: typeof meta?.lat === "number" ? meta.lat : null,
+      lng: typeof meta?.lng === "number" ? meta.lng : null,
+    };
+    (which === "pickup" ? setPickup : setDropoff)(next);
+    setError("");
+  };
+
+  const openLocation = (which: "pickup" | "dropoff") => { setEditing(which); setSheet("location"); };
+  const swap = () => { setPickup(dropoff); setDropoff(pickup); };
+
+  const validateQuote = () => {
+    if (!pickup.address.trim()) return "Enter a pickup location (A).";
+    if (needsDropoff && !dropoff.address.trim()) return "Enter a destination (B).";
+    if (!date || !time) return "Choose a pickup date and time.";
+    if (isWithinLeadTime(date, time)) return LEAD_TIME_MESSAGE;
+    if (tripType === "round-trip" && (!returnDate || !returnTime || `${returnDate}T${returnTime}` <= `${date}T${time}`))
+      return "Choose a return date and time after pickup.";
+    if (tripType === "hourly" && duration < 1) return "Choose how many hours you need.";
+    return "";
+  };
+
+  // Same trip_details shape Booking.tsx sends to the existing quote endpoint:
+  // pricing stays entirely server-side / unchanged.
+  const segment = (from: Loc, to: Loc, d: string, t: string, withFlight = false) => ({
+    pickup: { address: from.address, zip: from.zip, lat: from.lat, lng: from.lng },
+    dropoff: { address: to.address, zip: to.zip, lat: to.lat, lng: to.lng },
+    pickup_date: d,
+    pickup_time: t,
+    passengers,
+    flight_info: withFlight && flight.trim()
+      ? { is_airport: true, arrival: true, departure: false, airline_flight_no: flight.trim().toUpperCase() }
+      : { is_airport: false, arrival: false, departure: false, airline_flight_no: "" },
+  });
+
+  const requestQuote = async (e?: FormEvent) => {
+    e?.preventDefault();
+    const problem = validateQuote();
+    if (problem) { setError(problem); setSheet("quote"); return; }
+    setError(""); setLoading(true);
+    const tripDetails: Record<string, unknown> = {
+      trip_type: tripType,
+      duration_hours: tripType === "hourly" ? duration : undefined,
+      segments: tripType === "round-trip"
+        ? [segment(pickup, dropoff, date, time, true), segment(dropoff, pickup, returnDate, returnTime)]
+        : [segment(pickup, needsDropoff ? dropoff : pickup, date, time, true)],
+    };
+    try {
+      const result = await getQuote(tripDetails);
+      const list: VehicleResult[] = result?.available_vehicles || result?.vehicles || [];
+      setVehicles(Array.isArray(list) ? list : []);
+      setQuoteNote(result?.distance_miles ? `${Number(result.distance_miles).toFixed(1)} miles · prices include the trip as entered` : "All-in prices for the trip as entered");
+      setSheet("results");
+      if (!list.length) setError("No vehicles came back for that trip. Check the locations or call us and we will quote it manually.");
+    } catch (err: any) {
+      setError(err?.response?.data?.error || err?.response?.data?.message || "We could not price that trip just now. Please check the locations and try again.");
+      setSheet("quote");
+    } finally { setLoading(false); }
+  };
+
+  const continueToBooking = (vehicle?: VehicleResult) => {
+    const p = new URLSearchParams();
+    p.set("type", tripType);
+    p.set("pickup", pickup.address);
+    if (pickup.zip) p.set("pickup_zip", pickup.zip);
+    if (needsDropoff) { p.set("dropoff", dropoff.address); if (dropoff.zip) p.set("dropoff_zip", dropoff.zip); }
+    p.set("date", date); p.set("time", time); p.set("pax", String(passengers));
+    if (tripType === "hourly") p.set("duration", String(duration));
+    if (tripType === "round-trip") { p.set("return_date", returnDate); p.set("return_time", returnTime); }
+    if (flight.trim()) p.set("flight", flight.trim().toUpperCase());
+    const vid = vehicle?.vehicle_id ?? vehicle?.id;
+    if (vid != null) p.set("vehicle", String(vid));
+    navigate(`/booking?${p.toString()}`);
+  };
+
+  const openAuth = (mode: "login" | "register") => { setAuthMode(mode); setDrawer(false); setAuthError(""); setSheet("auth"); };
+
+  const submitAuth = async (e: FormEvent) => {
+    e.preventDefault();
+    const errs: Record<string, string> = {};
+    if (authMode === "register") {
+      if (!auth.first.trim()) errs.first = "First name is required.";
+      if (!auth.last.trim()) errs.last = "Last name is required.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(auth.email.trim())) errs.email = "Enter a valid email address.";
+    if (auth.password.length < 8) errs.password = "Password must be at least 8 characters.";
+    setAuthErrors(errs); setAuthError("");
+    if (Object.keys(errs).length) return;
+    setAuthLoading(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/customer/${authMode === "register" ? "register" : "login"}`, {
+        method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(authMode === "register"
+          ? { name: `${auth.first.trim()} ${auth.last.trim()}`, email: auth.email.trim().toLowerCase(), password: auth.password }
+          : { email: auth.email.trim().toLowerCase(), password: auth.password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || data?.message || "Could not complete that. Please try again.");
+      setCustomer(data?.customer || data?.user || { name: `${auth.first} ${auth.last}`.trim(), email: auth.email });
+      setSheet(null);
+      setNotice(authMode === "register" ? "Account created — welcome to Shine Limos." : "Signed in — welcome back.");
+    } catch (err: any) { setAuthError(err?.message || "Could not complete that. Please try again."); }
+    finally { setAuthLoading(false); }
+  };
+
+  const signOut = async () => {
+    await fetch(`${API_BASE_URL}/customer/logout`, { method: "POST", credentials: "include" }).catch(() => undefined);
+    setCustomer(null); setDrawer(false); setNotice("Signed out.");
+  };
+
+  const drawerItems = [
+    { label: "My Rides", icon: Route, to: "/accounts?section=rides" },
+    { label: "Favorites", icon: Heart, to: "/accounts?section=favorites" },
+    { label: "Payments", icon: CreditCard, to: "/accounts?section=payments" },
+    { label: "Support", icon: LifeBuoy, to: "/accounts?section=support" },
+  ];
+  const inputCls = "w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3.5 text-[16px] text-neutral-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100";
+  const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-neutral-500";
+
   return (
-    <main className="min-h-screen bg-black text-white">
-      <SEO
-        title="Shine App - Reserve Your Luxury Ride | Shine Limos"
-        description="Hello, let's reserve your luxury ride. Get an instant quote with the Shine web app: A pickup, B destination, or hourly chauffeur service."
-       
-      />
-      <section className="relative overflow-hidden">
-        <img
-          src="/images/pexels-photo-5288741.webp"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black" />
-        <div className="relative mx-auto flex min-h-screen w-full max-w-3xl flex-col px-5 py-6 sm:px-8">
-          <header className="flex items-center justify-between">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Shine Limos
-            </Link>
-            <a
-              href={"tel:" + COMPANY.phoneRaw}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold hover:border-amber-300/70"
-            >
-              <Phone className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              {COMPANY.phone}
-            </a>
-          </header>
-          <div className="flex flex-1 flex-col justify-center py-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-300">
-              Shine App
-            </p>
-            <h1 className="mt-4 font-serif-lux text-5xl leading-[1.05] sm:text-6xl">
-              Hello,
-              <br />
-              Let&apos;s Reserve Your Luxury Ride
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/75">
-              A pickup, B destination - or choose hourly and keep your
-              chauffeur. Continue to booking with your trip prefilled.
-            </p>
-            <div className="mt-8">
-              <BookingWidget showVehicle={false} />
-            </div>
-            <p className="mt-5 text-center text-sm text-white/55">
-              Instant quote first. No payment is taken on this page.
-            </p>
+    <div className="min-h-dvh bg-neutral-950 text-neutral-900 sm:py-6">
+      <div className="relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-[#f7f5f0] shadow-2xl sm:min-h-[calc(100dvh-3rem)] sm:rounded-[2rem]">
+        <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] text-white">
+          <button aria-label="Open menu" onClick={() => setDrawer(true)} className="grid h-11 w-11 place-items-center rounded-full bg-black/35 backdrop-blur"><Menu className="h-6 w-6" /></button>
+          <div className="text-center drop-shadow">
+            <p className="font-serif text-xl font-bold tracking-wide">SHINE <span className="text-amber-400">LIMOS</span></p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/85">New York · Chauffeur</p>
           </div>
-        </div>
-      </section>
-    </main>
+          <button aria-label="More options" onClick={() => setDrawer(true)} className="grid h-11 w-11 place-items-center rounded-full bg-black/35 backdrop-blur"><MoreVertical className="h-6 w-6" /></button>
+        </header>
+
+        <section className="relative min-h-[46dvh] shrink-0">
+          <img src="/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp" alt="Black Mercedes-Benz chauffeur car in New York" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-[#f7f5f0]" />
+          <div className="relative px-5 pb-16 pt-28 text-white">
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold backdrop-blur"><Sparkles className="h-3.5 w-3.5 text-amber-400" /> Quote first — no account needed</p>
+            <h1 className="font-serif text-4xl font-bold leading-[1.05] drop-shadow">Where to,<br />in style?</h1>
+            <p className="mt-2 max-w-[19rem] text-sm text-white/90 drop-shadow">Airport, city and hourly chauffeur rides with an all-in price before you book.</p>
+          </div>
+        </section>
+
+        <main className="relative z-10 -mt-12 flex-1 px-4 pb-8">
+          {notice && <button onClick={() => setNotice("")} className="mb-3 flex w-full items-center gap-2 rounded-2xl bg-emerald-700 px-4 py-3 text-left text-sm font-medium text-white"><Check className="h-5 w-5 shrink-0" />{notice}</button>}
+          <div className="rounded-[1.75rem] bg-white p-4 shadow-xl shadow-neutral-900/10 ring-1 ring-black/5">
+            <div className="mb-4 grid grid-cols-3 rounded-full bg-neutral-100 p-1" role="tablist" aria-label="Trip type">
+              {(["one-way", "round-trip", "hourly"] as TripType[]).map((t) => (
+                <button key={t} role="tab" aria-selected={tripType === t} onClick={() => { setTripType(t); setError(""); }}
+                  className={`rounded-full py-2.5 text-[13px] font-semibold capitalize transition ${tripType === t ? "bg-neutral-900 text-white shadow" : "text-neutral-600"}`}>
+                  {t.replace("-", " ")}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative space-y-2.5">
+              <button onClick={() => openLocation("pickup")} className="flex w-full items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-left ring-1 ring-neutral-200 active:bg-amber-50">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-neutral-900 text-sm font-bold text-white">A</span>
+                <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Pickup</span>
+                <span className={`block truncate text-[15px] font-medium ${pickup.address ? "text-neutral-900" : "text-neutral-400"}`}>{pickup.address || "Pickup location"}</span></span>
+                <ChevronRight className="h-5 w-5 shrink-0 text-neutral-400" />
+              </button>
+              {needsDropoff && (
+                <>
+                  <button aria-label="Swap pickup and destination" onClick={swap} className="absolute right-4 top-[3.4rem] z-10 grid h-9 w-9 place-items-center rounded-full bg-white shadow ring-1 ring-neutral-200"><ArrowUpDown className="h-4 w-4" /></button>
+                  <button onClick={() => openLocation("dropoff")} className="flex w-full items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-left ring-1 ring-neutral-200 active:bg-amber-50">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-500 text-sm font-bold text-white">B</span>
+                    <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Destination</span>
+                    <span className={`block truncate text-[15px] font-medium ${dropoff.address ? "text-neutral-900" : "text-neutral-400"}`}>{dropoff.address || "Where are you going?"}</span></span>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-neutral-400" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <button onClick={() => setSheet("quote")} className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-left ring-1 ring-neutral-200">
+              <Calendar className="h-5 w-5 text-amber-600" />
+              <span className="flex-1 text-[15px] font-medium">{prettyDate(date, time)}{tripType === "hourly" ? ` · ${duration} hrs` : ""}</span>
+              <span className="inline-flex items-center gap-1 text-sm text-neutral-600"><Users className="h-4 w-4" />{passengers}</span>
+            </button>
+            {error && sheet === null && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
+            <button onClick={() => pickup.address && (!needsDropoff || dropoff.address) ? requestQuote() : setSheet("quote")} disabled={loading}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-amber-500 py-4 text-base font-bold text-neutral-950 shadow-lg shadow-amber-500/25 disabled:opacity-60">
+              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Car className="h-5 w-5" />} Get my quote <ArrowRight className="h-5 w-5" />
+            </button>
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-neutral-500"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Flight tracking · Meet &amp; greet · Free cancellation window</p>
+          </div>
+
+          <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
+            {[["JFK", "Airport"], ["EWR", "Airport"], ["Hourly", "As directed"]].map(([a, b]) => (
+              <button key={a} onClick={() => setSheet("quote")} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
+                <Plane className="mx-auto mb-1 h-5 w-5 text-amber-600" /><span className="block text-sm font-bold">{a}</span><span className="text-xs text-neutral-500">{b}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 truncate text-center text-xs text-neutral-500">{routeLabel}</p>
+        </main>
+
+        {drawer && (
+          <div className="fixed inset-0 z-50 mx-auto w-full max-w-[430px]">
+            <button aria-label="Close menu" onClick={() => setDrawer(false)} className="absolute inset-0 bg-black/55" />
+            <aside className="absolute inset-y-0 left-0 flex w-[82%] max-w-[330px] flex-col bg-neutral-950 text-white shadow-2xl">
+              <div className="flex items-start justify-between px-5 pb-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+                <div>
+                  <p className="font-serif text-2xl font-bold">SHINE <span className="text-amber-400">LIMOS</span></p>
+                  <p className="mt-1 text-sm text-white/65">{customer ? `Hello, ${customer.name || customer.email}` : "Your chauffeur, on demand"}</p>
+                </div>
+                <button aria-label="Close" onClick={() => setDrawer(false)} className="grid h-10 w-10 place-items-center rounded-full bg-white/10"><X className="h-5 w-5" /></button>
+              </div>
+              <nav className="flex-1 space-y-1 overflow-y-auto px-3">
+                {customer ? (
+                  <Link to="/accounts" className="flex items-center gap-3 rounded-2xl px-3 py-3.5 font-semibold hover:bg-white/10"><span className="grid h-10 w-10 place-items-center rounded-full bg-amber-500 font-bold text-neutral-950">{(customer.name || customer.email || "S").charAt(0).toUpperCase()}</span><span className="flex-1">My Account</span><ChevronRight className="h-5 w-5 text-white/50" /></Link>
+                ) : (
+                  <>
+                    <button onClick={() => openAuth("login")} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3.5 text-left font-semibold hover:bg-white/10"><LogIn className="h-6 w-6 text-amber-400" /><span className="flex-1">Sign In</span><ChevronRight className="h-5 w-5 text-white/50" /></button>
+                    <button onClick={() => openAuth("register")} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3.5 text-left font-semibold hover:bg-white/10"><UserPlus className="h-6 w-6 text-amber-400" /><span className="flex-1">Register</span><ChevronRight className="h-5 w-5 text-white/50" /></button>
+                  </>
+                )}
+                <div className="my-3 border-t border-white/10" />
+                {drawerItems.map(({ label, icon: Icon, to }) => (
+                  <Link key={label} to={to} className="flex items-center gap-3 rounded-2xl px-3 py-3.5 font-medium hover:bg-white/10"><Icon className="h-6 w-6 text-amber-400" /><span className="flex-1">{label}</span><ChevronRight className="h-5 w-5 text-white/50" /></Link>
+                ))}
+                {!install.installed && (
+                  <button onClick={() => { setDrawer(false); install.install(install.isIOS ? 'ios' : 'android'); }} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3.5 text-left font-medium hover:bg-white/10"><Download className="h-6 w-6 text-amber-400" /><span className="flex-1">Install App</span><ChevronRight className="h-5 w-5 text-white/50" /></button>
+                )}
+                <a href={`tel:${COMPANY.phoneRaw}`} className="flex items-center gap-3 rounded-2xl px-3 py-3.5 font-medium hover:bg-white/10"><Phone className="h-6 w-6 text-amber-400" /><span className="flex-1">Call {COMPANY.phone}</span></a>
+              </nav>
+              <div className="px-5 py-5">
+                {customer && <button onClick={signOut} className="mb-4 flex items-center gap-2 text-sm font-semibold text-white/80"><LogOut className="h-5 w-5" /> Sign out</button>}
+                <p className="text-xs leading-relaxed text-white/45">Quote first, book when ready. Rides, favorites and payments live in your Shine account.</p>
+              </div>
+            </aside>
+          </div>
+        )}
+
+        {sheet && (
+          <div className="fixed inset-0 z-40 mx-auto w-full max-w-[430px]">
+            <button aria-label="Close sheet" onClick={() => setSheet(null)} className="absolute inset-0 bg-black/50" />
+            <section className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto rounded-t-[2rem] bg-white px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl">
+              <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-neutral-200" />
+
+              {sheet === "location" && (
+                <div>
+                  <div className="mb-4 flex items-center gap-3">
+                    <button aria-label="Back" onClick={() => setSheet("quote")} className="grid h-10 w-10 place-items-center rounded-full bg-neutral-100"><ArrowLeft className="h-5 w-5" /></button>
+                    <div><h2 className="text-xl font-bold">{editing === "pickup" ? "Pickup location" : "Destination"}</h2><p className="text-sm text-neutral-500">Search an address, airport or place</p></div>
+                  </div>
+                  <div onInput={(e) => setLoc(editing)((e.target as HTMLInputElement).value)}><AddressSearch showCurrentLocation value={(editing === "pickup" ? pickup : dropoff).address}
+                    onChange={setLoc(editing)} placeholder={editing === "pickup" ? "Pickup address or airport" : "Destination address or airport"} /></div>
+                  <p className="mt-3 flex items-center gap-2 text-sm text-neutral-500"><MapPin className="h-4 w-4 text-amber-600" /> Tap “Current location” in search to use where you are now.</p>
+                  <button onClick={() => setSheet("quote")} disabled={!(editing === "pickup" ? pickup : dropoff).address.trim()}
+                    className="mt-5 w-full rounded-full bg-neutral-900 py-4 font-bold text-white disabled:opacity-40">Confirm {editing === "pickup" ? "pickup" : "destination"}</button>
+                </div>
+              )}
+
+              {sheet === "quote" && (
+                <form onSubmit={requestQuote}>
+                  <h2 className="text-2xl font-bold">Get your quote</h2>
+                  <p className="mb-4 text-sm text-neutral-500">A to B, priced before you book.</p>
+                  <div className="mb-4 grid grid-cols-3 rounded-full bg-neutral-100 p-1">
+                    {(["one-way", "round-trip", "hourly"] as TripType[]).map((t) => (
+                      <button type="button" key={t} onClick={() => setTripType(t)} className={`rounded-full py-2.5 text-[13px] font-semibold capitalize ${tripType === t ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>{t.replace("-", " ")}</button>
+                    ))}
+                  </div>
+                  <div className="space-y-3">
+                    <div onInput={(e) => setLoc("pickup")((e.target as HTMLInputElement).value)}><span className={labelCls}>A · Pickup</span><AddressSearch showCurrentLocation value={pickup.address} onChange={setLoc("pickup")} placeholder="Pickup address or airport" /></div>
+                    {needsDropoff && <div onInput={(e) => setLoc("dropoff")((e.target as HTMLInputElement).value)}><span className={labelCls}>B · Destination</span><AddressSearch showCurrentLocation value={dropoff.address} onChange={setLoc("dropoff")} placeholder="Destination address or airport" /></div>}
+                    {tripType === "hourly" && (
+                      <div className="flex items-center justify-between rounded-2xl bg-neutral-50 px-4 py-3 ring-1 ring-neutral-200">
+                        <span className="flex items-center gap-2 font-medium"><Clock className="h-5 w-5 text-amber-600" /> Duration</span>
+                        <span className="flex items-center gap-3">
+                          <button type="button" aria-label="Fewer hours" onClick={() => setDuration(Math.max(1, duration - 1))} className="grid h-9 w-9 place-items-center rounded-full bg-white ring-1 ring-neutral-200"><Minus className="h-4 w-4" /></button>
+                          <strong className="min-w-16 text-center">{duration} {duration === 1 ? "hour" : "hours"}</strong>
+                          <button type="button" aria-label="More hours" onClick={() => setDuration(Math.min(24, duration + 1))} className="grid h-9 w-9 place-items-center rounded-full bg-white ring-1 ring-neutral-200"><Plus className="h-4 w-4" /></button>
+                        </span>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 gap-3">
+                      <label><span className={labelCls}>Pickup date</span><input type="date" min={todayInNewYork()} value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} /></label>
+                      <label><span className={labelCls}>Pickup time</span><input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={inputCls} /></label>
+                    </div>
+                    {tripType === "round-trip" && (
+                      <div className="grid grid-cols-2 gap-3">
+                        <label><span className={labelCls}>Return date</span><input type="date" min={date || todayInNewYork()} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className={inputCls} /></label>
+                        <label><span className={labelCls}>Return time</span><input type="time" value={returnTime} onChange={(e) => setReturnTime(e.target.value)} className={inputCls} /></label>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between rounded-2xl bg-neutral-50 px-4 py-3 ring-1 ring-neutral-200">
+                      <span className="flex items-center gap-2 font-medium"><Users className="h-5 w-5 text-amber-600" /> Passengers</span>
+                      <span className="flex items-center gap-3">
+                        <button type="button" aria-label="Fewer passengers" onClick={() => setPassengers(Math.max(1, passengers - 1))} className="grid h-9 w-9 place-items-center rounded-full bg-white ring-1 ring-neutral-200"><Minus className="h-4 w-4" /></button>
+                        <strong className="min-w-8 text-center">{passengers}</strong>
+                        <button type="button" aria-label="More passengers" onClick={() => setPassengers(Math.min(55, passengers + 1))} className="grid h-9 w-9 place-items-center rounded-full bg-white ring-1 ring-neutral-200"><Plus className="h-4 w-4" /></button>
+                      </span>
+                    </div>
+                    {!showFlight ? (
+                      <button type="button" onClick={() => setShowFlight(true)} className="flex items-center gap-2 py-1 text-sm font-semibold text-amber-700"><Plane className="h-4 w-4" /> Add flight number <span className="font-normal text-neutral-500">(optional)</span></button>
+                    ) : (
+                      <label><span className={labelCls}>Flight number · optional</span><input value={flight} onChange={(e) => setFlight(e.target.value.toUpperCase())} placeholder="e.g. DL1234" autoCapitalize="characters" className={inputCls} /></label>
+                    )}
+                  </div>
+                  {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
+                  <button disabled={loading} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-amber-500 py-4 font-bold text-neutral-950 disabled:opacity-60">
+                    {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : null} See vehicles &amp; prices
+                  </button>
+                </form>
+              )}
+
+              {sheet === "results" && (
+                <div>
+                  <div className="mb-1 flex items-center gap-3">
+                    <button aria-label="Back to quote" onClick={() => setSheet("quote")} className="grid h-10 w-10 place-items-center rounded-full bg-neutral-100"><ArrowLeft className="h-5 w-5" /></button>
+                    <div><h2 className="text-2xl font-bold">Choose your vehicle</h2><p className="text-sm text-neutral-500">{prettyDate(date, time)} · {passengers} passengers</p></div>
+                  </div>
+                  <p className="mb-4 truncate rounded-xl bg-neutral-50 px-3 py-2 text-sm text-neutral-600 ring-1 ring-neutral-200">{routeLabel}{quoteNote ? ` · ${quoteNote}` : ""}</p>
+                  {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
+                  <div className="space-y-3">
+                    {vehicles.map((v, i) => {
+                      const rawName = v.vehicle_name || v.name || "Vehicle";
+                      const name = displayVehicleName(rawName, v.vehicle_class_name || v.vehicle_class || v.class);
+                      const examples = displayVehicleExamples(rawName, v.vehicle_class_name || v.vehicle_class || v.class);
+                      const price = v.estimated_price ?? v.total_price ?? v.price;
+                      const pax = v.passenger_capacity ?? v.passengers;
+                      const bags = v.luggage_capacity ?? v.luggage;
+                      const img = displayVehicleImage(rawName, v.vehicle_class_name || v.vehicle_class || v.class, v.image_url || v.image);
+                      return (
+                        <article key={String(v.vehicle_id ?? v.id ?? i)} className="overflow-hidden rounded-3xl bg-white ring-1 ring-neutral-200">
+                          {img && <img src={img} alt={name} className="h-36 w-full object-cover" loading="lazy" />}
+                          <div className="p-4">
+                            <div className="flex items-start justify-between gap-3">
+                              <div><h3 className="text-lg font-bold">{name}</h3>{examples && <p className="text-sm text-neutral-500">{examples}</p>}</div>
+                              <div className="text-right"><p className="text-xl font-extrabold">{money(price)}</p><p className="text-xs text-neutral-500">all-in</p></div>
+                            </div>
+                            <p className="mt-2 text-sm leading-relaxed text-neutral-600">{displayVehicleDescription(rawName, v.vehicle_class_name || v.vehicle_class || v.class, v.description || v.discription)}</p>
+                            <div className="mt-3 flex flex-wrap gap-2 text-sm font-medium text-neutral-700">
+                              {pax != null && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5"><Users className="h-4 w-4" /> {pax} passengers</span>}
+                              {bags != null && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5"><Briefcase className="h-4 w-4" /> {bags} bags</span>}
+                            </div>
+                            <button onClick={() => continueToBooking(v)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 py-3.5 font-bold text-white">Book {name} <ArrowRight className="h-5 w-5" /></button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                  {!vehicles.length && <button onClick={() => continueToBooking()} className="w-full rounded-full bg-neutral-900 py-4 font-bold text-white">Continue to booking</button>}
+                </div>
+              )}
+
+              {sheet === "auth" && (
+                <form onSubmit={submitAuth} noValidate>
+                  <h2 className="text-2xl font-bold">{authMode === "register" ? "Create your account" : "Welcome back"}</h2>
+                  <p className="mb-5 text-sm text-neutral-500">{authMode === "register" ? "Simple signup for rides, favorites and payments." : "Sign in to your Shine Limos account."}</p>
+                  <div className="mb-5 grid grid-cols-2 rounded-full bg-neutral-100 p-1">
+                    <button type="button" onClick={() => setAuthMode("login")} className={`rounded-full py-2.5 text-sm font-semibold ${authMode === "login" ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>Sign In</button>
+                    <button type="button" onClick={() => setAuthMode("register")} className={`rounded-full py-2.5 text-sm font-semibold ${authMode === "register" ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>Register</button>
+                  </div>
+                  <div className="space-y-3">
+                    {authMode === "register" && (
+                      <div className="grid grid-cols-2 gap-3">
+                        <label><span className={labelCls}>First name</span><input autoComplete="given-name" value={auth.first} onChange={(e) => setAuth({ ...auth, first: e.target.value })} className={inputCls} placeholder="First" />{authErrors.first && <span className="mt-1 block text-sm text-red-600">{authErrors.first}</span>}</label>
+                        <label><span className={labelCls}>Last name</span><input autoComplete="family-name" value={auth.last} onChange={(e) => setAuth({ ...auth, last: e.target.value })} className={inputCls} placeholder="Last" />{authErrors.last && <span className="mt-1 block text-sm text-red-600">{authErrors.last}</span>}</label>
+                      </div>
+                    )}
+                    <label className="block"><span className={labelCls}>Email</span><input type="email" autoComplete="email" value={auth.email} onChange={(e) => setAuth({ ...auth, email: e.target.value })} className={inputCls} placeholder="you@example.com" />{authErrors.email && <span className="mt-1 block text-sm text-red-600">{authErrors.email}</span>}</label>
+                    <label className="block"><span className={labelCls}>Password</span>
+                      <span className="relative block">
+                        <input type={showPassword ? "text" : "password"} autoComplete={authMode === "register" ? "new-password" : "current-password"} value={auth.password} onChange={(e) => setAuth({ ...auth, password: e.target.value })} className={`${inputCls} pr-12`} placeholder="At least 8 characters" />
+                        <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500">{showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}</button>
+                      </span>
+                      {authErrors.password && <span className="mt-1 block text-sm text-red-600">{authErrors.password}</span>}
+                    </label>
+                  </div>
+                  {authError && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{authError}</p>}
+                  <button disabled={authLoading} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-amber-500 py-4 font-bold text-neutral-950 disabled:opacity-60">
+                    {authLoading && <Loader2 className="h-5 w-5 animate-spin" />}{authMode === "register" ? "Create account" : "Sign in"}
+                  </button>
+                  <Link to="/accounts" className="mt-4 block text-center text-sm font-semibold text-amber-700">Open full account portal</Link>
+                </form>
+              )}
+            </section>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

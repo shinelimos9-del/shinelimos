@@ -30,7 +30,7 @@ if (typeof window !== "undefined") {
     notify();
   });
 }
-function useInstall() {
+export function useInstallPrompt() {
   const [, setTick] = useState(0);
   const [help, setHelp] = useState<"ios" | "android" | "desktop" | null>(null);
   useEffect(() => {
@@ -129,7 +129,7 @@ export function DownloadAppSection({
 }: {
   variant?: "home" | "footer";
 }) {
-  const { installed } = useInstall();
+  const { installed } = useInstallPrompt();
   if (variant === "footer") {
     return (
       <div className="mt-8 border-t border-white/10 pt-6">
@@ -217,7 +217,7 @@ export function DownloadAppSection({
   );
 }
 export function InstallPromptBanner() {
-  const { canInstall, help, install, installed, isIOS } = useInstall();
+  const { canInstall, help, install, installed, isIOS } = useInstallPrompt();
   const [dismissed, setDismissed] = useState(true);
   useEffect(() => {
     const until = Number(

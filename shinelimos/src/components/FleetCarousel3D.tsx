@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Users, Briefcase } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ADMIN_BASE_URL } from "../utils/api"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { ADMIN_BASE_URL } from "../utils/api"; import { displayVehicleClass, displayVehicleImage, displayVehicleName, vehicleExamples, displayVehicleDescription } from "../utils/vehicleDisplay";
 
 interface FleetCarousel3DProps {
   vehicles?: any[];
@@ -75,7 +75,7 @@ export default function FleetCarousel3D({ vehicles = [] }: FleetCarousel3DProps)
       <div className="mt-6 max-w-2xl mx-auto text-center" key={active}>
         <div className="fade-up">
           <h3 className="font-serif-lux text-3xl md:text-4xl text-white">{displayVehicleName(item.vehicle_name, item.vehicle_class_name)}</h3>{vehicleExamples(item.vehicle_name, item.vehicle_class_name) && <p className="text-sm text-gold/90 mt-1">{vehicleExamples(item.vehicle_name, item.vehicle_class_name)}</p>}
-          <p className="text-white/65 mt-2 line-clamp-2">{item.discription || "Experience the pinnacle of luxury transit."}</p>
+          <p className="text-white/65 mt-2 line-clamp-2">{displayVehicleDescription(item.vehicle_name, item.vehicle_class_name, item.discription) || "Experience the pinnacle of luxury transit."}</p>
           <div className="flex items-center justify-center gap-6 mt-4 text-sm text-white/70">
             <span className="flex items-center gap-2"><Users className="h-4 w-4" /> {item.passenger_capacity} pax</span>
             <span className="flex items-center gap-2"><Briefcase className="h-4 w-4" /> {item.luggage_capacity} bags</span>

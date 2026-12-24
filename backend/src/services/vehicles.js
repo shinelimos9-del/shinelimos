@@ -1,4 +1,6 @@
 const Vehicle = require("../models/vehiclesModels");
+const { syncVehicleDefaults } = require("./vehicleDefaults");
+
 
 // Create and save a new vehicle
 exports.addNewVehicle = async (vehicleData) => {
@@ -41,7 +43,7 @@ exports.deleteVehicle = async (_id) => {
 // Get all vehicles
 exports.getAllVehicles = async () => {
 	try {
-		const vehicles = await Vehicle.find({});
+		const vehicles = await syncVehicleDefaults(await Vehicle.find({}));
 		return { success: true, vehicles };
 	} catch (error) {
 		console.log("getAllVehicles error:", error);
@@ -56,7 +58,7 @@ exports.getVehiclesByCapacity = async (capacity) => {
 		// or find with a numeric comparison if possible. 
 		// Most efficient is to find all and filter if the dataset is small, 
 		// or use $expr for numeric comparison.
-		const vehicles = await Vehicle.find({});
+		const vehicles = await syncVehicleDefaults(await Vehicle.find({}));
 		const filtered = vehicles.filter(v => parseInt(v.passenger_capacity) >= parseInt(capacity));
 		
 		const result = filtered.map(v => ({

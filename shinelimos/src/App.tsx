@@ -56,7 +56,7 @@ const PageLoader = () => (
 
 function AppContent() {
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith("/admin") || location.pathname.startsWith("/driver") || location.pathname === "/forgot-password" || location.pathname === "/verify-otp" || location.pathname === "/reset-password";
+  const isAdminRoute = location.pathname === "/app" || location.pathname.startsWith("/admin") || location.pathname.startsWith("/driver") || location.pathname === "/forgot-password" || location.pathname === "/verify-otp" || location.pathname === "/reset-password";
 
   return (
     <>
