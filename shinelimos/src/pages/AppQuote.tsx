@@ -9,7 +9,7 @@ import {
 import AddressSearch, { type AddressMeta } from "../components/AddressSearch";
 import { useInstallPrompt } from "../components/InstallApp";
 import { COMPANY } from "../data";
-import { API_BASE_URL, getQuote } from "../utils/api";
+import { API_BASE_URL, getQuote, initiateBooking, finalizeBooking, requestPayment } from "../utils/api";
 import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
 import { displayVehicleDescription, displayVehicleExamples, displayVehicleImage, displayVehicleName } from "../utils/vehicleDisplay";
 
@@ -138,7 +138,7 @@ export default function AppQuote() {
     const problem = validateQuote();
     if (problem) { setError(problem); setSheet("quote"); return; }
     setError(""); setLoading(true);
-    const tripDetails = tripType === 'round-trip' ? [segment(pickup, dropoff, date, time, 'outbound', true), segment(dropoff, pickup, returnDate, returnTime, 'return')] : [segment(pickup, needsDropoff ? dropoff : pickup, date, time, 'outbound', true)];
+    const tripDetails = buildTripDetails();
     try {
       const result = await getQuote(tripDetails);
       const list: VehicleResult[] = result?.available_vehicles || result?.vehicles || [];
@@ -172,6 +172,7 @@ export default function AppQuote() {
   useEffect(() => { const q = new URLSearchParams(window.location.search || window.location.hash.split("?")[1] || ""); if (q.get("payment") === "success") { setConfirmId(q.get("booking_id") || ""); setSheet("confirm"); } }, []);
   useEffect(() => { if (customer) setCo((c) => ({ ...c, email: c.email || customer.email || "", first: c.first || (customer.name || "").split(" ")[0] || "", last: c.last || (customer.name || "").split(" ").slice(1).join(" ") })); }, [customer]);
 
+    const buildTripDetails = () => tripType === 'round-trip' ? [segment(pickup, dropoff, date, time, 'outbound', true), segment(dropoff, pickup, returnDate, returnTime, 'return')] : [segment(pickup, needsDropoff ? dropoff : pickup, date, time, 'outbound', true)];
   const payCheckout = async () => {
     if (!selected) return;
     if (!customer && !guest) { setCoError("Register, sign in, or continue as guest to book."); return; }
@@ -213,7 +214,7 @@ export default function AppQuote() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || data?.message || "Could not complete that. Please try again.");
       setCustomer(data?.customer || data?.user || { name: `${auth.first} ${auth.last}`.trim(), email: auth.email });
-      setSheet(null);
+      setSheet(authReturn ? "checkout" : null); setAuthReturn(false);
       setNotice(authMode === "register" ? "Account created — welcome to Shine Limos." : "Signed in — welcome back.");
     } catch (err: any) { setAuthError(err?.message || "Could not complete that. Please try again."); }
     finally { setAuthLoading(false); }
@@ -306,7 +307,7 @@ export default function AppQuote() {
             ["DCA", "Reagan Airport", { address: "Ronald Reagan Washington National Airport (DCA), Arlington, VA", zip: "22202", lat: 38.8512, lng: -77.0402 }],
             ["Hourly", "As directed", null],
           ] as [string, string, Loc | null][]).map(([a, b, loc]) => (
-              <button key={a} onClick={() => { if (loc) setPickup(loc); else setTrip("hourly"); setSheet("quote"); }} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
+              <button key={a} onClick={() => { if (loc) setPickup(loc); else setTripType("hourly"); setSheet("quote"); }} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
                 <Plane className="mx-auto mb-1 h-5 w-5 text-amber-600" /><span className="block text-sm font-bold">{a}</span><span className="text-xs text-neutral-500">{b}</span>
               </button>
             ))}
@@ -486,7 +487,7 @@ export default function AppQuote() {
               <label><span className={labelCls}>Flight number (optional)</span><input value={flight} onChange={(e) => setFlight(e.target.value)} className={inputCls} placeholder="e.g. UA1234" /></label>
               <label><span className={labelCls}>Notes for your chauffeur</span><textarea value={co.notes} onChange={(e) => setCo({ ...co, notes: e.target.value })} className={inputCls} rows={3} placeholder="Pickup instructions, sign name, special requests…" /></label>
             </div>
-            <div className="space-y-1 rounded-2xl bg-neutral-900 p-4 text-white"><p className="text-sm text-white/70">{pickup.address} → {needsDropoff ? dropoff.address : "As directed"}</p><p className="text-sm text-white/70">{date} · {time} · {passengers} passenger{passengers === 1 ? "" : "s"}{flight ? ` · Flight ${flight}` : ""}</p><div className="flex items-center justify-between pt-2"><span className="font-semibold">All-in total</span><strong className="text-2xl">{money(selected.price)}</strong></div><p className="text-xs text-white/60">Taxes, tolls and gratuity included where applicable. Secure payment by Stripe.</p></div>
+            <div className="space-y-1 rounded-2xl bg-neutral-900 p-4 text-white"><p className="text-sm text-white/70">{pickup.address} → {needsDropoff ? dropoff.address : "As directed"}</p><p className="text-sm text-white/70">{date} · {time} · {passengers} passenger{passengers === 1 ? "" : "s"}{flight ? ` · Flight ${flight}` : ""}</p><div className="flex items-center justify-between pt-2"><span className="font-semibold">All-in total</span><strong className="text-2xl">{money(selected.price)}</strong></div><p className="text-xs text-white/60">One price for your trip — tolls are not charged. Secure payment by Stripe.</p></div>
             {coError && <p className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-700">{coError}</p>}
             <button type="button" disabled={paying} onClick={payCheckout} className="w-full rounded-full bg-amber-500 py-4 font-bold text-neutral-900 disabled:opacity-50">{paying ? "Starting secure payment…" : `Pay ${money(selected.price)}`}</button>
           </div>
