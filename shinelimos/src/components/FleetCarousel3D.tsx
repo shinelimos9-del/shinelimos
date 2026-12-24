@@ -62,8 +62,8 @@ export default function FleetCarousel3D({ vehicles = [] }: FleetCarousel3DProps)
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-transparent to-transparent" />
                 <div className="absolute bottom-0 inset-x-0 p-4">
-                  <div className="text-[10px] tracking-[0.3em] text-white/80 uppercase">{v.vehicle_class_name || "Luxury Class"}</div>
-                  <div className="font-serif-lux text-xl text-white leading-tight">{v.vehicle_name}</div>
+                  <div className="text-[10px] tracking-[0.3em] text-white/80 uppercase">{displayVehicleClass(v.vehicle_class_name, v.vehicle_name)}</div>
+                  <div className="font-serif-lux text-xl text-white leading-tight">{displayVehicleName(v.vehicle_name, v.vehicle_class_name)}</div>
                 </div>
               </div>
             );
