@@ -52,7 +52,7 @@ export function StickyQuoteBar() {
   if (/^\/(booking|admin|payment|login|account)/.test(pathname)) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/95 px-3 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur md:hidden">
-      <p className="mb-1.5 text-center text-[10px] tracking-wide text-white/70">Licensed &amp; insured · Flight tracking · Free cancellation up to 12 hours before pickup</p>
+      <p className="mb-1.5 text-center text-[10px] tracking-wide text-white/70">Licensed &amp; insured · Flight tracking · Free cancellation up to 24 hours before pickup</p>
       <div className="flex gap-2">
         <a href="tel:+12029517172" className="flex flex-1 items-center justify-center gap-2 rounded-full border border-gold/60 px-4 py-3 text-sm font-semibold text-gold"><Phone className="h-4 w-4" /> Call now</a>
         <Link to="/booking" className="flex flex-1 items-center justify-center rounded-full bg-gold px-4 py-3 text-sm font-semibold text-black">Get instant quote</Link>
