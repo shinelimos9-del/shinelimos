@@ -21,14 +21,11 @@ type VehicleResult = {
   id?: number | string; vehicle_id?: number | string; vehicle_name?: string; name?: string;
   vehicle_class?: string; vehicle_class_name?: string; class?: string; description?: string; discription?: string; images?: string[]; image?: string; image_url?: string;
   passenger_capacity?: number; passengers?: number; luggage_capacity?: number; luggage?: number;
-  estimated_price?: number; total_price?: number; price?: number;
+  estimated_price?: number | string; total_price?: number | string; price?: number | string; price_breakdown?: { grandTotal?: number | string; subtotal?: number | string };
 };
 
 const emptyLoc = (): Loc => ({ address: "", zip: "", lat: null, lng: null });
-const money = (n?: number) =>
-  typeof n === "number" && Number.isFinite(n)
-    ? n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n % 1 ? 2 : 0 })
-    : "—";
+const money = (n?: number | string) => { const v = typeof n === 'string' ? parseFloat(n) : n; return typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: v % 1 ? 2 : 0 }) : '—'; };
 const to24Hour = (t: string) => { const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec(t.trim()); if (!m) return t; let h = Number(m[1]); const ap = m[3]?.toUpperCase(); if (ap === "PM" && h < 12) h += 12; if (ap === "AM" && h === 12) h = 0; return `${String(h).padStart(2, "0")}:${m[2]}`; };
 const prettyDate = (date: string, time: string) => {
   if (!date) return "Choose date & time";
@@ -407,7 +404,7 @@ export default function AppQuote() {
                       const rawName = v.vehicle_name || v.name || "Vehicle";
                       const name = displayVehicleName(rawName, v.vehicle_class_name || v.vehicle_class || v.class);
                       const examples = displayVehicleExamples(rawName, v.vehicle_class_name || v.vehicle_class || v.class);
-                      const price = v.estimated_price ?? v.total_price ?? v.price;
+                      const price = v.price_breakdown?.grandTotal ?? v.estimated_price ?? v.total_price ?? v.price_breakdown?.subtotal;
                       const pax = v.passenger_capacity ?? v.passengers;
                       const bags = v.luggage_capacity ?? v.luggage;
                       const img = displayVehicleImage(rawName, v.vehicle_class_name || v.vehicle_class || v.class, v.image_url || v.image);
