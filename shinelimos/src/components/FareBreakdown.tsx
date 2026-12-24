@@ -35,7 +35,7 @@ export default function FareBreakdown({
   const num = (n: any) => Number(n || 0);
 
   const rows: { label: string; value: number }[] = [
-    { label: "Base fare", value: num(breakdown.subtotal ?? breakdown.grandTotal) },
+    // One-price all-in only: never show the base fare/subtotal to customers.
   ];
   if (num(breakdown.lateNightSurcharge) > 0)
     rows.push({ label: "Late-night surcharge", value: num(breakdown.lateNightSurcharge) });
@@ -92,7 +92,7 @@ export default function FareBreakdown({
             </p>
           )}
           <div className="mt-1.5 flex items-center justify-between border-t border-white/10 pt-2 text-sm">
-            <span className="font-semibold text-white">Total</span>
+            <span className="font-semibold text-white">All-in total</span>
             <span className="font-semibold text-gold font-mono">{money(breakdown.grandTotal)}</span>
           </div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-white/50">

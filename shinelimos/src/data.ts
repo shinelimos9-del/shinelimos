@@ -22,13 +22,13 @@ export type Vehicle = {
   image: string;
   images: string[];
   blurb: string;
-  amenities: { label: string; icon: string }[];
+  amenities: { label: string; icon: string }[];  allInTwoHourPrice?: number;
   description: string;
 };
 
 export const FLEET: Vehicle[] = [
   {
-    slug: "s-class",
+    slug: "s-class", allInTwoHourPrice: 296.64,
     name: "First Class", examples: "Mercedes S-Class or similar",
     category: "First Class",
     passengers: 3,
@@ -52,7 +52,7 @@ export const FLEET: Vehicle[] = [
     ],
   },
   {
-    slug: "cadillac-escalade",
+    slug: "cadillac-escalade", allInTwoHourPrice: 199,
     name: "Cadillac Escalade ESV",
     category: "Luxury SUV",
     passengers: 6,
@@ -98,7 +98,7 @@ export const FLEET: Vehicle[] = [
     ],
   },
   {
-    slug: "lincoln-navigator",
+    slug: "lincoln-navigator", allInTwoHourPrice: 199,
     name: "Lincoln Navigator",
     category: "Luxury SUV",
     passengers: 6,
@@ -589,10 +589,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"],
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"],
         ],
       },
     ],
@@ -747,10 +747,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -839,10 +839,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -931,10 +931,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1023,10 +1023,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1115,10 +1115,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1207,10 +1207,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1299,10 +1299,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1392,10 +1392,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1484,10 +1484,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1576,10 +1576,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1668,10 +1668,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1760,10 +1760,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1852,10 +1852,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -1944,10 +1944,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -2037,10 +2037,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -2130,10 +2130,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -2223,10 +2223,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -2316,10 +2316,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -2409,10 +2409,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
@@ -2502,10 +2502,10 @@ export const LOCATIONS: Location[] = [
         note: "Ideal for multi-stop days, roadshows, and waiting between meetings. All-in hourly prices are one all-in price including gratuity and fees, with no separate gratuity or card fee added.",
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
-          ["Executive Sedan", "$80/hr", "$160.00"],
+          ["Executive Sedan", "$80 all-in/hr", "$160.00"],
           ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
-          ["Executive Sprinter", "$139/hr", "$343.61"]
+          ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
       }
     ],
