@@ -107,17 +107,26 @@ export default function AppQuote() {
     return "";
   };
 
-  // Same trip_details shape Booking.tsx sends to the existing quote endpoint:
-  // pricing stays entirely server-side / unchanged.
-  const segment = (from: Loc, to: Loc, d: string, t: string, withFlight = false) => ({
-    pickup: { address: from.address, zip: from.zip, lat: from.lat, lng: from.lng },
-    dropoff: { address: to.address, zip: to.zip, lat: to.lat, lng: to.lng },
-    pickup_date: d,
-    pickup_time: t,
-    passengers,
+  // Exact segment shape Booking.tsx sends to the existing quote endpoint:
+  // trip_details is an array of segments; pricing stays server-side.
+  const to12Hour = (t: string) => { const [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; return `${h % 12 || 12}:${String(m || 0).padStart(2, '0')} ${ap}`; };
+  const segment = (from: Loc, to: Loc, d: string, t: string, leg: string, withFlight = false) => ({
+    trip_type: tripType === 'hourly' ? 'Hourly' : tripType === 'round-trip' ? 'Round Trip' : 'One Way',
+    leg,
+    occasion: 'Business',
+    total_passengers: String(passengers),
+    total_luggage: '0',
+    date: d,
+    start_time: to12Hour(t),
+    duration: tripType === 'hourly' ? `${duration} ${duration === 1 ? 'hour' : 'hours'}` : '',
+    pickup_location: from.address,
+    pickup_details: { zip: from.zip, lat: from.lat, lng: from.lng },
+    dropoff_location: to.address,
+    dropoff_details: { zip: to.zip, lat: to.lat, lng: to.lng },
     flight_info: withFlight && flight.trim()
-      ? { is_airport: true, arrival: true, departure: false, airline_flight_no: flight.trim().toUpperCase() }
-      : { is_airport: false, arrival: false, departure: false, airline_flight_no: "" },
+      ? { international: false, domestic: false, departure: false, arrival: true, airline_flight_no: flight.trim().toUpperCase(), meet_and_greet: false }
+      : { international: false, domestic: false, departure: false, arrival: false, airline_flight_no: '', meet_and_greet: false },
+    stops: [],
   });
 
   const requestQuote = async (e?: FormEvent) => {
@@ -125,13 +134,7 @@ export default function AppQuote() {
     const problem = validateQuote();
     if (problem) { setError(problem); setSheet("quote"); return; }
     setError(""); setLoading(true);
-    const tripDetails: Record<string, unknown> = {
-      trip_type: tripType,
-      duration_hours: tripType === "hourly" ? duration : undefined,
-      segments: tripType === "round-trip"
-        ? [segment(pickup, dropoff, date, time, true), segment(dropoff, pickup, returnDate, returnTime)]
-        : [segment(pickup, needsDropoff ? dropoff : pickup, date, time, true)],
-    };
+    const tripDetails = tripType === 'round-trip' ? [segment(pickup, dropoff, date, time, 'outbound', true), segment(dropoff, pickup, returnDate, returnTime, 'return')] : [segment(pickup, needsDropoff ? dropoff : pickup, date, time, 'outbound', true)];
     try {
       const result = await getQuote(tripDetails);
       const list: VehicleResult[] = result?.available_vehicles || result?.vehicles || [];
