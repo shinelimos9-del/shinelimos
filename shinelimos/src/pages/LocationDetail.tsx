@@ -7,6 +7,8 @@ import SectionBackground from "../components/SectionBackground";
 import TiltCard from "../components/TiltCard";
 import { Check, ArrowRight, MapPin } from "lucide-react";
 import SEO from "../components/SEO";
+import AirportConversion from "../components/AirportConversion";
+
 
 export default function LocationDetail() {
   const { slug } = useParams();
@@ -19,6 +21,7 @@ export default function LocationDetail() {
   return (
     <div className="route-fade">
       <SEO pageKey={loc.slug} />
+      <AirportConversion />
       {loc.faqs && (
         <script
           type="application/ld+json"
