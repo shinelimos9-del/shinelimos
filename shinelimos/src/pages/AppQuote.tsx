@@ -184,12 +184,12 @@ export default function AppQuote() {
       const bookingId = init.booking_id || init.booking?._id || init._id;
       if (!bookingId) throw new Error("Could not start booking. Please try again.");
       const v = selected.raw;
-      await finalizeBooking({ booking_id: bookingId, vehicle_details: { vehicle_id: v.vehicle_id ?? v.id ?? v._id, vehicle_class_name: selected.name, vehicle_name: v.vehicle_name ?? selected.name }, personal_details: { first_name: co.first.trim(), last_name: co.last.trim(), email: co.email.trim(), phone: co.phone.trim(), passenger_first_name: co.first.trim(), passenger_last_name: co.last.trim(), passenger_email: co.email.trim(), passenger_phone: co.phone.trim() }, special_instructions: [co.childSeats ? `Child seats requested: ${co.childSeats}` : "", co.notes.trim()].filter(Boolean).join(" | ") });
+      await finalizeBooking({ booking_id: bookingId, vehicle_details: v, contact_details: { first_name: co.first.trim(), last_name: co.last.trim(), email: co.email.trim(), primary_phone: { number: co.phone.trim(), type: "mobile" } }, special_requests: [co.childSeats ? `Child seats requested: ${co.childSeats}` : "", co.notes.trim()].filter(Boolean).join(" | ") });
       const pay = await requestPayment(bookingId, true, "app");
       const url = pay.checkout_url || pay.url;
       if (!url) throw new Error("Payment could not be started. Your booking is saved; please contact us.");
       window.location.href = url;
-    } catch (e:any) { setCoError(e?.message || "Checkout failed. Please try again."); setPaying(false); }
+    } catch (e:any) { setCoError(e?.response?.data?.message || e?.message || "Checkout failed. Please try again."); setPaying(false); }
   };
 
   const submitAuth = async (e: FormEvent) => {
