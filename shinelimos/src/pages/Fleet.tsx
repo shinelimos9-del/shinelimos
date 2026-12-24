@@ -6,7 +6,7 @@ import TiltCard from "../components/TiltCard";
 import Parallax from "../components/Parallax";
 import SectionBackground from "../components/SectionBackground";
 import { getVehicles, ADMIN_BASE_URL } from "../utils/api";
-import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleImageClass, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET, COMPANY } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleImageClass, displayVehicleName, vehicleExamples, displayVehicleDescription } from "../utils/vehicleDisplay";
 import { Users, Briefcase, ArrowRight, Check, Loader2, Phone, Sparkles } from "lucide-react";
 import SEO from "../components/SEO";
 
@@ -205,7 +205,7 @@ export default function Fleet() {
                         {sv.category} • Call to Book
                       </div>
                       <h2 className="font-serif-lux text-4xl md:text-5xl text-white leading-tight">{sv.name}</h2>
-                      <p className="mt-4 text-white/65 leading-relaxed">{sv.description}</p>
+                      <p className="mt-4 text-white/65 leading-relaxed">{displayVehicleDescription(sv.name, (sv as any).vehicleClass || sv.category, sv.description)}</p>
 
                       <div className="mt-6 flex gap-6">
                         <div className="flex items-center gap-2 text-sm text-white/80">

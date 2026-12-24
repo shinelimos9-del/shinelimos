@@ -99,6 +99,8 @@ exports.updateVehicle_details = async (req, res) => {
 			payload.images = [...existingImages, ...newImagesArray];
 		} else if (payload.existing_images !== undefined) {
 			payload.images = existingImages;
+            // Gallery always starts with the main image so fleet detail matches every other surface.
+            if (payload.image) payload.images = [payload.image, ...payload.images.filter((img) => img && img !== payload.image)];
 		}
 
 		// Price validation/parsing if price is being updated

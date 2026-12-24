@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Booking = require("../models/bookingModel");
 const Driver = require("../models/driverModel");
 const Vehicle = require("../models/vehiclesModels");
+const { syncVehicleDefaults } = require("./vehicleDefaults");
 const Admin = require("../models/adminModel");
 const moment = require("moment");
 const socketUtil = require("../../socket");
@@ -343,7 +344,7 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 	});
 
 	// Find suitable vehicles
-	const vehicles = await Vehicle.find({});
+	const vehicles = await syncVehicleDefaults(await Vehicle.find({}));
 	const suitableVehicles = vehicles.filter(v => 
 		parseInt(v.passenger_capacity) >= totalPass &&
 		parseInt(v.luggage_capacity) >= totalLuggage
@@ -400,7 +401,11 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 		return {
 			_id: vehicle._id,
 			vehicle_name: vehicle.vehicle_name,
+			vehicle_class_name: vehicle.vehicle_class_name,
+			description: vehicle.discription || vehicle.description || '',
+			discription: vehicle.discription || vehicle.description || '',
 			image: vehicle.image,
+			images: Array.isArray(vehicle.images) && vehicle.images.length ? vehicle.images : [vehicle.image].filter(Boolean),
 			passenger_capacity: vehicle.passenger_capacity,
 			luggage_capacity: vehicle.luggage_capacity,
 			estimated_price: finalEstimatedPrice,

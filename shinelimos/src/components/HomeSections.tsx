@@ -9,7 +9,8 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { COMPANY, DISPLAY_FLEET, SERVICES } from "../data";import { displayVehicleImage, displayVehicleImageClass } from "../utils/vehicleDisplay";
+import { COMPANY, SERVICES } from "../data";
+import { useVehicleCatalog } from "../utils/vehicleCatalog";import { displayVehicleImage, displayVehicleImageClass } from "../utils/vehicleDisplay";
 export function TrustStrip() {
   return (
     <section
@@ -69,6 +70,7 @@ export function TrustStrip() {
   );
 }
 export function FleetCapacityCards() {
+  const { vehicles: catalogVehicles, loading: catalogLoading } = useVehicleCatalog();
   return (
     <section
       aria-labelledby="fleet-capacity-heading"
@@ -100,20 +102,22 @@ export function FleetCapacityCards() {
           </Link>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DISPLAY_FLEET.map((vehicle) => (
+          {catalogLoading ? <p className="text-white/60">Loading fleet…</p> : catalogVehicles.map((vehicle) => (
             <article
               key={vehicle.slug}
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
             >
               <img
-                src={displayVehicleImage(vehicle.name, vehicle.category, vehicle.image) ?? vehicle.image}
+                src={displayVehicleImage(vehicle.name, vehicle.vehicleClass, vehicle.image) ?? vehicle.image}
                 alt={vehicle.name}
                 loading="lazy"
-                className={`h-44 w-full object-contain bg-zinc-900 p-1 ${displayVehicleImageClass(vehicle.name, vehicle.category, vehicle.slug)}`}
+                className={`h-44 w-full object-contain bg-zinc-900 p-1 ${displayVehicleImageClass(vehicle.name, vehicle.vehicleClass, vehicle.slug)}`}
               />
               <div className="p-5">
                 <h3 className="font-serif-lux text-2xl">{vehicle.name}</h3>
                 <p className="mt-1 text-sm text-white/60">{vehicle.examples}</p>
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/70">{vehicle.description}</p>
+              {vehicle.pricePerHour ? <p className="mt-2 text-sm font-semibold text-amber-200">From ${vehicle.pricePerHour}/hour</p> : vehicle.callForQuote ? <p className="mt-2 text-sm font-semibold text-amber-200">Call for quote</p> : null}
                 <div className="mt-4 flex flex-wrap gap-2 text-sm">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5">
                     <Users

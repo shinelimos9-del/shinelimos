@@ -4,13 +4,13 @@ import { PageHero, GoldButton, GoldDivider } from "../components/ui";
 import FareBreakdown from "../components/FareBreakdown";
 import SectionBackground from "../components/SectionBackground";
 import TimePicker, { formatTimeWithAmPm } from "../components/TimePicker";
-import { initiateBooking, finalizeBooking, requestPayment, getQuote, ADMIN_BASE_URL } from "../utils/api";
+import { initiateBooking, finalizeBooking, requestPayment, getQuote } from "../utils/api";
 import AddressSearch from "../components/AddressSearch"; import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork } from "../utils/leadTime";
 
 const BG = "/images/pexels-photo-8605325.webp";
 import { CheckCircle, ArrowRight, ArrowLeft, MapPin, Calendar, Users, Car, User, Mail, Phone, Clock, Trash2, Plus, Briefcase, Download, Plane, Globe, X, CreditCard, Loader2 } from "lucide-react";
 import SEO from "../components/SEO";
-import { COMPANY } from "../data"; import { displayVehicleImage, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { COMPANY } from "../data"; import { displayVehicleImage, displayVehicleDescription, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
 
 const STEPS = ["Trip Itinerary", "Vehicle Selection", "Contact Info", "Summary"];
 
@@ -59,7 +59,7 @@ interface Segment {
 
 interface Vehicle {
   _id: string;
-  vehicle_name: string;
+  vehicle_name: string; vehicle_class_name?: string; description?: string; discription?: string; images?: string[];
   image: string;
   passenger_capacity: number;
   luggage_capacity: number;
@@ -169,7 +169,7 @@ export default function Booking() {
         comments: "",
         total_passengers: String(Number(params.get("pax")) || 2),
         total_luggage: "0",
-        flight_info: { international: false, domestic: false, departure: false, arrival: false, airline_flight_no: "", meet_and_greet: false }
+        flight_info: { international: false, domestic: false, departure: false, arrival: Boolean(params.get("flight")), airline_flight_no: (params.get("flight") || "").toUpperCase(), meet_and_greet: false }
       }
     ],
     vehicle_id: params.get("vehicle") || "",
@@ -1402,7 +1402,7 @@ function Step2({ data, availableVehicles, onSelectVehicle }: { data: BookingData
                 {/* Large Vehicle Image Showcase Box */}
                 <div className="w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-3 relative group-hover:border-gold/30 transition-colors">
                   <img 
-                    src={displayVehicleImage(v.image, v.vehicle_name) ?? (v.image.startsWith('http') ? v.image : `${ADMIN_BASE_URL}${v.image}`)} 
+                        src={displayVehicleImage(v.vehicle_name, v.vehicle_class_name, v.image)}
                     alt={displayVehicleName(v.vehicle_name)} 
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" 
                     loading="lazy" 
@@ -1428,6 +1428,7 @@ function Step2({ data, availableVehicles, onSelectVehicle }: { data: BookingData
                     )}
                   </div>
                   <h4 className="font-serif-lux text-xl text-white mt-1 group-hover:text-gold transition-colors">{displayVehicleName(v.vehicle_name)}</h4>{vehicleExamples(v.vehicle_name) && <p className="text-xs text-white/55 mt-1">{vehicleExamples(v.vehicle_name)}</p>}
+                        <p className="text-xs text-white/50 mt-1 line-clamp-2">{displayVehicleDescription(v.vehicle_name, v.vehicle_class_name, v.description)}</p>
                   
                   <div className="text-xs text-white/70 mt-3 flex items-center gap-4 border-t border-white/5 pt-3">
                     <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-gold shrink-0" />Fits {v.passenger_capacity} Passengers</span>

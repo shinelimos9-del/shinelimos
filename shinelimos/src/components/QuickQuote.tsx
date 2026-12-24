@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 
 interface QuoteVehicle {
   _id: string;
-  vehicle_name: string;
+  vehicle_name: string; vehicle_class_name?: string; description?: string; discription?: string; images?: string[];
   image: string;
   passenger_capacity: number;
   luggage_capacity: number;
