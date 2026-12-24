@@ -6,7 +6,7 @@ import {
   displayVehicleImage, displayVehicleName, vehicleKind, VehicleKind,
 } from "./vehicleDisplay";
 
-export interface CatalogVehicle {
+/** Customer-facing all-in 2-hour totals (gratuity + fees included). Never display base hourly rates. */ export const ALL_IN_TWO_HOUR_PRICE: Partial<Record<VehicleKind, number>> = { sedan: 160, suv: 199, first: 296.64, sprinter: 343.61 };  export interface CatalogVehicle {
   id: string;
   slug: string;
   kind: VehicleKind;
@@ -18,9 +18,9 @@ export interface CatalogVehicle {
   images: string[];
   passengers: number;
   luggage: number;
-  pricePerHour?: number;
-  basePrice?: number;
-  pricePerMile?: number;
+  allInTwoHourPrice?: number;
+  /* base hourly rates are intentionally not exposed to customers */
+  
   callForQuote?: boolean;
   source: "admin" | "static-bus";
   raw?: any;
@@ -55,9 +55,9 @@ export function normalizeAdminVehicle(v: any): CatalogVehicle {
     images: displayVehicleGallery(rawName, vehicleClass, v?.image || v?.image_url, v?.images),
     passengers: num(v?.passenger_capacity ?? v?.passengers) || 0,
     luggage: num(v?.luggage_capacity ?? v?.luggage) || 0,
-    pricePerHour: num(v?.price?.price_per_hour ?? v?.price_per_hour),
-    basePrice: num(v?.price?.base_price ?? v?.base_price),
-    pricePerMile: num(v?.price?.price_per_mile ?? v?.price_per_mile),
+    allInTwoHourPrice: ALL_IN_TWO_HOUR_PRICE[kind],
+    
+    
     source: "admin",
     raw: v,
   };
