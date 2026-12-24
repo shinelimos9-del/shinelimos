@@ -313,7 +313,7 @@ export default function QuickQuote() {
                     <span className="text-[10px] tracking-[0.25em] text-gold uppercase font-semibold">Vehicle</span>
                     {v.price_breakdown?.subtotal != null ? (
                       <span className="text-right">
-                        <span className="block text-[10px] tracking-[0.2em] text-white/50 uppercase">Total incl. gratuity</span>
+                        <span className="block text-[10px] tracking-[0.2em] text-white/50 uppercase">Total price</span>
                         <span className="text-sm font-semibold text-gold font-mono">${v.estimated_price}</span>
                       </span>
                     ) : (
@@ -335,7 +335,7 @@ export default function QuickQuote() {
                 </div>
                 <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
                   <span className="text-xs text-white/50">
-                    Incl. gratuity · tap card for fare breakdown
+                    Tap card for fare breakdown
                   </span>
                   <button
                     type="button"
@@ -349,7 +349,7 @@ export default function QuickQuote() {
             ))}
           </div>
           <a href="tel:+12029517172" className="mt-3 block text-left rounded-2xl overflow-hidden border border-gold/40 hover:border-gold bg-gold/5 hover:bg-gold/10 transition-all p-4 sm:p-5 group"> <div className="w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center p-3"> <img src="/other_vehicles.png" alt="Party bus, mini coach and group vehicles" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" /> </div> <h4 className="font-serif-lux text-lg text-white mt-4 group-hover:text-gold transition-colors">Other</h4> <p className="mt-2 text-xs text-white/70">Party bus, mini coach &amp; group vehicles — call us at (202) 951-7172 for a quote</p> </a> <p className="mt-4 text-[11px] leading-relaxed text-white/50 text-center">
-            Your fixed fare is quoted before you book and includes gratuity. Airport
+            Your total price is quoted before you book. Airport
             pickups include 60 minutes of complimentary wait time; all other pickups include 15 minutes. No
             charge will be made until 24 hours before pickup.
           </p>
