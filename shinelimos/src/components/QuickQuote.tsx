@@ -171,7 +171,7 @@ export default function QuickQuote() {
         <span className="text-[10px] tracking-[0.4em] text-white/90 uppercase font-orbitron font-bold">
           Instant Quote
         </span>
-        <div className="text-xl font-serif-lux text-white mt-1">See your price in seconds</div>
+        <div className="text-xl font-serif-lux text-white mt-1">See your total price in seconds — no payment needed for a quote</div>
       </div>
 
       {/* Tabs */}
@@ -313,8 +313,8 @@ export default function QuickQuote() {
                     <span className="text-[10px] tracking-[0.25em] text-gold uppercase font-semibold">Vehicle</span>
                     {v.price_breakdown?.subtotal != null ? (
                       <span className="text-right">
-                        <span className="block text-[10px] tracking-[0.2em] text-white/50 uppercase">Base fare</span>
-                        <span className="text-sm font-semibold text-gold font-mono">${Number(v.price_breakdown.subtotal).toFixed(2)}</span>
+                        <span className="block text-[10px] tracking-[0.2em] text-white/50 uppercase">Total incl. gratuity</span>
+                        <span className="text-sm font-semibold text-gold font-mono">${v.estimated_price}</span>
                       </span>
                     ) : (
                       <span className="text-sm font-semibold text-gold font-mono">${v.estimated_price}</span>
@@ -335,7 +335,7 @@ export default function QuickQuote() {
                 </div>
                 <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
                   <span className="text-xs text-white/50">
-                    Estimated price: <strong className="text-white font-mono">${v.estimated_price}</strong>
+                    Incl. gratuity · tap card for fare breakdown
                   </span>
                   <button
                     type="button"
