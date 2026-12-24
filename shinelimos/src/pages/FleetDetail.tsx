@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Users, Briefcase, Check, ArrowRight, ArrowLeft, Loader2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleGallery, displayVehicleDescription, displayVehicleName, normalizeVehicle, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleGallery, displayVehicleDescription, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay"; import { normalizeAdminVehicle } from "../utils/vehicleCatalog";
 import { GoldButton, GoldDivider } from "../components/ui";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
@@ -100,7 +100,7 @@ export default function FleetDetail() {
             blurb: displayVehicleDescription(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.discription),
             description: displayVehicleDescription(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.discription),
             amenities: staticMatch ? staticMatch.amenities : defaultAmenities,
-            allInTwoHourPrice: normalizeVehicle(dbVehicle).allInTwoHourPrice,
+            allInTwoHourPrice: normalizeAdminVehicle(dbVehicle).allInTwoHourPrice,
             _id: dbVehicle._id
           };
           setVehicle(mapped);
