@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { vehicleDefaultUpdates, syncVehicleDefaults } = require('../src/services/vehicleDefaults');
+const { CORE } = require('../src/services/vehicleDefaults');
 
 const legacySedan = {
   vehicle_name: 'Executive Sedan', vehicle_class_name: 'Luxury sedan',
@@ -58,4 +59,21 @@ test('sync persists repaired record once and is idempotent', async () => {
 
 test('non-core vehicles are untouched (static bus fallback stays static)', () => {
   assert.deepEqual(vehicleDefaultUpdates({ vehicle_name: '55 Passenger Motor Coach', discription: 'Coach.' }), {});
+});
+
+test('synced sedan drops XTS-era sub-images, preserves new admin uploads', () => {
+  const sedan = CORE.find((c) => c.key === 'sedan');
+  const xts = sedan.legacyImages.slice(1).map((id) => `https://res.cloudinary.com/x/${id}.png`);
+  const fresh = 'https://res.cloudinary.com/x/new-eclass-upload.png';
+  const u = vehicleDefaultUpdates({ vehicle_name: 'Executive Sedan', vehicle_class_name: 'Luxury sedan', discription: sedan.description, image: sedan.image, images: [sedan.image, ...xts, fresh], passenger_capacity: '3', luggage_capacity: '3' });
+  assert.deepEqual(u.images, [sedan.image, fresh]);
+});
+
+test('sprinter legacy main syncs to matched photo, preserves sub-images', () => {
+  const sprinter = CORE.find((c) => c.key === 'sprinter');
+  const legacyMain = `https://res.cloudinary.com/x/${sprinter.legacyImages[0]}.png`;
+  const fresh = 'https://res.cloudinary.com/x/new-sprinter-upload.png';
+  const u = vehicleDefaultUpdates({ vehicle_name: 'Luxury Sprinter Van', vehicle_class_name: 'Sprinter Limo', discription: 'The Sprinter Limo offers space.', image: legacyMain, images: [legacyMain, fresh], passenger_capacity: '14', luggage_capacity: '10' });
+  assert.equal(u.image, sprinter.image);
+  assert.deepEqual(u.images, [sprinter.image, fresh]);
 });

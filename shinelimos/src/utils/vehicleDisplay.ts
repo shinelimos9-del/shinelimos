@@ -12,7 +12,7 @@ export const FLEET_IMAGES = {
   motorCoach55: "/images/media-generation-photorealistic-luxury-fleet-ph-0-47c4e4c4-0a61-4c42-9f0f-2c24d11c2fba.webp",
 };
 
-const LEGACY_MAIN_IDS = ["mkxzqmmhyway2cf9mv3c", "cagpvi3hyqav8ot5fd9i", "w19ews4eyisykndf8b9w", "jzefpldxxmal2hqpwaqw"];
+const LEGACY_MAIN_IDS = ["mkxzqmmhyway2cf9mv3c", "cagpvi3hyqav8ot5fd9i", "w19ews4eyisykndf8b9w", "jzefpldxmmal2hqpwqgw"];
 const LEGACY_NAMES: Record<string, string> = {
   "executive-luxury-suv": "Luxury SUV",
   "mercedes-benz s-class": "First Class",
@@ -76,6 +76,9 @@ export function displayVehicleDescription(name?: string | null, vehicleClass?: s
   return d;
 }
 
+// XTS-era sedan sub-images: hidden until admin uploads replacements (new uploads are preserved).
+const LEGACY_XTS_SUB_IDS = ["o4rzupd74pyshuypbhtq", "fwehjrq137rl7e27rrnh", "pm3esbgtnowmyrcuc7o9", "v56h88nwlhkheycwnyki"];
+const isLegacyXtsSub = (url?: string | null) => !!url && LEGACY_XTS_SUB_IDS.some((id) => url.includes(id));
 const isLegacyMain = (image?: string | null) => !image || LEGACY_MAIN_IDS.some((id) => image.includes(id));
 
 /** Admin main photo; the matched photo only stands in for a legacy/missing one. */
@@ -90,7 +93,7 @@ export function displayVehicleGallery(
   name?: string | null, vehicleClass?: string | null, image?: string | null, images?: string[] | null,
 ): string[] {
   const main = displayVehicleImage(name, vehicleClass, image);
-  const subs = (images || []).filter((img) => img && img !== main && img !== image && !LEGACY_MAIN_IDS.some((id) => img.includes(id)));
+  const subs = (images || []).filter((img) => img && img !== main && img !== image && !LEGACY_MAIN_IDS.some((id) => img.includes(id)) && !isLegacyXtsSub(img));
   return [main, ...subs].filter(Boolean);
 }
 
