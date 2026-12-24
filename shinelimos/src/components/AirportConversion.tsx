@@ -13,7 +13,7 @@ export function quoteUrl(params: Record<string, string>) {
 }
 
 const hourlyExamples = [
-  ['Luxury Sedan', '$160'],
+  ['Executive Sedan', '$160'],
   ['Luxury SUV', '$199'],
   ['First Class', '$296.64'],
   ['Sprinter', '$343.61'],
@@ -32,7 +32,7 @@ export default function AirportConversion() {
   const airportCode = slug.includes('reagan') ? 'DCA' : slug.includes('dulles') ? 'IAD' : slug.includes('bwi') ? 'BWI' : '';
   if (!airportCode) return null;
   const source = 'airport_' + slug;
-  const quote = quoteUrl({ airport: airportCode, source });
+  const quote = quoteUrl({ airport: airportCode, source }); const transferPrice = airportCode === 'DCA' ? '$116.18' : airportCode === 'IAD' ? '$156.09' : '$184.58'; // Verified live Executive Sedan totals, airport to 1600 Pennsylvania Ave NW, Mon Dec 28 2026 10:00 AM.
   return (
     <>
     <section className="mx-auto max-w-5xl px-4 pb-16 pt-16" aria-label={airportCode + ' prices, trust and FAQ'}>
@@ -42,8 +42,8 @@ export default function AirportConversion() {
         <table className="w-full text-left">
           <thead><tr className="border-b border-neutral-800"><th className="p-4">Example</th><th className="p-4">Price</th><th className="p-4">Next step</th></tr></thead>
           <tbody>
-            {airportCode === 'DCA' && (
-              <tr className="border-b border-neutral-900"><td className="p-4">DCA airport transfer — Luxury Sedan example</td><td className="p-4 font-semibold">$116.18</td><td className="p-4"><a className="underline" href={quoteUrl({ airport: 'DCA', vehicle: 'sedan', source })} onClick={() => trackEvent('quote_deep_link_click', { airport: 'DCA', vehicle: 'sedan', source })}>Get my DCA quote</a></td></tr>
+            {airportCode && (
+              <tr className="border-b border-neutral-900"><td className="p-4">{airportCode} to Downtown DC (1600 Pennsylvania Ave NW) — Executive Sedan example</td><td className="p-4 font-semibold">{transferPrice}</td><td className="p-4"><a className="underline" href={quoteUrl({ airport: 'DCA', vehicle: 'sedan', source })} onClick={() => trackEvent('quote_deep_link_click', { airport: 'DCA', vehicle: 'sedan', source })}>Get my DCA quote</a></td></tr>
             )}
             {hourlyExamples.map(([vehicle, price]) => (
               <tr key={vehicle} className="border-b border-neutral-900"><td className="p-4">2-hour chauffeur service — {vehicle}</td><td className="p-4 font-semibold">{price}</td><td className="p-4"><a className="underline" href={quoteUrl({ airport: airportCode, vehicle, service: 'hourly', source })} onClick={() => trackEvent('quote_deep_link_click', { airport: airportCode, vehicle, source })}>Check availability</a></td></tr>
