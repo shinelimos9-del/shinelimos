@@ -27,10 +27,15 @@ const faqs = [
   ['Are you licensed and insured?', 'Shine Limos has served the Washington, DC area from Herndon, Virginia since 2016, holds a Virginia DMV Contract Passenger Carrier certificate, and is commercially insured.'],
 ];
 
-export default function AirportConversion({ airportCode, airportName, slug }: { airportCode: string; airportName: string; slug: string }) {
+export default function AirportConversion() {
+  const slug = window.location.pathname.split('/').filter(Boolean).pop() || '';
+  const airportCode = slug.includes('reagan') ? 'DCA' : slug.includes('dulles') ? 'IAD' : slug.includes('bwi') ? 'BWI' : '';
+  if (!airportCode) return null;
   const source = 'airport_' + slug;
+  const quote = quoteUrl({ airport: airportCode, source });
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12" aria-label={airportName + ' prices, trust and FAQ'}>
+    <>
+    <section className="mx-auto max-w-5xl px-4 pb-24 pt-32" aria-label={airportCode + ' prices, trust and FAQ'}>
       <h2 className="text-3xl font-bold">Transparent {airportCode} pricing</h2>
       <p className="mt-3 text-neutral-300">Existing Shine Limos rates, shown before you book. Your exact route price is confirmed in the live quote before payment.</p>
       <div className="mt-6 overflow-x-auto rounded-xl border border-neutral-800">
@@ -49,10 +54,6 @@ export default function AirportConversion({ airportCode, airportName, slug }: { 
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {['Since 2016 · Herndon, VA', 'Virginia DMV Contract Passenger Carrier certificate', 'Commercially insured', 'One price — no gratuity or card fee'].map((item) => <li key={item} className="rounded-lg border border-neutral-800 p-4">{item}</li>)}
       </ul>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a className="rounded-full bg-white px-6 py-3 font-semibold text-black" href={quoteUrl({ airport: airportCode, source })} onClick={() => trackConversion('quote_click', { airport: airportCode, source })}>Get instant quote</a>
-        <a className="rounded-full border border-neutral-600 px-6 py-3 font-semibold" href={'tel:' + SHINE_PHONE} onClick={() => trackConversion('call_click', { airport: airportCode, source })}>Call (202) 951-7172</a>
-      </div>
       <h3 className="mt-12 text-2xl font-bold">{airportCode} booking questions</h3>
       <div className="mt-4 divide-y divide-neutral-800">
         {faqs.map(([q, a]) => <details key={q} className="py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-neutral-300">{a}</p></details>)}
@@ -66,5 +67,10 @@ export default function AirportConversion({ airportCode, airportName, slug }: { 
         </div>
       </div>
     </section>
+    <nav aria-label="Call or get a quote" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-neutral-800 bg-black/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:left-auto md:right-4 md:bottom-4 md:w-96 md:rounded-full md:border">
+      <a className="rounded-full border border-neutral-600 px-4 py-3 text-center font-semibold" href={'tel:' + SHINE_PHONE} onClick={() => trackConversion('call_click', { airport: airportCode, source, placement: 'sticky' })}>Call (202) 951-7172</a>
+      <a className="rounded-full bg-white px-4 py-3 text-center font-semibold text-black" href={quote} onClick={() => trackConversion('quote_click', { airport: airportCode, source, placement: 'sticky' })}>Get instant quote</a>
+    </nav>
+    </>
   );
 }
