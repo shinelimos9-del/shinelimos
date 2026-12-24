@@ -56,8 +56,8 @@ exports.sendStripePaymentLink = async (bookingId, options = {}) => {
         },
       ],
       mode: "payment",
-      success_url: `${frontendUrl}/#/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: typeof options !== "undefined" && options.instantPay ? `${frontendUrl}/#/booking?payment=cancelled&booking_id=${booking._id}` : `${frontendUrl}/#/payment-cancelled`,
+      success_url: typeof options !== "undefined" && options.returnTo === "app" ? `${frontendUrl}/#/app?payment=success&booking_id=${booking._id}` : `${frontendUrl}/#/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: typeof options !== "undefined" && options.returnTo === "app" ? `${frontendUrl}/#/app?payment=cancelled&booking_id=${booking._id}` : typeof options !== "undefined" && options.instantPay ? `${frontendUrl}/#/booking?payment=cancelled&booking_id=${booking._id}` : `${frontendUrl}/#/payment-cancelled`,
       customer_email: bookerEmail,
       metadata: {
         booking_id: booking._id.toString(), instant_pay: typeof options !== "undefined" && options.instantPay ? "true" : "false",
@@ -658,8 +658,8 @@ exports.sendFinalInvoicePaymentLink = async (bookingId, extraOptions = {}) => {
         },
       ],
       mode: "payment",
-      success_url: `${frontendUrl}/#/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: typeof options !== "undefined" && options.instantPay ? `${frontendUrl}/#/booking?payment=cancelled&booking_id=${booking._id}` : `${frontendUrl}/#/payment-cancelled`,
+      success_url: typeof options !== "undefined" && options.returnTo === "app" ? `${frontendUrl}/#/app?payment=success&booking_id=${booking._id}` : `${frontendUrl}/#/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: typeof options !== "undefined" && options.returnTo === "app" ? `${frontendUrl}/#/app?payment=cancelled&booking_id=${booking._id}` : typeof options !== "undefined" && options.instantPay ? `${frontendUrl}/#/booking?payment=cancelled&booking_id=${booking._id}` : `${frontendUrl}/#/payment-cancelled`,
       customer_email: bookerEmail,
       metadata: {
         booking_id: booking._id.toString(), instant_pay: typeof options !== "undefined" && options.instantPay ? "true" : "false",
