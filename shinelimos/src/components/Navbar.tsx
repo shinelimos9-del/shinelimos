@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import AccountMenu from "./AccountMenu";
+import { Menu, X, Phone, ChevronDown, Mail } from "lucide-react";
+import { API_BASE_URL } from "../utils/api";
 import Logo from "./Logo";
 import { COMPANY, SERVICES, LOCATIONS } from "../data";
 
@@ -11,6 +11,18 @@ export default function Navbar() {
   const [openSub, setOpenSub] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/customer/me`, { credentials: "include" })
+      .then((r) => { if (!cancelled) setSignedIn(r.ok); })
+      .catch(() => { if (!cancelled) setSignedIn(false); });
+    return () => { cancelled = true; };
+  }, [location.pathname]);
+  const signOut = async () => {
+    try { await fetch(`${API_BASE_URL}/customer/logout`, { method: "POST", credentials: "include" }); } catch { /* still clear local state */ }
+    setSignedIn(false); setOpen(false);
+  };
 
   // Scroll to the inline quick-quote form in the hero. From another
   // page, navigate home first, then poll for the element — the form
@@ -57,7 +69,7 @@ export default function Navbar() {
     >
       {/* Glass bar */}
       <div
-        className={`mx-auto max-w-7xl xl:max-w-[1440px] px-4 sm:px-6 xl:px-4 2xl:px-6 transition-all duration-500 ${
+        className={`mx-auto max-w-7xl xl:max-w-[1560px] px-4 sm:px-6 xl:px-4 2xl:px-6 transition-all duration-500 ${
           scrolled ? "scale-[0.99]" : "scale-100"
         }`}
       >
@@ -73,7 +85,7 @@ export default function Navbar() {
           {/* Desktop nav — font/gaps tightened at laptop widths
               (xl-1440px) and the bar widened at xl, so the logo, links,
               phone pill and QUOTE & BOOK all fit without overflow. */}
-          <ul className="hidden xl:flex items-center gap-4 min-[1440px]:gap-5 2xl:gap-6 ml-2 2xl:ml-6 min-w-0">
+          <ul className="hidden xl:flex items-center gap-3 min-[1440px]:gap-5 2xl:gap-6 ml-2 2xl:ml-6 min-w-0">
             <li>
               <NavLink to="/" className={({ isActive }) => `${navLinkBase} ${isActive ? "active text-gold" : ""}`}>
                 Home
@@ -181,8 +193,14 @@ export default function Navbar() {
 
           {/* Right CTAs — the phone number is shown as text next to
               the icon (item 21), tap-to-call. */}
-          <AccountMenu />
- <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
+ <div className="hidden shrink-0 items-center gap-2 2xl:gap-3 xl:flex">
+            {signedIn ? (<>
+              <Link to="/accounts?section=rides" className="whitespace-nowrap text-[13px] font-semibold text-white/85 transition-colors hover:text-gold">My Trips</Link>
+              <button type="button" onClick={signOut} className="whitespace-nowrap rounded-full border border-gold/60 px-3.5 py-2 text-[13px] font-semibold text-gold transition-colors hover:bg-gold hover:text-black">Sign out</button>
+            </>) : (<>
+              <Link to="/accounts?mode=login" className="whitespace-nowrap text-[13px] font-semibold text-white/85 transition-colors hover:text-gold">Sign in</Link>
+              <Link to="/accounts?mode=register" className="whitespace-nowrap rounded-full border border-gold/60 px-3.5 py-2 text-[13px] font-semibold text-gold transition-colors hover:bg-gold hover:text-black">Register</Link>
+            </>)}
             <a
               href={`tel:${COMPANY.phoneRaw}`}
               className="flex h-[42px] items-center justify-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 min-[1440px]:px-3.5 text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md hover:scale-105 whitespace-nowrap"
@@ -224,35 +242,31 @@ export default function Navbar() {
         </nav>
       </div>
 
-      {/* Mobile drawer */}
-      <div
-        className={`xl:hidden fixed inset-x-0 top-[76px] sm:top-[88px] mx-2 sm:mx-4 lg:mx-6 transition-all duration-500 origin-top ${
-          open ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="glass-dark rounded-2xl p-6 max-h-[80vh] overflow-y-auto no-scrollbar">
-          <MobileNav />
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <a
-              href={`tel:${COMPANY.phoneRaw}`}
-              className="glass rounded-xl py-3 text-center text-sm text-white"
-            >
-              <Phone className="inline h-4 w-4 mr-2 text-gold" />
-              Call {COMPANY.phone}
-            </a>
-            <button
-              onClick={() => {
-                setOpen(false);
-                scrollToQuote();
-              }}
-              className="rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa7c11] py-3 text-center text-sm font-bold text-black shadow-[0_0_15px_rgba(212,175,55,0.4)] cursor-pointer"
-            >
-              Quote & Book
-            </button>
+      {open && (
+          <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" className="fixed inset-0 z-[80] flex flex-col overflow-y-auto bg-[#050505] px-6 pb-8 pt-5 xl:hidden">
+            <div className="flex items-center justify-between">
+              <span className="font-serif-lux text-lg tracking-[0.18em] text-white">SHINE <span className="text-gold">LIMOS</span></span>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-gold hover:text-gold"><X className="h-5 w-5" /></button>
+            </div>
+            <nav className="mt-6 flex flex-col" aria-label="Mobile">
+              <MobileNav />
+            </nav>
+            <div className="mt-auto pt-10">
+              {signedIn ? (<>
+                <Link to="/accounts?section=rides" onClick={() => setOpen(false)} className="block rounded-full bg-[#c9a227] py-3.5 text-center text-sm font-bold tracking-[0.14em] text-black">MY TRIPS</Link>
+                <button type="button" onClick={signOut} className="mt-3 block w-full rounded-full border border-white/30 py-3.5 text-center text-sm font-bold tracking-[0.14em] text-white transition-colors hover:border-gold hover:text-gold">SIGN OUT</button>
+              </>) : (<>
+                <Link to="/accounts?mode=register" onClick={() => setOpen(false)} className="block rounded-full bg-[#c9a227] py-3.5 text-center text-sm font-bold tracking-[0.14em] text-black">SIGN UP</Link>
+                <Link to="/accounts?mode=login" onClick={() => setOpen(false)} className="mt-3 block rounded-full border border-white/30 py-3.5 text-center text-sm font-bold tracking-[0.14em] text-white transition-colors hover:border-gold hover:text-gold">LOG IN</Link>
+              </>)}
+              <div className="mt-7 space-y-2.5 text-sm text-white/75">
+                <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2.5 transition-colors hover:text-gold"><Mail className="h-4 w-4 shrink-0 text-gold" />{COMPANY.email}</a>
+                <a href={`tel:${COMPANY.phoneRaw}`} className="flex items-center gap-2.5 transition-colors hover:text-gold"><Phone className="h-4 w-4 shrink-0 text-gold" />{COMPANY.phone}</a>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </header>
+        )}
+</header>
   );
 }
 
