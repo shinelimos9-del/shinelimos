@@ -75,7 +75,7 @@ function AppContent() {
             <Route path="/rates" element={<Rates />} /> <Route path="/corporate" element={<Corporate />} />
             <Route path="/services" element={<Services />} />
             <Route path="/dc-private-tour" element={<Navigate to={`/services/dc-private-tour${location.search}`} replace />} /><Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/locations" element={<Locations />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} /><Route path="/locations" element={<Locations />} />
             <Route path="/locations/:slug" element={<LocationDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/app" element={<AppQuote />} /> <Route path="/booking" element={<Booking />} />
