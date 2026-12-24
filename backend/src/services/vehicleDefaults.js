@@ -13,7 +13,7 @@ const CORE = [
     vehicle_name: 'Executive Sedan',
     vehicle_class_name: 'Luxury sedan',
     image: `${SITE}/images/media-generation-photorealistic-black-mercedes-0-c3e94d5e-b361-484d-8867-d2ef9ef3f66c.webp`,
-    legacyImages: ['mkxzqmmhyway2cf9mv3c'],
+    legacyImages: ['mkxzqmmhyway2cf9mv3c', 'o4rzupd74pyshuypbhtq', 'fwehjrq137rl7e27rrnh', 'pm3esbgtnowmyrcuc7o9', 'v56h88nwlhkheycwnyki' ],
     description: 'The Mercedes-Benz E-Class is a sophisticated executive sedan designed for exceptional comfort, elegance, and performance. Its spacious interior, premium materials, and advanced technology provide a refined and relaxing driving experience. Ideal for executive travel, airport transfers, or special occasions, the Mercedes-Benz E-Class offers timeless luxury and style.',
     passenger_capacity: '3', luggage_capacity: '3',
   },
@@ -43,7 +43,7 @@ const CORE = [
     vehicle_name: 'Luxury Sprinter Van',
     vehicle_class_name: 'Sprinter Limo',
     image: `${SITE}/images/media-generation-photorealistic-black-mercedes-0-7b74ad48-e23e-4c98-b08f-cdfdc8f75aae.webp`,
-    legacyImages: ['jzefpldxxmal2hqpwaqw'],
+    legacyImages: ['jzefpldxmmal2hqpwqgw'],
     description: 'The Mercedes-Benz Sprinter Limo offers a perfect blend of luxury, space, and modern comfort for group transportation. Its premium interior features plush seating, ambient lighting, entertainment systems, and ample legroom for a first-class experience. Ideal for corporate events, weddings, airport transfers, and group travel, the Sprinter delivers style, elegance, and reliability.',
     passenger_capacity: '14', luggage_capacity: '10',
   },
@@ -91,6 +91,11 @@ function vehicleDefaultUpdates(vehicle = {}) {
     updates.image = core.image;
     const subs = gallery.filter((img) => img !== vehicle.image && !core.legacyImages.some((id) => String(img).includes(id)));
     updates.images = [core.image, ...subs];
+  } else if (gallery.some((img) => core.legacyImages.some((id) => String(img).includes(id)))) {
+    // Main already synced (e.g. sedan): drop legacy-era sub-images only,
+    // preserving any newer admin uploads in the gallery.
+    const subs = gallery.filter((img) => img !== vehicle.image && !core.legacyImages.some((id) => String(img).includes(id)));
+    updates.images = [vehicle.image, ...subs];
   } else if (!gallery.length) {
     updates.images = [vehicle.image];
   } else if (!gallery.includes(vehicle.image)) {
