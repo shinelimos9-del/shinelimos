@@ -37,7 +37,7 @@ exports.sendStripePaymentLink = async (bookingId, options = {}) => {
 
     if (booking.payment_status === "completed") return { success: true, already_paid: true, message: "Booking is already paid and confirmed" }; if (booking.status === "cancelled") return { success: false, message: "This booking was cancelled and cannot be paid" }; const amount = booking.vehicle_details.estimated_price; const bookerEmail = booking.contact_details.booker.email; const bookerName = `${booking.contact_details.booker.first_name} ${booking.contact_details.booker.last_name}`;
 
-    const frontendUrl = (process.env.FRONTEND_URL || "https://shinelimosllc.com").replace(/\/$/, "");
+    const frontendUrl = (process.env.FRONTEND_URL || "https://shinelimos.com").replace(/\/$/, "");
 
     if (typeof options !== "undefined" && options.instantPay && booking.payment_id) { const existingPayment = await Payment.findById(booking.payment_id); if (existingPayment && existingPayment.stripe_session_id && existingPayment.status !== "completed") { try { const existingSession = await stripe.checkout.sessions.retrieve(existingPayment.stripe_session_id); if (existingSession && existingSession.status === "open" && existingSession.url) return { success: true, checkout_url: existingSession.url, session_id: existingSession.id, amount, reused: true }; } catch (e) { /* fall through and create a fresh session */ } } } // Create Stripe Checkout Session (idempotency key per booking + amount prevents double charge on retry)
     const session = await stripe.checkout.sessions.create({
