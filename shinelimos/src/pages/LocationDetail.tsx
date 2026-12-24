@@ -7,6 +7,8 @@ import SectionBackground from "../components/SectionBackground";
 import TiltCard from "../components/TiltCard";
 import { Check, ArrowRight, MapPin } from "lucide-react";
 import SEO from "../components/SEO";
+import AirportConversion from "../components/AirportConversion";
+
 
 export default function LocationDetail() {
   const { slug } = useParams();
@@ -19,6 +21,7 @@ export default function LocationDetail() {
   return (
     <div className="route-fade">
       <SEO pageKey={loc.slug} />
+
       {loc.faqs && (
         <script
           type="application/ld+json"
@@ -46,7 +49,7 @@ export default function LocationDetail() {
         }
       />
 
-      <SectionBackground image="/images/pexels-photo-1545732.webp" overlay="dark" parallax className="py-20 px-6">
+      <AirportConversion />      <SectionBackground image="/images/pexels-photo-1545732.webp" overlay="dark" parallax className="py-20 px-6">
         <div className="mx-auto max-w-6xl grid lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2">
             <Reveal>
