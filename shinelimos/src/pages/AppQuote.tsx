@@ -53,7 +53,7 @@ export default function AppQuote() {
   const [showFlight, setShowFlight] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [vehicles, setVehicles] = useState<VehicleResult[]>([]);
+  const [vehicles, setVehicles] = useState<VehicleResult[]>([]); const [sortAsc, setSortAsc] = useState(true); const vehiclePrice = (v: any) => Number(v.price_breakdown?.grandTotal ?? v.estimated_price ?? v.total_price ?? v.price_breakdown?.subtotal ?? 0);
   const [selected, setSelected] = useState<any>(null);
   const [guest, setGuest] = useState(false);
   const [authReturn, setAuthReturn] = useState(false);
@@ -225,10 +225,10 @@ export default function AppQuote() {
     setCustomer(null); setDrawer(false); setNotice("Signed out.");
   };
 
-  const drawerItems = [
-    { label: "My Rides", icon: Route, to: "/accounts?section=rides" },
-    { label: "Favorites", icon: Heart, to: "/accounts?section=favorites" },
-    { label: "Payments", icon: CreditCard, to: "/accounts?section=payments" },
+  const drawerItems: { label: string; icon: any; to: string; auth?: boolean }[] = [
+    { label: "My Rides", icon: Route, to: "/accounts?section=rides", auth: true },
+    { label: "Favorites", icon: Heart, to: "/accounts?section=favorites", auth: true },
+    { label: "Payments", icon: CreditCard, to: "/accounts?section=payments", auth: true },
     { label: "Support", icon: LifeBuoy, to: "/accounts?section=support" },
   ];
   const inputCls = "w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3.5 text-[16px] text-neutral-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100";
@@ -315,8 +315,7 @@ export default function AppQuote() {
           <p className="mt-5 truncate text-center text-xs text-neutral-500">{routeLabel}</p>
         </main>
 
-        {drawer && (
-          <div className="fixed inset-0 z-50 mx-auto w-full max-w-[430px]">
+        <div aria-hidden={!drawer} className={`fixed inset-0 z-50 mx-auto w-full max-w-[430px] ${drawer ? "" : "pointer-events-none invisible"}`}>
             <button aria-label="Close menu" onClick={() => setDrawer(false)} className="absolute inset-0 bg-black/55" />
             <aside className="absolute inset-y-0 left-0 flex w-[82%] max-w-[330px] flex-col bg-neutral-950 text-white shadow-2xl">
               <div className="flex items-start justify-between px-5 pb-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
@@ -336,7 +335,7 @@ export default function AppQuote() {
                   </>
                 )}
                 <div className="my-3 border-t border-white/10" />
-                {drawerItems.map(({ label, icon: Icon, to }) => (
+                {drawerItems.map(({ label, icon: Icon, to, auth }) => auth && !customer ? (<span key={label} aria-disabled={"true"} title="Sign in to use this" className="flex cursor-not-allowed items-center gap-3 rounded-2xl px-3 py-3.5 font-medium text-white/35"><Icon className="h-6 w-6 text-white/30" /><span className="flex-1">{label}</span><ChevronRight className="h-5 w-5 text-white/20" /></span>) : (
                   <Link key={label} to={to} className="flex items-center gap-3 rounded-2xl px-3 py-3.5 font-medium hover:bg-white/10"><Icon className="h-6 w-6 text-amber-400" /><span className="flex-1">{label}</span><ChevronRight className="h-5 w-5 text-white/50" /></Link>
                 ))}
                 {!install.installed && (
@@ -350,7 +349,6 @@ export default function AppQuote() {
               </div>
             </aside>
           </div>
-        )}
 
         {sheet && (
           <div className="fixed inset-0 z-40 mx-auto w-full max-w-[430px]">
@@ -429,12 +427,12 @@ export default function AppQuote() {
                 <div>
                   <div className="mb-1 flex items-center gap-3">
                     <button aria-label="Back to quote" onClick={() => setSheet("quote")} className="grid h-10 w-10 place-items-center rounded-full bg-neutral-100"><ArrowLeft className="h-5 w-5" /></button>
-                    <div><h2 className="text-2xl font-bold">Choose your vehicle</h2><p className="text-sm text-neutral-500">{prettyDate(date, time)} · {passengers} passengers</p></div>
+                    <div><h2 className="text-2xl font-bold">Choose your vehicle</h2><button type="button" onClick={() => setSortAsc((v: boolean) => !v)} className="mt-1 text-sm font-semibold text-amber-700">Sort by price {sortAsc ? "↑" : "↓"}</button><p className="text-sm text-neutral-500">{prettyDate(date, time)} · {passengers} passengers</p></div>
                   </div>
                   <p className="mb-4 truncate rounded-xl bg-neutral-50 px-3 py-2 text-sm text-neutral-600 ring-1 ring-neutral-200">{routeLabel}{quoteNote ? ` · ${quoteNote}` : ""}</p>
                   {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
                   <div className="space-y-3">
-                    {vehicles.map((v, i) => {
+                    {[...vehicles].sort((a, b) => sortAsc ? vehiclePrice(a) - vehiclePrice(b) : vehiclePrice(b) - vehiclePrice(a)).map((v, i) => {
                       const rawName = v.vehicle_name || v.name || "Vehicle";
                       const name = displayVehicleName(rawName, v.vehicle_class_name || v.vehicle_class || v.class);
                       const examples = displayVehicleExamples(rawName, v.vehicle_class_name || v.vehicle_class || v.class);
