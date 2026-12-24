@@ -211,13 +211,13 @@ export default function AppQuote() {
           <button aria-label="Open menu" onClick={() => setDrawer(true)} className="grid h-11 w-11 place-items-center rounded-full bg-black/35 backdrop-blur"><Menu className="h-6 w-6" /></button>
           <div className="text-center drop-shadow">
             <p className="font-serif text-xl font-bold tracking-wide">SHINE <span className="text-amber-400">LIMOS</span></p>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/85">New York · Chauffeur</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/85">Washington DC · Chauffeur</p>
           </div>
           <button aria-label="More options" onClick={() => setDrawer(true)} className="grid h-11 w-11 place-items-center rounded-full bg-black/35 backdrop-blur"><MoreVertical className="h-6 w-6" /></button>
         </header>
 
         <section className="relative min-h-[46dvh] shrink-0">
-          <img src="/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp" alt="Black Mercedes-Benz chauffeur car in New York" className="absolute inset-0 h-full w-full object-cover" />
+          <img src="/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp" alt="Black Mercedes-Benz chauffeur car in Washington DC" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-[#f7f5f0]" />
           <div className="relative px-5 pb-16 pt-28 text-white">
             <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold backdrop-blur"><Sparkles className="h-3.5 w-3.5 text-amber-400" /> Quote first — no account needed</p>
@@ -272,8 +272,12 @@ export default function AppQuote() {
           </div>
 
           <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
-            {[["JFK", "Airport"], ["EWR", "Airport"], ["Hourly", "As directed"]].map(([a, b]) => (
-              <button key={a} onClick={() => setSheet("quote")} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
+            {([
+            ["IAD", "Dulles Airport", { address: "Washington Dulles International Airport (IAD), Dulles, VA", zip: "20166", lat: 38.9531, lng: -77.4565 }],
+            ["DCA", "Reagan Airport", { address: "Ronald Reagan Washington National Airport (DCA), Arlington, VA", zip: "22202", lat: 38.8512, lng: -77.0402 }],
+            ["Hourly", "As directed", null],
+          ] as [string, string, Loc | null][]).map(([a, b, loc]) => (
+              <button key={a} onClick={() => { if (loc) setPickup(loc); else setTrip("hourly"); setSheet("quote"); }} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
                 <Plane className="mx-auto mb-1 h-5 w-5 text-amber-600" /><span className="block text-sm font-bold">{a}</span><span className="text-xs text-neutral-500">{b}</span>
               </button>
             ))}
