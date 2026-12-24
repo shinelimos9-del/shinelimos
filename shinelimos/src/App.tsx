@@ -3,7 +3,8 @@ import Background from "./components/Background";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer"; import { InstallPromptBanner } from "./components/InstallApp";
 import ScrollToTop from "./components/ScrollToTop";
-import WhatsAppButton from "./components/WhatsAppButton";
+import WhatsAppButton from "./components/WhatsAppButton"; import { FunnelAnalytics, StickyQuoteBar } from "./components/ConversionTools";
+
 
 import { HelmetProvider } from "react-helmet-async";
 import React, { Suspense } from "react";
@@ -62,6 +63,7 @@ function AppContent() {
       <Background />
       {!isAdminRoute && <Navbar />}
       
+<FunnelAnalytics />{!isAdminRoute && <StickyQuoteBar />}
       <main className={isAdminRoute ? "" : "relative"}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -72,8 +74,8 @@ function AppContent() {
             <Route path="/fleet/executive-sedan-" element={<Navigate to="/fleet" replace />} />
             <Route path="/rates" element={<Rates />} /> <Route path="/corporate" element={<Corporate />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/locations" element={<Locations />} />
+            <Route path="/dc-private-tour" element={<Navigate to={`/services/dc-private-tour${location.search}`} replace />} /><Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} /><Route path="/locations" element={<Locations />} />
             <Route path="/locations/:slug" element={<LocationDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/app" element={<AppQuote />} /> <Route path="/booking" element={<Booking />} />

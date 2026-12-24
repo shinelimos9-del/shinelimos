@@ -1,6 +1,15 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Canonical host: shinelimos.com is the only primary domain.
+  # Permanently redirect the secondary domain (apex + www) and www on the
+  # primary domain, preserving the path and query string.
+  # blog.shinelimosllc.com is intentionally NOT matched (separate site).
+  RewriteCond %{HTTP_HOST} ^(www\.)?shinelimosllc\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.shinelimos\.com$ [NC]
+  RewriteRule ^(.*)$ https://shinelimos.com/$1 [R=301,L,QSA,NE]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
