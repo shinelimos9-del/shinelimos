@@ -117,7 +117,7 @@ export function FleetCapacityCards() {
                 <h3 className="font-serif-lux text-2xl">{vehicle.name}</h3>
                 <p className="mt-1 text-sm text-white/60">{vehicle.examples}</p>
               <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/70">{vehicle.description}</p>
-              {vehicle.pricePerHour ? <p className="mt-2 text-sm font-semibold text-amber-200">From ${vehicle.pricePerHour}/hour</p> : vehicle.callForQuote ? <p className="mt-2 text-sm font-semibold text-amber-200">Call for quote</p> : null}
+              {vehicle.allInTwoHourPrice ? <p className="mt-2 text-sm font-semibold text-amber-200">${vehicle.allInTwoHourPrice.toFixed(2)} all-in / 2 hrs</p> : vehicle.callForQuote ? <p className="mt-2 text-sm font-semibold text-amber-200">Call for quote</p> : null}
                 <div className="mt-4 flex flex-wrap gap-2 text-sm">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5">
                     <Users
