@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Users, Briefcase, Check, ArrowRight, ArrowLeft, Loader2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleGallery, displayVehicleDescription, displayVehicleName, vehicleExamples } from "../utils/vehicleDisplay";
+import { FLEET } from "../data"; import { displayVehicleClass, displayVehicleImage, displayVehicleGallery, displayVehicleDescription, displayVehicleName, normalizeVehicle, vehicleExamples } from "../utils/vehicleDisplay";
 import { GoldButton, GoldDivider } from "../components/ui";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
@@ -100,7 +100,7 @@ export default function FleetDetail() {
             blurb: displayVehicleDescription(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.discription),
             description: displayVehicleDescription(dbVehicle.vehicle_name, dbVehicle.vehicle_class_name, dbVehicle.discription),
             amenities: staticMatch ? staticMatch.amenities : defaultAmenities,
-            price: dbVehicle.price, pricePerHour: dbVehicle.price?.price_per_hour,
+            allInTwoHourPrice: normalizeVehicle(dbVehicle).allInTwoHourPrice,
             _id: dbVehicle._id
           };
           setVehicle(mapped);
@@ -373,7 +373,7 @@ export default function FleetDetail() {
             <div className="space-y-3">
               <h2 className="text-2xl font-serif-lux text-white">Book Your {vehicle.category}</h2>
               <h3 className="text-lg font-light text-white/90">{vehicle.name}</h3>
-              <p className="text-white/65 leading-relaxed text-sm pt-2">{vehicle.description}</p>
+              <p className="text-white/65 leading-relaxed text-sm pt-2">{vehicle.description}</p>              {vehicle.allInTwoHourPrice ? <div className="text-white font-semibold">${vehicle.allInTwoHourPrice.toFixed(2)} all-in / 2 hrs</div> : null}
             </div>
 
             {/* Passengers & Luggage */}
