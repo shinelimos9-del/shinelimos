@@ -14,7 +14,7 @@ import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork }
 import { displayVehicleDescription, displayVehicleExamples, displayVehicleImage, displayVehicleName } from "../utils/vehicleDisplay";
 
 type TripType = "one-way" | "round-trip" | "hourly";
-type Sheet = "quote" | "location" | "results" | "auth" | null;
+type Sheet = "quote" | "location" | "results" | "auth" | "checkout" | "confirm" | null;
 type Loc = { address: string; zip: string; lat: number | null; lng: number | null };
 type Customer = { id?: number | string; name?: string; email?: string };
 type VehicleResult = {
@@ -54,6 +54,13 @@ export default function AppQuote() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [vehicles, setVehicles] = useState<VehicleResult[]>([]);
+  const [selected, setSelected] = useState<any>(null);
+  const [guest, setGuest] = useState(false);
+  const [authReturn, setAuthReturn] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [coError, setCoError] = useState("");
+  const [confirmId, setConfirmId] = useState("");
+  const [co, setCo] = useState({ first: "", last: "", email: "", phone: "", notes: "", meet: false, childSeats: 0, luggage: 2 });
   const [quoteNote, setQuoteNote] = useState("");
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [authMode, setAuthMode] = useState<"login" | "register">("register");
@@ -112,7 +119,7 @@ export default function AppQuote() {
     leg,
     occasion: 'Business',
     total_passengers: String(passengers),
-    total_luggage: '0',
+    total_luggage: String(co.luggage),
     date: d,
     start_time: to12Hour(t),
     duration: tripType === 'hourly' ? `${duration} ${duration === 1 ? 'hour' : 'hours'}` : '',
@@ -121,8 +128,8 @@ export default function AppQuote() {
     dropoff_location: to.address,
     dropoff_details: { zip: to.zip, lat: to.lat, lng: to.lng },
     flight_info: withFlight && flight.trim()
-      ? { international: false, domestic: false, departure: false, arrival: true, airline_flight_no: flight.trim().toUpperCase(), meet_and_greet: false }
-      : { international: false, domestic: false, departure: false, arrival: false, airline_flight_no: '', meet_and_greet: false },
+      ? { international: false, domestic: false, departure: false, arrival: true, airline_flight_no: flight.trim().toUpperCase(), meet_and_greet: co.meet }
+      : { international: false, domestic: false, departure: false, arrival: false, airline_flight_no: '', meet_and_greet: co.meet },
     stops: [],
   });
 
@@ -161,6 +168,28 @@ export default function AppQuote() {
   };
 
   const openAuth = (mode: "login" | "register") => { setAuthMode(mode); setDrawer(false); setAuthError(""); setSheet("auth"); };
+
+  useEffect(() => { const q = new URLSearchParams(window.location.search || window.location.hash.split("?")[1] || ""); if (q.get("payment") === "success") { setConfirmId(q.get("booking_id") || ""); setSheet("confirm"); } }, []);
+  useEffect(() => { if (customer) setCo((c) => ({ ...c, email: c.email || customer.email || "", first: c.first || (customer.name || "").split(" ")[0] || "", last: c.last || (customer.name || "").split(" ").slice(1).join(" ") })); }, [customer]);
+
+  const payCheckout = async () => {
+    if (!selected) return;
+    if (!customer && !guest) { setCoError("Register, sign in, or continue as guest to book."); return; }
+    if (!co.first.trim() || !co.last.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(co.email) || co.phone.replace(/\D/g, "").length < 7) { setCoError("Enter passenger first/last name, a valid email, and phone."); return; }
+    setPaying(true); setCoError("");
+    try {
+      const tripDetails = buildTripDetails();
+      const init = await initiateBooking(tripDetails);
+      const bookingId = init.booking_id || init.booking?._id || init._id;
+      if (!bookingId) throw new Error("Could not start booking. Please try again.");
+      const v = selected.raw;
+      await finalizeBooking({ booking_id: bookingId, vehicle_details: { vehicle_id: v.vehicle_id ?? v.id ?? v._id, vehicle_class_name: selected.name, vehicle_name: v.vehicle_name ?? selected.name }, personal_details: { first_name: co.first.trim(), last_name: co.last.trim(), email: co.email.trim(), phone: co.phone.trim(), passenger_first_name: co.first.trim(), passenger_last_name: co.last.trim(), passenger_email: co.email.trim(), passenger_phone: co.phone.trim() }, special_instructions: [co.childSeats ? `Child seats requested: ${co.childSeats}` : "", co.notes.trim()].filter(Boolean).join(" | ") });
+      const pay = await requestPayment(bookingId, true, "app");
+      const url = pay.checkout_url || pay.url;
+      if (!url) throw new Error("Payment could not be started. Your booking is saved; please contact us.");
+      window.location.href = url;
+    } catch (e:any) { setCoError(e?.message || "Checkout failed. Please try again."); setPaying(false); }
+  };
 
   const submitAuth = async (e: FormEvent) => {
     e.preventDefault();
@@ -210,7 +239,7 @@ export default function AppQuote() {
         <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] text-white">
           <button aria-label="Open menu" onClick={() => setDrawer(true)} className="grid h-11 w-11 place-items-center rounded-full bg-black/35 backdrop-blur"><Menu className="h-6 w-6" /></button>
           <div className="text-center drop-shadow">
-            <p className="font-serif text-xl font-bold tracking-wide">SHINE <span className="text-amber-400">LIMOS</span></p>
+            <img src="/logo/logo.webp" alt="Shine Limos" className="mx-auto h-11 w-auto rounded-xl object-contain" />
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/85">Washington DC · Chauffeur</p>
           </div>
           <button aria-label="More options" onClick={() => setDrawer(true)} className="grid h-11 w-11 place-items-center rounded-full bg-black/35 backdrop-blur"><MoreVertical className="h-6 w-6" /></button>
@@ -417,7 +446,7 @@ export default function AppQuote() {
                           {img && <img src={img} alt={name} className="h-36 w-full object-cover" loading="lazy" />}
                           <div className="p-4">
                             <div className="flex items-start justify-between gap-3">
-                              <div><h3 className="text-lg font-bold">{name}</h3>{examples && <p className="text-sm text-neutral-500">{examples}</p>}</div>
+                              <div><h3 className="text-lg font-bold">{name}</h3><p className="text-sm text-neutral-500">{examples ? `${examples} or similar` : "or similar"}</p></div>
                               <div className="text-right"><p className="text-xl font-extrabold">{money(price)}</p><p className="text-xs text-neutral-500">all-in</p></div>
                             </div>
                             <p className="mt-2 text-sm leading-relaxed text-neutral-600">{displayVehicleDescription(rawName, v.vehicle_class_name || v.vehicle_class || v.class, v.description || v.discription)}</p>
@@ -425,17 +454,47 @@ export default function AppQuote() {
                               {pax != null && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5"><Users className="h-4 w-4" /> {pax} passengers</span>}
                               {bags != null && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5"><Briefcase className="h-4 w-4" /> {bags} bags</span>}
                             </div>
-                            <button onClick={() => continueToBooking(v)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 py-3.5 font-bold text-white">Book {name} <ArrowRight className="h-5 w-5" /></button>
+                            <button onClick={() => { setSelected({ raw: v, name, examples, price, img, pax, bags }); setCoError(""); setSheet("checkout"); }} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 py-3.5 font-bold text-white">Book {name} <ArrowRight className="h-5 w-5" /></button>
                           </div>
                         </article>
                       );
                     })}
                   </div>
-                  {!vehicles.length && <button onClick={() => continueToBooking()} className="w-full rounded-full bg-neutral-900 py-4 font-bold text-white">Continue to booking</button>}
+                  {!vehicles.length && <button onClick={() => setSheet("quote")} className="w-full rounded-full bg-neutral-900 py-4 font-bold text-white">Back to quote</button>}
                 </div>
               )}
 
-              {sheet === "auth" && (
+              
+        {sheet === "checkout" && selected && (
+          <div className="space-y-4">
+            <button type="button" onClick={() => setSheet("results")} className="text-sm font-semibold text-amber-600">← Vehicles</button>
+            <h2 className="text-2xl font-bold">Checkout</h2>
+            <div className="flex gap-3 rounded-2xl bg-neutral-50 p-3 ring-1 ring-neutral-200"><img src={selected.img} alt={selected.name} className="h-16 w-24 rounded-xl object-cover" /><div><p className="font-bold">{selected.name}</p><p className="text-sm text-neutral-500">{selected.examples ? `${selected.examples} or similar` : "or similar"}</p><p className="text-sm">{selected.pax} passengers · {selected.bags} bags</p></div></div>
+            {!customer && !guest && (<div className="space-y-2"><p className="font-semibold">How would you like to continue?</p><div className="grid grid-cols-3 gap-2"><button type="button" onClick={() => { setAuthMode("register"); setAuthReturn(true); setSheet("auth"); }} className="rounded-full bg-neutral-900 py-3 text-sm font-bold text-white">Register</button><button type="button" onClick={() => { setAuthMode("login"); setAuthReturn(true); setSheet("auth"); }} className="rounded-full py-3 text-sm font-bold ring-1 ring-neutral-300">Login</button><button type="button" onClick={() => setGuest(true)} className="rounded-full py-3 text-sm font-bold ring-1 ring-neutral-300">Guest</button></div></div>)}
+            {(customer || guest) && <p className="text-sm text-neutral-600">{customer ? `Signed in as ${customer.email || customer.name || "your account"}` : "Continuing as guest"}</p>}
+            <div className="grid grid-cols-2 gap-3">
+              <label><span className={labelCls}>First name</span><input value={co.first} onChange={(e) => setCo({ ...co, first: e.target.value })} className={inputCls} autoComplete="given-name" /></label>
+              <label><span className={labelCls}>Last name</span><input value={co.last} onChange={(e) => setCo({ ...co, last: e.target.value })} className={inputCls} autoComplete="family-name" /></label>
+              <label><span className={labelCls}>Email</span><input type="email" value={co.email} onChange={(e) => setCo({ ...co, email: e.target.value })} className={inputCls} autoComplete="email" /></label>
+              <label><span className={labelCls}>Phone</span><input type="tel" value={co.phone} onChange={(e) => setCo({ ...co, phone: e.target.value })} className={inputCls} autoComplete="tel" /></label>
+            </div>
+            <div className="space-y-3 rounded-2xl bg-neutral-50 p-4 ring-1 ring-neutral-200">
+              <p className="font-semibold">Extras</p>
+              <label className="flex items-center justify-between gap-3 text-sm font-medium">Meet &amp; greet at arrivals<input type="checkbox" checked={co.meet} onChange={(e) => setCo({ ...co, meet: e.target.checked })} className="h-5 w-5 accent-amber-500" /></label>
+              <div className="flex items-center justify-between text-sm font-medium"><span>Child seats</span><span className="flex items-center gap-3"><button type="button" aria-label="Fewer child seats" onClick={() => setCo({ ...co, childSeats: Math.max(0, co.childSeats - 1) })} className="grid h-8 w-8 place-items-center rounded-full bg-white ring-1 ring-neutral-200">−</button><strong>{co.childSeats}</strong><button type="button" aria-label="More child seats" onClick={() => setCo({ ...co, childSeats: Math.min(4, co.childSeats + 1) })} className="grid h-8 w-8 place-items-center rounded-full bg-white ring-1 ring-neutral-200">+</button></span></div>
+              <div className="flex items-center justify-between text-sm font-medium"><span>Luggage</span><span className="flex items-center gap-3"><button type="button" aria-label="Less luggage" onClick={() => setCo({ ...co, luggage: Math.max(0, co.luggage - 1) })} className="grid h-8 w-8 place-items-center rounded-full bg-white ring-1 ring-neutral-200">−</button><strong>{co.luggage}</strong><button type="button" aria-label="More luggage" onClick={() => setCo({ ...co, luggage: Math.min(20, co.luggage + 1) })} className="grid h-8 w-8 place-items-center rounded-full bg-white ring-1 ring-neutral-200">+</button></span></div>
+              <label><span className={labelCls}>Flight number (optional)</span><input value={flight} onChange={(e) => setFlight(e.target.value)} className={inputCls} placeholder="e.g. UA1234" /></label>
+              <label><span className={labelCls}>Notes for your chauffeur</span><textarea value={co.notes} onChange={(e) => setCo({ ...co, notes: e.target.value })} className={inputCls} rows={3} placeholder="Pickup instructions, sign name, special requests…" /></label>
+            </div>
+            <div className="space-y-1 rounded-2xl bg-neutral-900 p-4 text-white"><p className="text-sm text-white/70">{pickup.address} → {needsDropoff ? dropoff.address : "As directed"}</p><p className="text-sm text-white/70">{date} · {time} · {passengers} passenger{passengers === 1 ? "" : "s"}{flight ? ` · Flight ${flight}` : ""}</p><div className="flex items-center justify-between pt-2"><span className="font-semibold">All-in total</span><strong className="text-2xl">{selected.price}</strong></div><p className="text-xs text-white/60">Taxes, tolls and gratuity included where applicable. Secure payment by Stripe.</p></div>
+            {coError && <p className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-700">{coError}</p>}
+            <button type="button" disabled={paying} onClick={payCheckout} className="w-full rounded-full bg-amber-500 py-4 font-bold text-neutral-900 disabled:opacity-50">{paying ? "Starting secure payment…" : `Pay ${selected.price}`}</button>
+          </div>
+        )}
+        {sheet === "confirm" && (
+          <div className="space-y-4 text-center"><p className="text-5xl">✓</p><h2 className="text-2xl font-bold">You are booked</h2><p className="text-neutral-600">Payment received. Your chauffeur details and receipt are on the way{confirmId ? ` for booking ${confirmId}` : ""}.</p><a href="/accounts?section=rides" className="block w-full rounded-full bg-neutral-900 py-4 font-bold text-white">View My Rides</a><button type="button" onClick={() => setSheet(null)} className="w-full rounded-full py-4 font-bold ring-1 ring-neutral-300">Done</button></div>
+        )}
+        {sheet === "auth" && (
                 <form onSubmit={submitAuth} noValidate>
                   <h2 className="text-2xl font-bold">{authMode === "register" ? "Create your account" : "Welcome back"}</h2>
                   <p className="mb-5 text-sm text-neutral-500">{authMode === "register" ? "Simple signup for rides, favorites and payments." : "Sign in to your Shine Limos account."}</p>
