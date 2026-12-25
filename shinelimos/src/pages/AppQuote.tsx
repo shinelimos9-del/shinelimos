@@ -359,7 +359,7 @@ export default function AppQuote() {
                       <button type="button" key={t} onClick={() => setTripType(t)} className={`rounded-full py-2.5 text-[13px] font-semibold capitalize ${tripType === t ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>{t.replace("-", " ")}</button>
                     ))}
                   </div>
-                  <div className="space-y-3">
+                  <div className="relative space-y-3">
                     <div><span className={labelCls}>A · Pickup</span><AddressSearch value={pickup.address} showCurrentLocation hint={false} onChange={setLoc("pickup")} onTextChange={(v) => setLoc("pickup")(v)} placeholder="Pickup address or airport" inputClassName={`${inputCls} pr-11`} /></div>
 {needsDropoff && <button type="button" aria-label="Swap pickup and destination" onClick={swap} className="absolute right-3 top-[3.3rem] z-20 grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-white shadow-md ring-4 ring-white transition hover:bg-neutral-700"><ArrowUpDown className="h-4 w-4" /></button>}
                     {needsDropoff && <div><span className={labelCls}>B · Destination</span><AddressSearch value={dropoff.address} hint={false} onChange={setLoc("dropoff")} onTextChange={(v) => setLoc("dropoff")(v)} placeholder="Destination address or airport" inputClassName={`${inputCls} pr-11`} /></div>}
