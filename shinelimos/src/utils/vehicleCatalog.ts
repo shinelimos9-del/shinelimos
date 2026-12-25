@@ -6,7 +6,7 @@ import {
   displayVehicleImage, displayVehicleName, vehicleKind, VehicleKind,
 } from "./vehicleDisplay";
 
-/** Customer-facing all-in 2-hour totals (gratuity + fees included). Never display base hourly rates. */ export const ALL_IN_TWO_HOUR_PRICE: Partial<Record<VehicleKind, number>> = { sedan: 160, suv: 199, first: 296.64, sprinter: 343.61 };  export interface CatalogVehicle {
+/** Customer-facing all-in 2-hour totals (gratuity + fees included). Never display base hourly rates. */ export const ALL_IN_TWO_HOUR_PRICE: Partial<Record<VehicleKind, number>> = { sedan: 160, suv: 190, first: 296.64, sprinter: 343.61 };  export interface CatalogVehicle {
   id: string;
   slug: string;
   kind: VehicleKind;
