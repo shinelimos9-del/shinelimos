@@ -522,10 +522,10 @@ test("Optional Airport Meet & Greet Behavior Across All Scenarios", () => {
 
 console.log("\n=================================================");
 // Honor all landing prices: holiday + late-night surcharges waived only for exactly 2h hourly Sedan/SUV/Sprinter (never First Class) on Dec 24/25/31, 2026
-test('Honor all landing prices waiver (2h Sedan 160 / SUV 199 / Sprinter 343.61, Dec 24/25/31 2026)', () => {
+test('Honor all landing prices waiver (2h Sedan 160 / SUV 189.99 / Sprinter 343.61, Dec 24/25/31 2026)', () => {
   const vehicles = [
     [{ name: 'Executive Sedan', vehicle_class_name: 'Executive Sedan', price_per_hour: 64.725 }, 160],
-    [{ name: 'Executive-Luxury-SUV', vehicle_class_name: 'Executive-Luxury-SUV', price_per_hour: 80.5 }, 199],
+    [{ name: 'Executive-Luxury-SUV', vehicle_class_name: 'Executive-Luxury-SUV', price_per_hour: 76.86 }, 189.99],
     [{ name: 'Executive Sprinter Van', vehicle_class_name: 'Executive Sprinter Van', price_per_hour: 139 }, 343.61],
   ];
   for (const pickupDate of ['2026-12-24', '2026-12-25', '2026-12-31']) {
