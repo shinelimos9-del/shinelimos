@@ -52,7 +52,7 @@ export const FLEET: Vehicle[] = [
     ],
   },
   {
-    slug: "cadillac-escalade", allInTwoHourPrice: 199,
+    slug: "cadillac-escalade", allInTwoHourPrice: 190,
     name: "Cadillac Escalade ESV",
     category: "Luxury SUV",
     passengers: 6,
@@ -98,7 +98,7 @@ export const FLEET: Vehicle[] = [
     ],
   },
   {
-    slug: "lincoln-navigator", allInTwoHourPrice: 199,
+    slug: "lincoln-navigator", allInTwoHourPrice: 190,
     name: "Lincoln Navigator",
     category: "Luxury SUV",
     passengers: 6,
@@ -369,7 +369,7 @@ export const SERVICES: Service[] = [
     vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator"]
   },
   {
-    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $199, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
+    slug: "hourly-chauffeur-service", title: "Hourly Chauffeur Service in Washington DC", short: "Chauffeur by the hour from 2 hours, all-in, as-directed with multiple stops and waiting.", hero: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp", intro: "Hire a chauffeur by the hour in Washington DC from 2 hours, all-in: Sedan $160, SUV $190, First Class $296.64, Sprinter $343.61.", highlights: ["From 2 hours, all-in", "As-directed, multiple stops", "Waiting time included", "2025 Cadillac Escalade ESV available"], benefits: [{ title: "As-Directed", body: "Your chauffeur follows your schedule across Washington DC." }, { title: "Multiple Stops", body: "Add stops and waiting time within your booked hours." }, { title: "All-In Prices", body: "2-hour prices from $160 with no hidden fees." }], seoTitle: "Hourly Chauffeur Service in Washington DC | Shine Limos", seoDesc: "Hourly chauffeur service in Washington DC from 2 hours, all-in, as-directed with multiple stops and waiting included.", vehicles: ["cadillac-escalade", "s-class", "sprinter"] }, { slug: "dc-private-tour",
     title: "DC Private Tour",
     short: "See Washington, DC, from a Luxury SUV — higher seating, big windows, room for the whole family. Private chauffeur, your own route, two or three hours.",
     hero: "/images/media-generation-photorealistic-black-2025-cadi-0-ac417d5a-8d30-48d1-ba35-6f3198f35d6a.webp",
@@ -385,10 +385,10 @@ export const SERVICES: Service[] = [
     benefits: [
       { title: "No Tour Bus, No Schedule", body: "It is your car for two or three hours. Stay longer at the Lincoln Memorial, skip a stop, end at a restaurant — the route bends to you, not a timetable." },
       { title: "The SUV Is the Point", body: "Higher seating over traffic, big windows for photos, and space for the whole family and their cameras. Sedans are the lower-priced option; Sprinters carry larger groups." },
-      { title: "Fixed Price Before You Book", body: "One all-in price, with no separate charges added. A 2-hour tour is $160 all-in in a Sedan ($80 per hour all-in), $199 all-in in a Luxury SUV, and $296.64 all-in in First Class; a 3-hour tour is $240 all-in in a Sedan, $298.50 all-in in a Luxury SUV, and $444.96 all-in in First Class." }
+      { title: "Fixed Price Before You Book", body: "One all-in price, with no separate charges added. A 2-hour tour is $160 all-in in a Sedan ($80 per hour all-in), $190 all-in in a Luxury SUV, and $296.64 all-in in First Class; a 3-hour tour is $240 all-in in a Sedan, $285 all-in in a Luxury SUV, and $444.96 all-in in First Class." }
     ],
     seoTitle: "Private DC Tour by Car | Washington DC Monuments Tour | Shine Limos",
-    seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $199 all-in, 3 hours $298.50 all-in. Sedan $160 all-in for 2 hours ($80 per hour all-in); First Class $296.64 all-in for 2 hours.",
+    seoDesc: "Hire a private chauffeur for a 2- or 3-hour Washington, DC tour in a Luxury SUV — White House, National Mall, Lincoln Memorial, Capitol, and Georgetown. 2 hours $190 all-in, 3 hours $285 all-in. Sedan $160 all-in for 2 hours ($80 per hour all-in); First Class $296.64 all-in for 2 hours.",
     vehicles: ["cadillac-escalade", "chevrolet-suburban", "lincoln-navigator", "s-class", "sprinter-van", "24-28-passenger-mini-bus", "32-36-passenger-mini-bus"]
   }
 ];
@@ -590,7 +590,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"],
         ],
@@ -748,7 +748,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -840,7 +840,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -932,7 +932,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1024,7 +1024,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1116,7 +1116,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1208,7 +1208,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1300,7 +1300,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1393,7 +1393,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1485,7 +1485,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1577,7 +1577,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1669,7 +1669,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1761,7 +1761,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1853,7 +1853,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -1945,7 +1945,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -2038,7 +2038,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -2131,7 +2131,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -2224,7 +2224,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -2317,7 +2317,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -2410,7 +2410,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
@@ -2503,7 +2503,7 @@ export const LOCATIONS: Location[] = [
         headers: ["Vehicle", "Hourly rate", "2 hours, all-in"],
         rows: [
           ["Executive Sedan", "$80 all-in/hr", "$160.00"],
-          ["Luxury SUV", "$99.50 all-in/hr", "$199.00"],
+          ["Luxury SUV", "$95 all-in/hr", "$190.00"],
           ["First Class", "$148.32 all-in/hr", "$296.64"],
           ["Executive Sprinter", "$171.81 all-in/hr", "$343.61"]
         ]
