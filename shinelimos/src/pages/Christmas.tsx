@@ -47,7 +47,7 @@ const HOURLY_PRICES = [
   },
   {
     name: "Luxury SUV",
-    price: "$199",
+    price: "$190",
     detail: "2 hours, all-in — black Cadillac Escalade",
     featured: true,
   },
@@ -65,11 +65,11 @@ const TRUST_POINTS = [
   { icon: BadgeCheck, text: "One price — no hidden fees" },
 ];
 
-const FAQS = [{ question: "How much is a Christmas chauffeur in Washington DC?", answer: "Our Christmas holiday car service DC starts with a Luxury SUV at $199 for 2 hours, all-in. Quoted prices are honored, with no hidden fees." }, { question: "Do you offer a New Year's Eve chauffeur in DC?", answer: "Yes. Book a New Year's Eve chauffeur for parties, dinners and midnight rides across Washington DC, with quoted prices honored." },
+const FAQS = [{ question: "How much is a Christmas chauffeur in Washington DC?", answer: "Our Christmas holiday car service DC starts with a Luxury SUV at $190 for 2 hours, all-in. Quoted prices are honored, with no hidden fees." }, { question: "Do you offer a New Year's Eve chauffeur in DC?", answer: "Yes. Book a New Year's Eve chauffeur for parties, dinners and midnight rides across Washington DC, with quoted prices honored." },
   {
     question: "How much is a Christmas lights tour or New Year's Eve ride in DC?",
     answer:
-      "A luxury SUV, including our black Cadillac Escalade, is $199 for 2 hours all-in. A luxury sedan is $160 for 2 hours and a Mercedes Sprinter is $343.61 for 2 hours. One price, no hidden fees.",
+      "A luxury SUV, including our black Cadillac Escalade, is $190 for 2 hours all-in. A luxury sedan is $160 for 2 hours and a Mercedes Sprinter is $343.61 for 2 hours. One price, no hidden fees.",
   },
   {
     question: "What occasions can I book this for?",
@@ -106,7 +106,7 @@ export default function Christmas() {
               Shine Limos · Washington, DC
             </p>
             <h1 className="font-serif-lux mt-5 text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              Christmas Chauffeur Washington DC — Luxury SUV $199/2h all-in
+              Christmas Chauffeur Washington DC — Luxury SUV $190/2h all-in
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
               Christmas chauffeur Washington DC and Christmas holiday car service DC for Christmas lights tours, New Year's Eve chauffeur parties and dinners, airport
@@ -154,7 +154,7 @@ export default function Christmas() {
               loading="eager"
             />
             <div className="mx-auto -mt-4 w-fit rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-center backdrop-blur">
-              <p className="font-serif-lux text-3xl font-semibold">$199</p>
+              <p className="font-serif-lux text-3xl font-semibold">$190</p>
               <p className="text-xs uppercase tracking-[0.2em] text-white/70">
                 2 hours · all-in
               </p>
@@ -295,7 +295,7 @@ export default function Christmas() {
             Ready for Christmas lights or New Year's Eve in style?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-white/70">
-            Rated 5.0 from 10 reviews. Book your black Escalade for $199/2h
+            Rated 5.0 from 10 reviews. Book your black Escalade for $190/2h
             all-in, with free cancellation up to 24 hours before pickup.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
