@@ -72,7 +72,7 @@ export const VEHICLE_RATES: Record<string, VehicleRates> = {
     perMile: 4.50,
     perMinute: 1.00,
     minimumFare: 110.00,
-    hourlyRate: 95.00,
+    hourlyRate: 76.86, // $95/hr all-in one price: 2h base $153.72 + 20% gratuity $30.74 + 3% card $5.53 = $189.99 (~$190)
     minimumHours: 2,
     airportFee: 20.00,
     waitingRatePerMin: 1.50,
