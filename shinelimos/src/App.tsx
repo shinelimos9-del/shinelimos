@@ -23,6 +23,7 @@ const Fleet = React.lazy(() => import("./pages/Fleet"));
 const FleetDetail = React.lazy(() => import("./pages/FleetDetail"));
 const Services = React.lazy(() => import("./pages/Services"));
 const ServiceDetail = React.lazy(() => import("./pages/ServiceDetail"));
+import RegionHub from "./pages/RegionHub";
 const Locations = React.lazy(() => import("./pages/Locations"));
 const LocationDetail = React.lazy(() => import("./pages/LocationDetail"));
 const Contact = React.lazy(() => import("./pages/Contact"));
@@ -76,6 +77,8 @@ function AppContent() {
             <Route path="/services" element={<Services />} />
             <Route path="/dc-private-tour" element={<Navigate to={`/services/dc-private-tour${location.search}`} replace />} /><Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/services/:slug" element={<ServiceDetail />} /><Route path="/locations" element={<Locations />} />
+          <Route path="/northern-virginia-black-car-service" element={<RegionHub region="northern-virginia" />} />
+          <Route path="/maryland-black-car-service" element={<RegionHub region="maryland" />} />
             <Route path="/locations/:slug" element={<LocationDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/app" element={<AppQuote />} /> <Route path="/booking" element={<Booking />} />

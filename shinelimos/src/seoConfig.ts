@@ -6,8 +6,8 @@ export interface SEOData {
 
 export const SEO_CONFIG: Record<string, SEOData> = {
   "home": {
-    title: "Shine Limos | Premium Black Car & Chauffeur Service Nationwide",
-    description: "Premium black car, limousine, and chauffeur service across the United States, headquartered in the Washington, DC area. Airport transfers, corporate travel, and special events.",
+    title: "Black Car Service in Washington DC, Northern Virginia & Maryland | Shine Limos",
+    description: "Shine Limos provides black car and chauffeur service in Washington DC, Northern Virginia and Maryland, including Dulles (IAD), Reagan National (DCA) and BWI airport transfers. Luxury SUV from $190 all-in for 2 hours.",
     keywords: "luxury transportation, professional chauffeur, premium car service, luxury fleet, luxury ground transportation, vip transportation, luxury travel experience, nationwide black car service, nationwide chauffeur service"
   },
   "hourly": { title: "Hourly Chauffeur Service in Washington DC | Shine Limos", description: "Hourly chauffeur service in Washington DC from 2 hours, all-in: Sedan $160, SUV $190, First Class $296.64, Sprinter $343.61. As-directed with multiple stops and waiting included.", keywords: "hourly chauffeur service Washington DC, chauffeur by the hour DC, hourly car service Washington DC" }, "christmas": {
@@ -255,4 +255,7 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     description: "Chauffeured Lorton VA limo and black car service — Reagan National (DCA), Dulles (IAD) and BWI airport transfers, Amtrak Auto Train runs and events. Fixed fares, flight tracking, 60 minutes free airport waiting.",
     keywords: "lorton limo, lorton va limo service, lorton black car, lorton chauffeur, lorton to dca airport, amtrak auto train car service, workhouse arts center limo"
   },
+  "mclean-va": { title: "McLean Black Car Service | Chauffeur & Airport Transfers | Shine Limos", description: "Book black car service in McLean, VA with Shine Limos. Chauffeur and airport transfers to Dulles (IAD) and Reagan National (DCA). Luxury SUV from $190 all-in for 2 hours.", path: "/locations/mclean-va" },
+  "northern-virginia": { title: "Black Car Service in Northern Virginia | Shine Limos", description: "Black car and chauffeur service across Northern Virginia — Tysons, McLean, Arlington, Alexandria, Reston and Fairfax. Luxury SUV from $190 all-in for 2 hours.", path: "/northern-virginia-black-car-service" },
+  "maryland": { title: "Black Car Service in Maryland | Shine Limos", description: "Black car and chauffeur service across Maryland — Bethesda, Rockville, Silver Spring, Baltimore, Annapolis and BWI. Luxury SUV from $190 all-in for 2 hours.", path: "/maryland-black-car-service" },
 };

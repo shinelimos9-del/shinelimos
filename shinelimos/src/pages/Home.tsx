@@ -177,7 +177,7 @@ export default function Home() {
             Sprinter), with a strong dark gradient so text and form contrast stay constant. */}
         <div className="absolute inset-x-0 top-0 h-[56.25vw] xl:inset-0 xl:h-auto z-0 bg-[#111111]">
           <img
-            src="/images/hero-fleet-dark.jpg"
+            src="/images/hero-fleet-dark-1280.jpg" srcSet="/images/hero-fleet-dark-768.jpg 768w, /images/hero-fleet-dark-1280.jpg 1280w, /images/hero-fleet-dark.jpg 1920w" sizes="100vw" fetchPriority="high" decoding="async"
             alt="Black Cadillac Escalade, Mercedes S-Class and Mercedes Sprinter at night"
             width="1920"
             height="1080"
@@ -192,9 +192,8 @@ export default function Home() {
           {/* Left Content — title first, above the quote form on mobile; on desktop it stays left of the form. */}
           <div className="flex-1 text-left relative z-10 ml-0 xl:ml-24 order-1">
 
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-white leading-[1.15] tracking-wide uppercase" data-home-fade style={{ fontFamily: "'Orbitron', sans-serif" }}>
-              ARRIVE <span className="text-[#d4af37]">SHINING.</span>
-            </h1>
+            <p className="text-gold tracking-[0.35em] text-xs sm:text-sm font-semibold mb-3">ARRIVE SHINING.</p>
+            <h1 className="font-orbitron font-bold text-3xl sm:text-5xl lg:text-6xl leading-tight text-white">Black Car Service in Washington DC, Northern Virginia &amp; Maryland</h1>
 
             <div className="mt-4 space-y-1.5" data-home-fade>
               <p className="text-white/90 text-base sm:text-lg md:text-xl font-semibold tracking-widest uppercase">

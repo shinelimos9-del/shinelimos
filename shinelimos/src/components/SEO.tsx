@@ -39,11 +39,6 @@ export default function SEO({ pageKey, title, description, keywords }: SEOProps)
             url: "https://shinelimos.com",
             openingHours: "Mo-Su 00:00-23:59",
             areaServed: ["Washington, DC", "Northern Virginia", "Maryland"],
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "5.0",
-              reviewCount: "10",
-            },
             sameAs: [
               "https://www.instagram.com/shinelimos/",
               "https://facebook.com/ShineLimosllc",

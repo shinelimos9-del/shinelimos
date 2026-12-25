@@ -219,7 +219,16 @@ export default function LocationDetail() {
       <GoldDivider />
 
       <SectionBackground image="/images/pexels-photo-5288741.webp" overlay="dark" parallax className="py-20 px-6">
-        <div className="mx-auto max-w-6xl">
+                {loc.guideSections?.map((g) => (
+          <section key={g.heading} className="mx-auto max-w-5xl px-6 pb-10">
+            <h2 className="font-orbitron text-2xl sm:text-3xl font-bold text-white mb-4">{g.heading}</h2>
+            {g.paragraphs.map((p) => (<p key={p.slice(0, 24)} className="text-white/80 leading-relaxed mb-4">{p}</p>))}
+          </section>
+        ))}
+        <section className="mx-auto max-w-5xl px-6 pb-10">
+          <p className="text-white/80">Explore more coverage: {loc.slug.endsWith("-md") || loc.slug === "bwi-airport" ? (<Link to="/maryland-black-car-service" className="text-gold underline underline-offset-4">black car service in Maryland</Link>) : (<Link to="/northern-virginia-black-car-service" className="text-gold underline underline-offset-4">black car service in Northern Virginia</Link>)} · <Link to="/locations" className="text-gold underline underline-offset-4">all service areas</Link> · <Link to="/services/airport-limo-service" className="text-gold underline underline-offset-4">airport limo service</Link></p>
+        </section>
+<div className="mx-auto max-w-6xl">
           <Reveal>
             <SectionHeading eyebrow="Services in this area" title={<>Every service, <span className="text-white">available in {loc.city}</span></>} />
           </Reveal>
