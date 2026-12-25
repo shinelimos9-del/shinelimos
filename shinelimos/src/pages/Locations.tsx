@@ -20,7 +20,11 @@ export default function Locations() {
       />
 
       <SectionBackground image={BG} overlay="dark" parallax className="py-20 px-6">
-        <div className="mx-auto max-w-5xl grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-4">
+                  <div className="mx-auto max-w-5xl px-6 pb-10 flex flex-wrap gap-4">
+            <Link to="/northern-virginia-black-car-service" className="border border-gold/50 text-gold px-5 py-3 rounded-full hover:bg-gold hover:text-black transition">Black car service in Northern Virginia</Link>
+            <Link to="/maryland-black-car-service" className="border border-gold/50 text-gold px-5 py-3 rounded-full hover:bg-gold hover:text-black transition">Black car service in Maryland</Link>
+          </div>
+<div className="mx-auto max-w-5xl grid gap-4 grid-cols-2 sm:grid-cols-2 md:grid-cols-4">
           {LOCATIONS.map((l) => (
             <Link key={l.slug} to={`/locations/${l.slug}`}>
               <TiltCard intensity={15} className="rounded-2xl">

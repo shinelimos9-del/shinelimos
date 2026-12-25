@@ -452,6 +452,8 @@ export const LOCATIONS: Location[] = [
       "Wine-country tours to Loudoun & Virginia hunt country"
     ],
     landmarks: ["Old Town Alexandria", "Mount Vernon", "Torpedo Factory", "King Street", "USPTO"],
+        guideSections: [{"heading": "Black car service in Alexandria", "paragraphs": ["Alexandria rides most often start in Old Town, Del Ray, Carlyle and the West End, serving hotels, restaurants, weddings and corporate offices along King Street and Duke Street. A pre-booked chauffeur avoids Old Town parking constraints and keeps evenings, events and airport trips on schedule.", "Alexandria is close to Reagan National Airport (DCA) via the George Washington Parkway, with straightforward routes to downtown Washington DC, Arlington, Tysons and Dulles Airport (IAD). The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity."]}, {"heading": "Popular Alexandria routes", "paragraphs": ["Common routes include Alexandria to Reagan National Airport (DCA), Alexandria to Dulles Airport (IAD), Alexandria to downtown Washington DC, Alexandria to Arlington and Alexandria to National Harbor. See our Northern Virginia black car service hub for nearby cities including Arlington, Tysons and McLean."]}],
+    faqs: [{"q": "How much is a black car in Alexandria?", "a": "The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity. Exact pricing is confirmed before you book."}, {"q": "Do you serve Old Town Alexandria events and weddings?", "a": "Yes. We provide chauffeur service for Old Town hotels, restaurants, weddings and events, including hourly standby."}],
     seoTitle: "Alexandria VA Limo Service | Airport Transportation Alexandria VA",
     seoDesc:
       "Top-rated limo alexandria va. Book our luxury car service in alexandria va for weddings, airport car service alexandria va, and executive transport."
@@ -470,6 +472,8 @@ export const LOCATIONS: Location[] = [
       "Crystal City & Amazon HQ2 corporate accounts"
     ],
     landmarks: ["Pentagon", "Arlington National Cemetery", "Crystal City", "Rosslyn", "Ballston", "Amazon HQ2"],
+        guideSections: [{"heading": "Black car service in Arlington", "paragraphs": ["Arlington pickups range from Rosslyn, Clarendon and Ballston offices and hotels to residential neighborhoods across the county and events near the Pentagon and Arlington National Cemetery. Booking a chauffeur in advance gives you a fixed, all-in price and a driver who knows the county's one-way streets and pickup restrictions.", "Arlington sits directly across the Potomac from Washington DC and minutes from Reagan National Airport (DCA), making it one of the fastest airport transfers in the region. Dulles Airport (IAD) and BWI trips are also available. The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity."]}, {"heading": "Popular Arlington routes", "paragraphs": ["Common routes include Arlington to Reagan National Airport (DCA), Arlington to Dulles Airport (IAD), Arlington to downtown Washington DC, Arlington to Alexandria and Arlington to Tysons. See our Northern Virginia black car service hub for nearby cities including Alexandria, McLean and Tysons."]}],
+    faqs: [{"q": "How much is a black car in Arlington?", "a": "The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity. Exact pricing is confirmed before you book."}, {"q": "Do you provide Arlington to DCA airport transfers?", "a": "Yes. Reagan National Airport (DCA) is in Arlington, and we provide pre-booked transfers to and from all terminals."}],
     seoTitle: "Arlington VA Limo Service | Airport Transportation Arlington VA",
     seoDesc:
       "Executive limo arlington va. Trusted airport limo service in arlington va, IAD airport to Arlington VA transfers, and reliable sedan service."
@@ -488,10 +492,24 @@ export const LOCATIONS: Location[] = [
       "Premium car rental delivered to your office"
     ],
     landmarks: ["Tysons Galleria", "Tysons Corner Center", "Capital One HQ", "Wolf Trap", "Ritz-Carlton Tysons"],
+        guideSections: [{"heading": "Black car service in Tysons", "paragraphs": ["Tysons is Northern Virginia's largest business district, so most Shine Limos pickups here serve offices around Tysons Corner Center, Tysons Galleria, the Silver Line stations and hotels along Route 7 and Route 123. A chauffeur booked in advance avoids garage and rideshare-lot delays, and hourly service keeps a driver on standby between meetings.", "For airport trips, Tysons is well placed for both Washington Dulles International Airport (IAD) via the Dulles Toll Road and Reagan National Airport (DCA) via I-66 or the George Washington Parkway. The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity."]}, {"heading": "Popular Tysons routes", "paragraphs": ["Common routes include Tysons to Dulles Airport (IAD), Tysons to Reagan National Airport (DCA), Tysons to downtown Washington DC, Tysons to McLean and Tysons to Reston. See our Northern Virginia black car service hub for nearby cities including McLean, Arlington and Alexandria."]}],
+    faqs: [{"q": "How much is a black car in Tysons?", "a": "The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity. Exact pricing is confirmed before you book."}, {"q": "Do you serve Tysons offices and hotels?", "a": "Yes. We provide corporate and hotel pickups throughout Tysons, including Tysons Corner Center, Tysons Galleria and the Silver Line station area."}],
     seoTitle: "Tysons Corner Luxury Car Rental | Premium Car Hire",
     seoDesc:
       "Top luxury car rental tysons corner and exotic car rental mclean va. Choose our premium car rental for roadshows, airport rides, and weddings."
   },
+  {
+    slug: "mclean-va", city: "McLean", region: "Northern Virginia Black Car Service",
+    hero: "/location car/car 2.jpg.jpeg",
+    intro: "Premium black car and chauffeur service in McLean, Virginia — airport transfers to IAD and DCA, corporate travel, dinners and events with upfront all-in pricing.",
+    highlights: ["IAD & DCA airport transfers", "Corporate & residential pickups", "Hourly chauffeur standby", "Luxury SUV from $190 all-in"],
+    landmarks: ["Downtown McLean", "Langley", "Chain Bridge", "Tysons border", "McLean Community Center"],
+    guideSections: [{"heading": "Black car service in McLean", "paragraphs": ["McLean is one of Northern Virginia's most residential luxury markets, with pickups from homes in Langley, Chesterbrook and downtown McLean as well as offices and hotels on the Tysons border. A pre-booked chauffeur is the discreet, reliable option for airport trips, dinners, school and family events, and corporate travel.", "McLean connects quickly to Washington Dulles International Airport (IAD) via the Dulles Toll Road and to Reagan National Airport (DCA) and downtown Washington DC via the George Washington Parkway and Chain Bridge. The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity."]}, {"heading": "Popular McLean routes", "paragraphs": ["Common routes include McLean to Dulles Airport (IAD), McLean to Reagan National Airport (DCA), McLean to downtown Washington DC, McLean to Tysons and McLean to Arlington. See our Northern Virginia black car service hub for nearby cities including Tysons, Arlington and Alexandria."]}],
+    faqs: [{"q": "How much is a black car in McLean?", "a": "The Luxury SUV starts at $190 all-in for 2 hours, including taxes, tolls and gratuity. Exact pricing is confirmed before you book."}, {"q": "Do you provide McLean airport transfers to IAD and DCA?", "a": "Yes. We provide pre-booked transfers from McLean to Dulles Airport (IAD), Reagan National Airport (DCA) and BWI."}],
+    seoTitle: "McLean Black Car Service | Chauffeur & Airport Transfers | Shine Limos",
+    seoDesc: "Book black car service in McLean, VA with Shine Limos. Chauffeur and airport transfers to Dulles (IAD) and Reagan National (DCA). Luxury SUV from $190 all-in for 2 hours.",
+  },
+
   {
     slug: "fairfax-va",
     city: "Fairfax VA",

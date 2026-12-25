@@ -64,7 +64,7 @@ export default function Footer() { const [locationsOpen, setLocationsOpen] = use
           <div>
             <button type="button" onClick={() => setLocationsOpen((open) => !open)} aria-expanded={locationsOpen} aria-controls="footer-locations" className="font-serif-lux text-gold text-lg mb-4 inline-flex items-center gap-2">Locations <ChevronDown className={"h-5 w-5 transition-transform " + (locationsOpen ? "rotate-180" : "")} aria-hidden="true" /></button>
             <ul id="footer-locations" className={"space-y-2.5 text-sm " + (locationsOpen ? "" : "hidden")}>
-              {LOCATIONS.map((l) => (
+              <li><Link to="/northern-virginia-black-car-service">Northern Virginia Black Car Service</Link></li><li><Link to="/maryland-black-car-service">Maryland Black Car Service</Link></li>{LOCATIONS.map((l) => (
                 <li key={l.slug}>
                   <Link to={`/locations/${l.slug}`} className="text-white/65 hover:text-gold transition-colors">
                     {l.city} {l.region}
