@@ -14,7 +14,7 @@ import { LEAD_TIME_MESSAGE, getDefaultPickup, isWithinLeadTime, todayInNewYork }
 import { displayVehicleDescription, displayVehicleExamples, displayVehicleImage, displayVehicleName } from "../utils/vehicleDisplay";
 
 type TripType = "one-way" | "round-trip" | "hourly";
-type Sheet = "quote" | "location" | "results" | "auth" | "checkout" | "confirm" | null;
+type Sheet = "quote" | "results" | "auth" | "checkout" | "confirm" | null;
 type Loc = { address: string; zip: string; lat: number | null; lng: number | null };
 type Customer = { id?: number | string; name?: string; email?: string };
 type VehicleResult = {
@@ -40,7 +40,7 @@ export default function AppQuote() {
   const [tripType, setTripType] = useState<TripType>("one-way");
   const [pickup, setPickup] = useState<Loc>(emptyLoc);
   const [dropoff, setDropoff] = useState<Loc>(emptyLoc);
-  const [editing, setEditing] = useState<"pickup" | "dropoff">("pickup");
+
   const [sheet, setSheet] = useState<Sheet>(null);
   const [drawer, setDrawer] = useState(false);
   const [date, setDate] = useState(defaultPickup.date);
@@ -97,7 +97,6 @@ export default function AppQuote() {
     setError("");
   };
 
-  const openLocation = (which: "pickup" | "dropoff") => { setEditing(which); setSheet("location"); };
   const swap = () => { setPickup(dropoff); setDropoff(pickup); };
 
   const validateQuote = () => {
@@ -136,7 +135,7 @@ export default function AppQuote() {
   const requestQuote = async (e?: FormEvent) => {
     e?.preventDefault();
     const problem = validateQuote();
-    if (problem) { setError(problem); setSheet("quote"); return; }
+    if (problem) { setError(problem); return; }
     setError(""); setLoading(true);
     const tripDetails = buildTripDetails();
     try {
@@ -148,7 +147,6 @@ export default function AppQuote() {
       if (!list.length) setError("No vehicles came back for that trip. Check the locations or call us and we will quote it manually.");
     } catch (err: any) {
       setError(err?.response?.data?.error || err?.response?.data?.message || "We could not price that trip just now. Please check the locations and try again.");
-      setSheet("quote");
     } finally { setLoading(false); }
   };
 
@@ -269,23 +267,19 @@ export default function AppQuote() {
             </div>
 
             <div className="relative space-y-2.5">
-              <button onClick={() => openLocation("pickup")} className="flex w-full items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-left ring-1 ring-neutral-200 active:bg-amber-50">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-neutral-900 text-sm font-bold text-white">A</span>
-                <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Pickup</span>
-                <span className={`block truncate text-[15px] font-medium ${pickup.address ? "text-neutral-900" : "text-neutral-400"}`}>{pickup.address || "Pickup location"}</span></span>
-                <ChevronRight className="h-5 w-5 shrink-0 text-neutral-400" />
-              </button>
-              {needsDropoff && (
-                <>
-                  <button aria-label="Swap pickup and destination" onClick={swap} className="absolute right-4 top-[3.4rem] z-10 grid h-9 w-9 place-items-center rounded-full bg-white shadow ring-1 ring-neutral-200"><ArrowUpDown className="h-4 w-4" /></button>
-                  <button onClick={() => openLocation("dropoff")} className="flex w-full items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-left ring-1 ring-neutral-200 active:bg-amber-50">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-500 text-sm font-bold text-white">B</span>
-                    <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Destination</span>
-                    <span className={`block truncate text-[15px] font-medium ${dropoff.address ? "text-neutral-900" : "text-neutral-400"}`}>{dropoff.address || "Where are you going?"}</span></span>
-                    <ChevronRight className="h-5 w-5 shrink-0 text-neutral-400" />
-                  </button>
-                </>
-              )}
+              <div>
+<span className={labelCls}>A · Pickup</span>
+<AddressSearch value={pickup.address} showCurrentLocation hint={false} onChange={setLoc("pickup")} onTextChange={(v) => setLoc("pickup")(v)} placeholder="Pickup address or airport" inputClassName="w-full rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 pr-11 text-[16px] font-medium text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/15" />
+</div>
+{needsDropoff && (
+<>
+<button type="button" aria-label="Swap pickup and destination" onClick={swap} className="absolute right-3 top-[3.3rem] z-20 grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-white shadow-md ring-4 ring-white transition hover:bg-neutral-700"><ArrowUpDown className="h-4 w-4" /></button>
+<div>
+<span className={labelCls}>B · Destination</span>
+<AddressSearch value={dropoff.address} hint={false} onChange={setLoc("dropoff")} onTextChange={(v) => setLoc("dropoff")(v)} placeholder="Destination address or airport" inputClassName="w-full rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 pr-11 text-[16px] font-medium text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/15" />
+</div>
+</>
+)}
             </div>
 
             <button onClick={() => setSheet("quote")} className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-neutral-50 px-4 py-3.5 text-left ring-1 ring-neutral-200">
@@ -294,7 +288,7 @@ export default function AppQuote() {
               <span className="inline-flex items-center gap-1 text-sm text-neutral-600"><Users className="h-4 w-4" />{passengers}</span>
             </button>
             {error && sheet === null && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
-            <button onClick={() => pickup.address && (!needsDropoff || dropoff.address) ? requestQuote() : setSheet("quote")} disabled={loading}
+            <button onClick={() => requestQuote()} disabled={loading}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-amber-500 py-4 text-base font-bold text-neutral-950 shadow-lg shadow-amber-500/25 disabled:opacity-60">
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Car className="h-5 w-5" />} Get my quote <ArrowRight className="h-5 w-5" />
             </button>
@@ -307,7 +301,7 @@ export default function AppQuote() {
             ["DCA", "Reagan Airport", { address: "Ronald Reagan Washington National Airport (DCA), Arlington, VA", zip: "22202", lat: 38.8512, lng: -77.0402 }],
             ["Hourly", "As directed", null],
           ] as [string, string, Loc | null][]).map(([a, b, loc]) => (
-              <button key={a} onClick={() => { if (loc) setPickup(loc); else setTripType("hourly"); setSheet("quote"); }} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
+              <button key={a} onClick={() => { if (loc) { setPickup(loc); setError(""); } else setTripType("hourly"); }} className="rounded-2xl bg-white px-2 py-3 shadow-sm ring-1 ring-black/5">
                 <Plane className="mx-auto mb-1 h-5 w-5 text-amber-600" /><span className="block text-sm font-bold">{a}</span><span className="text-xs text-neutral-500">{b}</span>
               </button>
             ))}
@@ -356,20 +350,6 @@ export default function AppQuote() {
             <section className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto rounded-t-[2rem] bg-white px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl">
               <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-neutral-200" />
 
-              {sheet === "location" && (
-                <div>
-                  <div className="mb-4 flex items-center gap-3">
-                    <button aria-label="Back" onClick={() => setSheet("quote")} className="grid h-10 w-10 place-items-center rounded-full bg-neutral-100"><ArrowLeft className="h-5 w-5" /></button>
-                    <div><h2 className="text-xl font-bold">{editing === "pickup" ? "Pickup location" : "Destination"}</h2><p className="text-sm text-neutral-500">Search an address, airport or place</p></div>
-                  </div>
-                  <div onInput={(e) => setLoc(editing)((e.target as HTMLInputElement).value)}><AddressSearch showCurrentLocation value={(editing === "pickup" ? pickup : dropoff).address}
-                    onChange={setLoc(editing)} placeholder={editing === "pickup" ? "Pickup address or airport" : "Destination address or airport"} /></div>
-                  <p className="mt-3 flex items-center gap-2 text-sm text-neutral-500"><MapPin className="h-4 w-4 text-amber-600" /> Tap “Current location” in search to use where you are now.</p>
-                  <button onClick={() => setSheet("quote")} disabled={!(editing === "pickup" ? pickup : dropoff).address.trim()}
-                    className="mt-5 w-full rounded-full bg-neutral-900 py-4 font-bold text-white disabled:opacity-40">Confirm {editing === "pickup" ? "pickup" : "destination"}</button>
-                </div>
-              )}
-
               {sheet === "quote" && (
                 <form onSubmit={requestQuote}>
                   <h2 className="text-2xl font-bold">Get your quote</h2>
@@ -379,9 +359,11 @@ export default function AppQuote() {
                       <button type="button" key={t} onClick={() => setTripType(t)} className={`rounded-full py-2.5 text-[13px] font-semibold capitalize ${tripType === t ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>{t.replace("-", " ")}</button>
                     ))}
                   </div>
-                  <div className="space-y-3">
-                    <div onInput={(e) => setLoc("pickup")((e.target as HTMLInputElement).value)}><span className={labelCls}>A · Pickup</span><AddressSearch showCurrentLocation value={pickup.address} onChange={setLoc("pickup")} placeholder="Pickup address or airport" /></div>
-                    {needsDropoff && <div onInput={(e) => setLoc("dropoff")((e.target as HTMLInputElement).value)}><span className={labelCls}>B · Destination</span><AddressSearch showCurrentLocation value={dropoff.address} onChange={setLoc("dropoff")} placeholder="Destination address or airport" /></div>}
+                  <div className="relative space-y-3">
+                    <div><span className={labelCls}>A · Pickup</span><AddressSearch value={pickup.address} showCurrentLocation hint={false} onChange={setLoc("pickup")} onTextChange={(v) => setLoc("pickup")(v)} placeholder="Pickup address or airport" inputClassName={`${inputCls} pr-11`} /></div>
+{needsDropoff && <button type="button" aria-label="Swap pickup and destination" onClick={swap} className="absolute right-3 top-[3.3rem] z-20 grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-white shadow-md ring-4 ring-white transition hover:bg-neutral-700"><ArrowUpDown className="h-4 w-4" /></button>}
+                    {needsDropoff && <div><span className={labelCls}>B · Destination</span><AddressSearch value={dropoff.address} hint={false} onChange={setLoc("dropoff")} onTextChange={(v) => setLoc("dropoff")(v)} placeholder="Destination address or airport" inputClassName={`${inputCls} pr-11`} /></div>}
+<div className="flex flex-wrap gap-2"><button type="button" aria-label="Set pickup to Dulles Airport IAD" onClick={() => { setPickup({ address: "Washington Dulles International Airport (IAD), Dulles, VA", zip: "20166", lat: 38.9531, lng: -77.4565 }); setError(""); }} className="rounded-full bg-neutral-100 px-3.5 py-2 text-sm font-semibold text-neutral-800 ring-1 ring-neutral-200 transition hover:bg-amber-100">IAD · Dulles</button><button type="button" aria-label="Set pickup to Reagan Airport DCA" onClick={() => { setPickup({ address: "Ronald Reagan Washington National Airport (DCA), Arlington, VA", zip: "22202", lat: 38.8512, lng: -77.0402 }); setError(""); }} className="rounded-full bg-neutral-100 px-3.5 py-2 text-sm font-semibold text-neutral-800 ring-1 ring-neutral-200 transition hover:bg-amber-100">DCA · Reagan</button></div>
                     {tripType === "hourly" && (
                       <div className="flex items-center justify-between rounded-2xl bg-neutral-50 px-4 py-3 ring-1 ring-neutral-200">
                         <span className="flex items-center gap-2 font-medium"><Clock className="h-5 w-5 text-amber-600" /> Duration</span>

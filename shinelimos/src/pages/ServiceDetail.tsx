@@ -24,15 +24,15 @@ export default function ServiceDetail() {
     "airport-limo-service":
       "Airport transfers start at $85 for a sedan from Reagan National Airport (DCA), $99 from Dulles International Airport (IAD), and $125 from Baltimore/Washington International Airport (BWI). Luxury SUVs start at $115 from DCA, $135 from IAD, and $159 from BWI. Executive Sprinters start at $165 from DCA, $189 from IAD, and $215 from BWI. All rates are starting rates, with gratuity and fees folded into the one all-in price, and vary by exact pickup and drop-off location.",
     "wedding-limo-service":
-      "Wedding transportation is $160 all-in for 2 hours in an Executive Sedan, $199 all-in for 2 hours in a Luxury SUV, $296.64 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
+      "Wedding transportation is $160 all-in for 2 hours in an Executive Sedan, $190 all-in for 2 hours in a Luxury SUV, $296.64 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
     "black-car-service":
-      "Hourly chauffeur service is $160 all-in for 2 hours in an Executive Sedan, $199 all-in for 2 hours in a Luxury SUV, $296.64 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
+      "Hourly chauffeur service is $160 all-in for 2 hours in an Executive Sedan, $190 all-in for 2 hours in a Luxury SUV, $296.64 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
     "suv-limo-service":
-      "SUV chauffeur service is $199 all-in for 2 hours in a Luxury SUV — one all-in price with gratuity and fees included.",
+      "SUV chauffeur service is $190 all-in for 2 hours in a Luxury SUV — one all-in price with gratuity and fees included.",
     "sprinter-van-rental":
       "Sprinter van chauffeur service is $343.61 all-in for 2 hours — one all-in price with gratuity and fees included.",
     "dc-private-tour":
-      "Private DC tours are $160 all-in for 2 hours in an Executive Sedan, $199 all-in for 2 hours in a Luxury SUV, $296.64 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
+      "Private DC tours are $160 all-in for 2 hours in an Executive Sedan, $190 all-in for 2 hours in a Luxury SUV, $296.64 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
   };
 
   const serviceSchema = {
@@ -288,7 +288,7 @@ export default function ServiceDetail() {
                 <Reveal delay={60}>
                   <div className="glass rounded-2xl p-6 border border-white/10 h-full hover:border-white/20 transition-all">
                     <div className="text-[10px] tracking-[0.3em] text-gold uppercase mb-2">2 hours · Monuments &amp; Memorials</div>
-                    <h3 className="font-serif-lux text-2xl text-white mb-1">$199 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
+                    <h3 className="font-serif-lux text-2xl text-white mb-1">$190 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
                     <p className="text-sm text-white/60 mb-5">Six stops, about 45 minutes on foot. Pickup at your hotel in downtown DC.</p>
                     <table className="w-full text-sm">
                       <thead>
@@ -374,8 +374,8 @@ export default function ServiceDetail() {
                       <tbody>
                         <tr className="border-b border-white/10 text-white font-medium bg-white/5">
                           <td className="py-2.5 pr-3">Luxury SUV <span className="ml-1 text-[10px] tracking-widest text-gold uppercase">Recommended</span></td>
-                          <td className="py-2.5 pr-3">$99.50 all-in</td>
-                          <td className="py-2.5 pr-3">$199.00</td>
+                          <td className="py-2.5 pr-3">$95 all-in</td>
+                          <td className="py-2.5 pr-3">$190.00</td>
                           <td className="py-2.5">$298.50</td>
                         </tr>
                         {[

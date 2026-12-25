@@ -14,7 +14,7 @@ export function quoteUrl(params: Record<string, string>) {
 
 const hourlyExamples = [
   ['Executive Sedan', '$160'],
-  ['Luxury SUV', '$199'],
+  ['Luxury SUV', '$190'],
   ['First Class', '$296.64'],
   ['Sprinter', '$343.61'],
 ];
