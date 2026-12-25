@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Loader2, X } from "lucide-react";
+import { Loader2, Navigation, X } from "lucide-react";
 import axios from "axios";
 import { MAPBOX_PUBLIC_TOKEN } from "../data";
 
@@ -10,9 +10,11 @@ interface AddressSearchProps {
  showCurrentLocation?: boolean;
   className?: string;
   hint?: boolean;
+  onTextChange?: (value: string) => void;
+  inputClassName?: string;
 }
 
-export default function AddressSearch({ value, onChange, placeholder, className, hint = true, showCurrentLocation = false }: AddressSearchProps) {
+export default function AddressSearch({ value, onChange, placeholder, className, hint = true, showCurrentLocation = false, onTextChange, inputClassName }: AddressSearchProps) {
   const [query, setQuery] = useState(value);
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -210,20 +212,21 @@ const fetchSuggestions = async (searchText: string) => {
   };
 
   return (
-    <div className="relative w-full" ref={containerRef}>
+    <div className="relative w-full focus-within:z-50" ref={containerRef}>
       <div className="relative">
         <input
           type="text"
-          className={`${className} pl-11!`}
+          className={`${inputClassName || className || ""} pl-11!`}
           value={query}
           onChange={(e) => {
-            setQuery(e.target.value);
+            setQuery(e.target.value); onTextChange?.(e.target.value);
             fetchSuggestions(e.target.value);
             if (e.target.value === "") {
               onChange("", null);
             }
           }}
           onBlur={handleManualBlur}
+          onFocus={() => { if (showCurrentLocation || suggestions.length > 0) setShowDropdown(true); }}
           placeholder={placeholder}
           autoComplete="off"
         />
@@ -235,9 +238,9 @@ const fetchSuggestions = async (searchText: string) => {
               onClick={() => {
                 setQuery("");
                 setSuggestions([]);
-                onChange("", null);
+                onChange("", null); onTextChange?.("");
               }}
-              className="text-white/40 hover:text-white transition-colors"
+              className="text-neutral-400 hover:text-neutral-700 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -245,15 +248,16 @@ const fetchSuggestions = async (searchText: string) => {
         </div>
       </div>
 
-      {showCurrentLocation && (<><button type="button" onClick={useCurrentLocation} disabled={locating} className="mt-1 text-left text-xs text-amber-300 hover:text-amber-200 disabled:opacity-50">{locating ? "Finding your location..." : "◎ Set As My Current Location"}</button>{locationError && <p className="text-[11px] text-red-300 mt-1">{locationError}</p>}</>)}
+      {locationError && <p role="alert" className="mt-1.5 pl-1 text-xs font-medium text-red-600">{locationError}</p>}
 {hint && (
         <p className="text-[10px] text-white/40 mt-1 pl-1">
           Start typing and select your address from the list.
         </p>
       )}
 
-      {showDropdown && suggestions.length > 0 && (
-        <div className="absolute z-9999 mt-1 w-full bg-black border border-white/20 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in slide-in-from-top-2">
+      {showDropdown && (showCurrentLocation || suggestions.length > 0) && (
+        <div className="absolute left-0 top-full z-9999 mt-1.5 w-full bg-black border border-white/20 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in slide-in-from-top-2">
+{showCurrentLocation && (<button type="button" onMouseDown={(e) => e.preventDefault()} onClick={useCurrentLocation} disabled={locating} className="flex w-full items-center gap-2 border-b border-white/10 px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-gold/20 disabled:opacity-60"><Navigation className="h-4 w-4 shrink-0 text-gold" />{locating ? "Locating…" : "Use my current location"}</button>)}
           {suggestions.map((s) => (
             <button
               key={s.mapbox_id || s.name}
