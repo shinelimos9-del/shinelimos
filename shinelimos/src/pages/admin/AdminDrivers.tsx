@@ -12,9 +12,9 @@ interface Driver {
   _id: string;
   name: string;
   phone: string;
-  email?: string;
-  license_number: string;
-  license_expiry?: string;
+  email: string;
+  license_number?: string | null;
+  license_expiry?: string | null;
   status: "active" | "inactive";
   notes?: string;
   photo?: string;
@@ -22,7 +22,8 @@ interface Driver {
 }
 
 const EMPTY_FORM = {
-  name: "",
+  first_name: "",
+  last_name: "",
   phone: "",
   email: "",
   license_number: "",
@@ -32,6 +33,11 @@ const EMPTY_FORM = {
   photo: "",
   password: "",
 };
+
+function splitDriverName(name?: string) {
+  const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+  return { first_name: parts[0] || "", last_name: parts.slice(1).join(" ") };
+}
 
 export default function AdminDrivers() {
   const [drivers, setDrivers] = useState<Driver[]>([]);
@@ -71,7 +77,7 @@ export default function AdminDrivers() {
   const openEdit = (driver: Driver) => {
     setEditingDriver(driver);
     setFormData({
-      name: driver.name || "",
+      ...splitDriverName(driver.name),
       phone: driver.phone || "",
       email: driver.email || "",
       license_number: driver.license_number || "",
@@ -86,15 +92,15 @@ export default function AdminDrivers() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.license_number.trim()) {
-      setError("Name, phone and license number are required.");
+    if (!formData.first_name.trim() || !formData.last_name.trim() || !formData.phone.trim() || !formData.email.trim()) {
+      setError("First name, last name, phone, and email are required.");
       return;
     }
     try {
       setSubmitting(true);
       // Blank password on edit = keep the existing password. On add, a
       // blank password means the driver cannot log in yet.
-      const payload = { ...formData, license_expiry: formData.license_expiry || undefined, password: formData.password.trim() ? formData.password : undefined };
+      const payload = { ...formData, license_number: formData.license_number.trim() || null, license_expiry: formData.license_expiry || null, password: formData.password.trim() ? formData.password : undefined };
       const response = editingDriver
         ? await updateDriver(editingDriver._id, payload)
         : await addDriver(payload);
@@ -179,7 +185,7 @@ export default function AdminDrivers() {
                 </span>
               </div>
               <div className="mt-4 text-sm text-white/70 space-y-1">
-                <div>License: {driver.license_number}</div>
+                <div>License: {driver.license_number || "—"}</div>
                 {driver.license_expiry && <div>License expiry: {driver.license_expiry.slice(0, 10)}</div>}
                 {driver.notes && <div className="text-white/50">{driver.notes}</div>}
               </div>
@@ -205,26 +211,30 @@ export default function AdminDrivers() {
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Full name *</label>
-                <input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" required />
+                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">First name *</label>
+                <input value={formData.first_name} onChange={(e) => setFormData({ ...formData, first_name: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" required />
               </div>
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Last name *</label>
+              <input required value={formData.last_name} onChange={(e) => setFormData({ ...formData, last_name: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" />
+            </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Phone *</label>
                   <input value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" required />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Email</label>
-                  <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" />
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Email *</label>
+                  <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" required />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">License number *</label>
-                  <input value={formData.license_number} onChange={(e) => setFormData({ ...formData, license_number: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" required />
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">License number (optional)</label>
+                  <input value={formData.license_number} onChange={(e) => setFormData({ ...formData, license_number: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">License expiry</label>
+                  <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">License expiry (optional)</label>
                   <input type="date" value={formData.license_expiry} onChange={(e) => setFormData({ ...formData, license_expiry: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" />
                 </div>
               </div>
@@ -236,7 +246,7 @@ export default function AdminDrivers() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Driver portal password {editingDriver ? "(leave blank to keep existing)" : "(required for driver login)"}</label>
+                <label className="block text-xs uppercase tracking-wider text-white/60 mb-1">Driver portal password {editingDriver ? "(leave blank to keep existing)" : "(optional)"}</label>
                 <input type="password" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} autoComplete="new-password" className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white" />
                 <p className="text-[11px] text-white/40 mt-1">The driver logs in at /driver-login with their email and this password. Share it with the driver privately — it is stored as a hash and cannot be shown again.</p>
               </div>
