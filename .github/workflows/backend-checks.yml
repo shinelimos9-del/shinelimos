@@ -30,4 +30,4 @@ jobs:
           node --check backend/src/services/driverReminders.js
           node --check backend/tests/driverReminders.test.js
       - name: Run driver reminder and lead-time tests
-        run: node --test backend/tests/driverReminders.test.js backend/tests/leadTime.test.js
+        run: node --check backend/src/routes/adminCustomers.js && node --check backend/src/services/adminCustomers.js && node --test backend/tests/driverReminders.test.js backend/tests/leadTime.test.js backend/tests/adminCustomers.test.js

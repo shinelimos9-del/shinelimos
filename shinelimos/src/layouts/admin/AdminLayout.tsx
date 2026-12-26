@@ -225,7 +225,7 @@ export default function AdminLayout() {
     { name: "Overview", path: "/admin-dashboard", icon: <LayoutDashboard size={18} /> },
     { name: "Vehicle", path: "/admin-dashboard/vehicles", icon: <CarFront size={18} /> },
     { name: "Booking", path: "/admin-dashboard/bookings", icon: <CheckSquare size={18} /> },
-    { name: "Drivers", path: "/admin-dashboard/drivers", icon: <User size={18} /> },
+    { name: "Drivers", path: "/admin-dashboard/drivers", icon: <User size={18} /> }, { name: "Customers", path: "/admin-dashboard/customers", icon: <User size={18} /> },
     { name: "Notifications", path: "/admin-dashboard/notifications", icon: <Bell size={18} /> },
   ];
 
