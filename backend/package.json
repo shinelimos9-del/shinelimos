@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node --test tests/vehicleDefaults.test.js",
+    "test": "node --test tests/vehicleDefaults.test.js tests/driverRequirements.test.js",
     "start": "node index.js",
     "dev": "npx nodemon index.js"
   },
