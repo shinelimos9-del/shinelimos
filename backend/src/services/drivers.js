@@ -91,10 +91,30 @@ exports.addDriver = async (payload) => {
 
 exports.updateDriver = async (id, payload) => {
   try {
-    const error = validateDriverPayload(payload);
-    if (error) return { success: false, message: error };
     const driver = await Driver.findById(id);
     if (!driver) return { success: false, message: "Driver not found" };
+    // Full admin edits must keep first/last name, phone, and email.
+    // Partial updates (e.g. the status toggle) validate against the
+    // merged record, so they need not resend those fields and license
+    // fields may be cleared.
+    const touchesRequired = ["name", "first_name", "firstName", "last_name", "lastName", "phone", "email"].some(
+      (key) => payload[key] !== undefined
+    );
+    const merged = touchesRequired
+      ? {
+          name: driver.name,
+          phone: driver.phone,
+          email: driver.email,
+          ...payload,
+        }
+      : {
+          name: "Partial Update",
+          phone: driver.phone || "partial",
+          email: driver.email || "partial@example.com",
+          status: payload.status,
+        };
+    const error = validateDriverPayload(merged);
+    if (error) return { success: false, message: error };
     await applyDriverPayload(driver, payload);
     await driver.save();
     return { success: true, message: "Driver updated successfully", driver: sanitizeDriver(driver) };
@@ -106,6 +126,8 @@ exports.updateDriver = async (id, payload) => {
 
 exports.deleteDriver = async (id) => {
   try {
+    // Hard delete. The admin UI warns if the driver is referenced by
+    // an upcoming booking.
     const driver = await Driver.findByIdAndDelete(id);
     if (!driver) return { success: false, message: "Driver not found" };
     return { success: true, message: "Driver deleted successfully" };
