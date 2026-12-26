@@ -192,15 +192,15 @@ export default function Home() {
           {/* Left Content — title first, above the quote form on mobile; on desktop it stays left of the form. */}
           <div className="flex-1 text-left relative z-10 ml-0 xl:ml-24 order-1">
 
-            <p className="text-gold tracking-[0.35em] text-xs sm:text-sm font-semibold mb-3">ARRIVE SHINING.</p>
-            <h1 className="font-orbitron font-bold text-3xl sm:text-5xl lg:text-6xl leading-tight text-white">Black Car Service in Washington DC, Northern Virginia &amp; Maryland</h1>
+            <p className="text-gold tracking-[0.35em] text-xs sm:text-sm font-semibold mb-3">ARRIVE SHINING</p>
+            <h1 className="font-orbitron font-bold text-3xl sm:text-5xl lg:text-6xl leading-tight text-white max-w-full break-words">Luxury Black Car Service in Washington, DC, Northern Virginia &amp; Maryland</h1>
 
             <div className="mt-4 space-y-1.5" data-home-fade>
               <p className="text-white/90 text-base sm:text-lg md:text-xl font-semibold tracking-widest uppercase">
                 Premium Chauffeur Service
               </p>
               <p className="text-[#d4af37] text-sm sm:text-base md:text-lg font-semibold tracking-widest uppercase">
-                Virginia • Washington, DC • Maryland
+                VIRGINIA • WASHINGTON, DC • MARYLAND
               </p>
               <p className="text-white/55 text-xs sm:text-sm font-medium tracking-wide">
                 Serving clients nationwide

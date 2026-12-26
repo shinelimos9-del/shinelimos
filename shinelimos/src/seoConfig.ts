@@ -6,7 +6,7 @@ export interface SEOData {
 
 export const SEO_CONFIG: Record<string, SEOData> = {
   "home": {
-    title: "Black Car Service in Washington DC, Northern Virginia & Maryland | Shine Limos",
+    title: "Shine Limos | Luxury Black Car & Chauffeur Service DMV",
     description: "Shine Limos provides black car and chauffeur service in Washington DC, Northern Virginia and Maryland, including Dulles (IAD), Reagan National (DCA) and BWI airport transfers. Luxury SUV from $190 all-in for 2 hours.",
     keywords: "luxury transportation, professional chauffeur, premium car service, luxury fleet, luxury ground transportation, vip transportation, luxury travel experience, nationwide black car service, nationwide chauffeur service"
   },
