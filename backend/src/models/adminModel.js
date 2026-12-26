@@ -20,7 +20,7 @@ const adminSchema = new mongoose.Schema({
   otp: {
     type: String,
   },
-  otpExpiry: { type: Date },
+  otpExpiry: { type: Date }, role: { type: String, enum: ['SUPERADMIN', 'ADMIN'], default: 'SUPERADMIN' },
 
   auth_key: {
     type: String,
