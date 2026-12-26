@@ -6,6 +6,8 @@ const Driver = require("../models/driverModel");
 // hashed into password_hash; an empty/absent password leaves the
 // existing hash untouched. `has_login` tells the admin UI whether this
 // driver can log in yet, without exposing the hash.
+// Drivers require only first/last name, phone, and email. License
+// number/expiry are optional and stored as null when blank.
 const DRIVER_WRITABLE = ["name", "phone", "email", "license_number", "license_expiry", "status", "notes", "photo"];
 
 function sanitizeDriver(driver) {
@@ -17,10 +19,25 @@ function sanitizeDriver(driver) {
   return { ...obj, has_login };
 }
 
+function driverNameParts(payload) {
+  const first = String(payload?.first_name ?? payload?.firstName ?? "").trim();
+  const last = String(payload?.last_name ?? payload?.lastName ?? "").trim();
+  if (first || last) return { first, last };
+  const parts = String(payload?.name ?? "").trim().split(/\s+/).filter(Boolean);
+  return { first: parts[0] || "", last: parts.slice(1).join(" ") };
+}
+
 async function applyDriverPayload(doc, payload) {
   for (const key of DRIVER_WRITABLE) {
     if (payload[key] !== undefined) doc[key] = payload[key];
   }
+  const { first, last } = driverNameParts(payload);
+  if (first || last) doc.name = [first, last].filter(Boolean).join(" ");
+  for (const key of ["name", "phone", "email", "license_number"]) {
+    if (typeof doc[key] === "string") doc[key] = doc[key].trim();
+  }
+  if (!doc.license_number) doc.license_number = null;
+  if (!doc.license_expiry) doc.license_expiry = null;
   if (payload.password !== undefined && String(payload.password).trim() !== "") {
     doc.password_hash = await bcrypt.hash(String(payload.password), 10);
   }
@@ -31,15 +48,21 @@ async function applyDriverPayload(doc, payload) {
 const DRIVER_STATUS = ["active", "inactive"];
 
 function validateDriverPayload(payload) {
-  const missing = ["name", "phone", "license_number"].filter(
-    (k) => !payload || payload[k] === undefined || String(payload[k]).trim() === ""
-  );
+  const { first, last } = driverNameParts(payload);
+  const missing = [];
+  if (!first) missing.push("first_name");
+  if (!last) missing.push("last_name");
+  for (const key of ["phone", "email"]) {
+    if (!payload || payload[key] === undefined || String(payload[key]).trim() === "") missing.push(key);
+  }
   if (missing.length) return `Missing fields: ${missing.join(", ")}`;
   if (payload.status && !DRIVER_STATUS.includes(payload.status)) {
     return `Invalid status: ${payload.status}. Expected one of: ${DRIVER_STATUS.join(", ")}`;
   }
   return null;
 }
+
+exports.validateDriverPayload = validateDriverPayload;
 
 exports.getAllDrivers = async (onlyActive = false) => {
   try {
@@ -68,7 +91,7 @@ exports.addDriver = async (payload) => {
 
 exports.updateDriver = async (id, payload) => {
   try {
-    const error = payload.status ? validateDriverPayload({ name: "x", phone: "x", license_number: "x", status: payload.status }) : null;
+    const error = validateDriverPayload(payload);
     if (error) return { success: false, message: error };
     const driver = await Driver.findById(id);
     if (!driver) return { success: false, message: "Driver not found" };
@@ -85,9 +108,6 @@ exports.deleteDriver = async (id) => {
   try {
     const driver = await Driver.findByIdAndDelete(id);
     if (!driver) return { success: false, message: "Driver not found" };
-    // Bookings keep their driver_name snapshot when a driver is deleted,
-    // so trip history is not rewritten; only the live reference is gone.
-    // (No cascade: deleting a driver must never delete bookings.)
     return { success: true, message: "Driver deleted successfully" };
   } catch (error) {
     console.log("deleteDriver error:", error);
