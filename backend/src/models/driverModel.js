@@ -19,13 +19,13 @@ const driverSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: false,
+    required: true,
     trim: true,
     lowercase: true,
   },
   license_number: {
     type: String,
-    required: true,
+    required: false,
     trim: true,
   },
   license_expiry: {
