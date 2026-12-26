@@ -27,10 +27,12 @@ const driverSchema = new mongoose.Schema({
     type: String,
     required: false,
     trim: true,
+    default: null,
   },
   license_expiry: {
     type: Date,
     required: false,
+    default: null,
   },
   status: {
     type: String,
