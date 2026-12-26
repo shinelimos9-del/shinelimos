@@ -117,7 +117,7 @@ app.use('/api', require('./src/routes/drivers.js'));
 app.use('/api', require('./src/routes/driverPortal.js'));
 // Payment routes
 app.use('/api', require('./src/routes/payment.js'));
-app.use('/api/customer', require('./src/routes/customer.js'));
+app.use('/api/customer', require('./src/routes/customer.js'));app.use('/api/admin/customers', require('./src/routes/adminCustomers.js'));
 
 // Setup Socket.IO using the utility
 const server = http.createServer(app);
