@@ -22,8 +22,21 @@ const haversineMiles = (a: Pt, b: Pt) => {
 };
 const fmtTime = (min: number) => min < 60 ? `${Math.max(1, Math.round(min))} min` : `${Math.floor(min / 60)} hr ${Math.round(min % 60)} min`;
 
-export default function LiveRouteMap({ pickup, dropoff, tripType, duration, height = 240, badgeTop = false }: {
-  pickup: MapLoc; dropoff: MapLoc; tripType: "one-way" | "round-trip" | "hourly"; duration?: number; height?: number; badgeTop?: boolean;
+// Peak-hour estimate for the map badge only; the guaranteed price comes
+// from the server quote (Mapbox driving-traffic at pickup time).
+const peakDelay = (normal: number, date?: string, time?: string) => {
+  if (!normal || !date) return 0;
+  const dow = new Date(date.slice(0, 10) + "T12:00:00Z").getUTCDay();
+  if (dow === 0 || dow === 6) return 0;
+  const m = /^(\d{1,2}):(\d{2})/.exec(time || ""); if (!m) return 0;
+  const mins = Number(m[1]) * 60 + Number(m[2]);
+  const f = mins >= 420 && mins < 570 ? 0.3 : mins >= 960 && mins < 1140 ? 0.4
+    : (mins >= 390 && mins < 420) || (mins >= 570 && mins < 600) || (mins >= 930 && mins < 960) || (mins >= 1140 && mins < 1170) ? 0.15 : 0;
+  return Math.round(normal * f);
+};
+
+export default function LiveRouteMap({ pickup, dropoff, tripType, duration, height = 240, badgeTop = false, pickupDate, pickupTime }: {
+  pickup: MapLoc; dropoff: MapLoc; tripType: "one-way" | "round-trip" | "hourly"; duration?: number; height?: number; badgeTop?: boolean; pickupDate?: string; pickupTime?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(390);
@@ -103,7 +116,7 @@ export default function LiveRouteMap({ pickup, dropoff, tripType, duration, heig
       {b && pin(b, "B", "bg-amber-500 !text-neutral-950")}
       <div className={`absolute ${badgeTop ? "top-24" : "bottom-2.5"} left-2.5 z-20 flex max-w-[calc(100%-1.25rem)] flex-wrap items-center gap-1.5`}>
         {tripType === "hourly" && a && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/90 px-3 py-1.5 text-xs font-bold text-white shadow"><MapPin className="h-3.5 w-3.5 text-amber-400" /> Pickup · {duration || 2} hours as directed</span>}
-        {route && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/90 px-3 py-1.5 text-xs font-bold text-white shadow"><Route className="h-3.5 w-3.5 text-amber-400" /> {route.miles.toFixed(1)} mi · <Clock className="h-3.5 w-3.5 text-amber-400" /> {fmtTime(route.minutes)}{route.estimated ? " est." : ""}</span>}
+        {route && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/90 px-3 py-1.5 text-xs font-bold text-white shadow"><Route className="h-3.5 w-3.5 text-amber-400" /> {route.miles.toFixed(1)} mi · <Clock className="h-3.5 w-3.5 text-amber-400" /> {fmtTime(route.minutes + peakDelay(route.minutes, pickupDate, pickupTime))}{peakDelay(route.minutes, pickupDate, pickupTime) > 0 ? ` peak traffic (normally ${fmtTime(route.minutes)})` : route.estimated ? " est." : ""}</span>}
         {route && tripType === "round-trip" && <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-neutral-800 shadow">Return B → A · total {(route.miles * 2).toFixed(1)} mi</span>}
         {!a && <span className="rounded-full bg-neutral-950/85 px-3 py-1.5 text-xs font-semibold text-white shadow">Pick A and B — live route appears here</span>}
       </div>
