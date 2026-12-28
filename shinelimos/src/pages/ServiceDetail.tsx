@@ -322,7 +322,7 @@ export default function ServiceDetail() {
                 <Reveal delay={120}>
                   <div className="glass rounded-2xl p-6 border border-white/10 h-full hover:border-white/20 transition-all">
                     <div className="text-[10px] tracking-[0.3em] text-gold uppercase mb-2">3 hours · Grand DC Tour</div>
-                    <h3 className="font-serif-lux text-2xl text-white mb-1">$298.50 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
+                    <h3 className="font-serif-lux text-2xl text-white mb-1">$285 all-in <span className="text-base text-white/60">in the Luxury SUV</span></h3>
                     <p className="text-sm text-white/60 mb-5">Nine stops, about 1 hour 50 minutes on foot. Everything in the 2-hour tour, plus Georgetown and the Iwo Jima memorial.</p>
                     <table className="w-full text-sm">
                       <thead>
@@ -376,7 +376,7 @@ export default function ServiceDetail() {
                           <td className="py-2.5 pr-3">Luxury SUV <span className="ml-1 text-[10px] tracking-widest text-gold uppercase">Recommended</span></td>
                           <td className="py-2.5 pr-3">$95 all-in</td>
                           <td className="py-2.5 pr-3">$190.00</td>
-                          <td className="py-2.5">$298.50</td>
+                          <td className="py-2.5">$285.00</td>
                         </tr>
                         {[
                           ["Luxury Sedan", "$80 all-in", "$160.00", "$240.00"],
