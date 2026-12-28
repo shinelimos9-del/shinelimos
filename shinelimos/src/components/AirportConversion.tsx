@@ -15,7 +15,7 @@ export function quoteUrl(params: Record<string, string>) {
 const hourlyExamples = [
   ['Executive Sedan', '$160'],
   ['Luxury SUV', '$190'],
-  ['First Class', '$296.64'],
+  ['First Class', '$271.92'],
   ['Sprinter', '$343.61'],
 ];
 
@@ -43,7 +43,7 @@ export default function AirportConversion() {
           <thead><tr className="border-b border-neutral-800"><th className="p-4">Example</th><th className="p-4">Price</th><th className="p-4">Next step</th></tr></thead>
           <tbody>
             {airportCode && (
-              <tr className="border-b border-neutral-900"><td className="p-4">{airportCode} to Downtown DC (1600 Pennsylvania Ave NW) — Executive Sedan example</td><td className="p-4 font-semibold">{transferPrice}</td><td className="p-4"><a className="underline" href={quoteUrl({ airport: 'DCA', vehicle: 'sedan', source })} onClick={() => trackEvent('quote_deep_link_click', { airport: 'DCA', vehicle: 'sedan', source })}>Get my DCA quote</a></td></tr>
+              <tr className="border-b border-neutral-900"><td className="p-4">{airportCode} to Downtown DC (1600 Pennsylvania Ave NW) — Executive Sedan example</td><td className="p-4 font-semibold">{transferPrice}</td><td className="p-4"><a className="underline" href={quoteUrl({ airport: airportCode, vehicle: 'sedan', source })} onClick={() => trackEvent('quote_deep_link_click', { airport: airportCode, vehicle: 'sedan', source })}>Get my {airportCode} quote</a></td></tr>
             )}
             {hourlyExamples.map(([vehicle, price]) => (
               <tr key={vehicle} className="border-b border-neutral-900"><td className="p-4">2-hour chauffeur service — {vehicle}</td><td className="p-4 font-semibold">{price}</td><td className="p-4"><a className="underline" href={quoteUrl({ airport: airportCode, vehicle, service: 'hourly', source })} onClick={() => trackEvent('quote_deep_link_click', { airport: airportCode, vehicle, source })}>Check availability</a></td></tr>

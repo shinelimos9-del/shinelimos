@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import SEO from "../components/SEO";
-import { COMPANY, FLEET } from "../data";
+import { COMPANY } from "../data";
+import { FLEET_IMAGES } from "../utils/vehicleDisplay";
 const PRICES = [
-  { name: "Business Sedan", price: "$160" },
-  { name: "Luxury SUV", price: "$190" },
-  { name: "First Class (Mercedes S-Class)", price: "$296.64" },
-  { name: "Sprinter Van", price: "$343.61" },
+  { name: "Business Sedan", price: "$160", image: FLEET_IMAGES.sedan, passengers: 3, luggage: 3 },
+  { name: "Luxury SUV", price: "$190", image: FLEET_IMAGES.suv, passengers: 6, luggage: 5 },
+  { name: "First Class (Mercedes S-Class)", price: "$271.92", image: FLEET_IMAGES.first, passengers: 3, luggage: 3 },
+  { name: "Sprinter Van", price: "$343.61", image: FLEET_IMAGES.sprinter, passengers: 14, luggage: 10 },
 ];
 const FAQ = {
   "@context": "https://schema.org",
@@ -17,7 +18,7 @@ const FAQ = {
       name: "How much does a limo cost in Washington, DC?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "With Shine Limos, a 2-hour all-in chauffeur booking in the Washington, DC area starts at $160 for a Business Sedan. Luxury SUV is $190, First Class is $296.64, and Sprinter Van is $343.61 for 2 hours all-in. Final pricing for your trip is confirmed in your instant quote.",
+        text: "With Shine Limos, a 2-hour all-in chauffeur booking in the Washington, DC area starts at $160 for a Business Sedan. Luxury SUV is $190, First Class is $271.92, and Sprinter Van is $343.61 for 2 hours all-in. Final pricing for your trip is confirmed in your instant quote.",
       },
     },
   ],
@@ -27,7 +28,7 @@ export default function Rates() {
     <main className="bg-black text-white">
       <SEO
         title="How Much Does a Limo Cost in Washington, DC? | Shine Limos Rates"
-        description="Shine Limos rates for Washington, DC and Northern Virginia: 2-hour all-in chauffeur prices from $160 Business Sedan, $190 Luxury SUV, $296.64 First Class, $343.61 Sprinter."
+        description="Shine Limos rates for Washington, DC and Northern Virginia: 2-hour all-in chauffeur prices from $160 Business Sedan, $190 Luxury SUV, $271.92 First Class, $343.61 Sprinter."
         keywords="limo cost washington dc, limo rates dc, chauffeur prices northern virginia"
       />
       <script
@@ -48,14 +49,14 @@ export default function Rates() {
           with no obligation.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PRICES.map((item, i) => (
+          {PRICES.map((item) => (
             <article
               key={item.name}
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
             >
-              {FLEET[i] ? (
+              {item.image ? (
                 <img
-                  src={FLEET[i].image}
+                  src={item.image}
                   alt={item.name}
                   loading="lazy"
                   className="h-40 w-full object-contain bg-zinc-900 p-3"
@@ -67,12 +68,9 @@ export default function Rates() {
                   {item.price}
                 </p>
                 <p className="mt-1 text-sm text-white/60">2 hours, all-in</p>
-                {FLEET[i] ? (
-                  <p className="mt-3 text-sm text-white/60">
-                    Up to {FLEET[i].passengers} passengers, {FLEET[i].luggage}{" "}
-                    bags
-                  </p>
-                ) : null}
+                <p className="mt-3 text-sm text-white/60">
+                  Up to {item.passengers} passengers, {item.luggage} bags
+                </p>
                 <Link
                   to="/booking"
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-200"
@@ -93,7 +91,7 @@ export default function Rates() {
           </h2>
           <p className="mt-3 text-white/70">
             A 2-hour all-in chauffeur booking starts at $160 for a Business
-            Sedan, $190 for a Luxury SUV, $296.64 for First Class, and $343.61
+            Sedan, $190 for a Luxury SUV, $271.92 for First Class, and $343.61
             for a Sprinter Van. Point-to-point airport and city trips are priced
             by route in the instant quote.
           </p>

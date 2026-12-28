@@ -22,6 +22,7 @@ import {
   Briefcase
 } from "lucide-react";
 import { COMPANY } from "../data";
+import SEO from "../components/SEO";
 
 export default function Terms() {
   const sections = [
@@ -226,6 +227,7 @@ export default function Terms() {
 
   return (
     <div className="route-fade">
+      <SEO pageKey="terms" />
       <PageHero
         image="/images/pexels-photo-15200595.webp"
         eyebrow="Legal"
