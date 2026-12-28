@@ -102,7 +102,7 @@ export default function LiveRouteMap({ pickup, dropoff, tripType, duration, heig
       {a && pin(a, "A", "bg-neutral-900")}
       {b && pin(b, "B", "bg-amber-500 !text-neutral-950")}
       <div className={`absolute ${badgeTop ? "top-24" : "bottom-2.5"} left-2.5 z-20 flex max-w-[calc(100%-1.25rem)] flex-wrap items-center gap-1.5">
-        {tripType === "hourly" && a && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/90 px-3 py-1.5 text-xs font-bold text-white shadow"><MapPin className="h-3.5 w-3.5 text-amber-400" /> Pickup · {duration || 2} hours as directed</span>}
+        {tripType === "hourly" && a && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/90 px-3 py-1.5 text-xs font-bold text-white shadow"><MapPin className="h-3.5 w-3.5 text-amber-400" /> Pickup · {duration || 2} hours as directed</span`}}
         {route && <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/90 px-3 py-1.5 text-xs font-bold text-white shadow"><Route className="h-3.5 w-3.5 text-amber-400" /> {route.miles.toFixed(1)} mi · <Clock className="h-3.5 w-3.5 text-amber-400" /> {fmtTime(route.minutes)}{route.estimated ? " est." : ""}</span>}
         {route && tripType === "round-trip" && <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-neutral-800 shadow">Return B → A · total {(route.miles * 2).toFixed(1)} mi</span>}
         {!a && <span className="rounded-full bg-neutral-950/85 px-3 py-1.5 text-xs font-semibold text-white shadow">Pick A and B — live route appears here</span>}
