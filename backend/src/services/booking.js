@@ -203,37 +203,60 @@ const getCoordsFromAddressMapbox = async (loc, details) => {
 	}
 };
 
-// Helper to get accurate road distance using Mapbox Directions API with support for multi-stop waypoints
-const getRoadDistanceMapbox = async (waypoints) => {
+// Pickup date/time are America/New_York wall time; convert to a UTC ISO
+// instant for Mapbox depart_at (future traffic estimate).
+const pickupDepartAtISO = (dateStr, timeStr) => {
+	const dm = String(dateStr || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+	const tm = String(timeStr || '').trim().toUpperCase().match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/);
+	if (!dm || !tm) return null;
+	let hour = parseInt(tm[1], 10);
+	if (tm[3] === 'PM' && hour !== 12) hour += 12;
+	if (tm[3] === 'AM' && hour === 12) hour = 0;
+	const wallAsUTC = Date.UTC(+dm[1], +dm[2] - 1, +dm[3], hour, +tm[2]);
+	let utc = wallAsUTC;
+	for (let i = 0; i < 2; i++) {
+		const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(utc));
+		const g = (t) => +parts.find((x) => x.type === t).value;
+		const shownAsUTC = Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute'));
+		utc += wallAsUTC - shownAsUTC;
+	}
+	return new Date(utc).toISOString();
+};
+
+// Road route via Mapbox: driving-traffic with depart_at gives expected
+// minutes for the pickup time and duration_typical (normal minutes).
+// Falls back to plain driving + the peak-hour model in pricingEngine.
+const getRouteMapbox = async (waypoints, segment = {}) => {
+	const fallback = { miles: 10, normalMinutes: 0, expectedMinutes: 0, trafficSource: 'none' };
 	const token = process.env.MAPBOX_ACCESS_TOKEN;
-	const validWaypoints = (Array.isArray(waypoints) ? waypoints : []).filter(w => w && typeof w.lat === 'number' && typeof w.lng === 'number');
-	if (!token || validWaypoints.length < 2) return 10; // Fallback distance
-
+	const valid = (Array.isArray(waypoints) ? waypoints : []).filter(w => w && typeof w.lat === 'number' && typeof w.lng === 'number');
+	if (!token || valid.length < 2) return fallback;
+	const coords = valid.map(w => `${w.lng},${w.lat}`).join(';');
+	const departAt = pickupDepartAtISO(segment.date, segment.start_time || segment.time);
+	const tryProfile = async (profile, params) => {
+		const r = await axios.get(`https://api.mapbox.com/directions/v5/mapbox/${profile}/${coords}`, { params: { access_token: token, overview: 'simplified', ...params } });
+		return r.data && r.data.routes && r.data.routes[0];
+	};
 	try {
-		// Mapbox coordinates format is [longitude, latitude]
-		const waypointsStr = validWaypoints.map(w => `${w.lng},${w.lat}`).join(';');
-		const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${waypointsStr}`;
-		console.log(`[Mapbox Directions] Requesting route for ${validWaypoints.length} waypoints: ${waypointsStr}`);
-		
-		const response = await axios.get(url, {
-			params: {
-				access_token: token,
-				overview: 'simplified'
-			}
-		});
-
-		if (response.data && response.data.routes && response.data.routes.length > 0) {
-			const distanceInMeters = response.data.routes[0].distance;
-			const distanceInMiles = distanceInMeters / 1609.34;
-			console.log(`[Mapbox Directions] Found multi-stop road distance: ${distanceInMiles.toFixed(2)} miles`);
-			
-			return distanceInMiles;
+		let route = null, source = 'mapbox-traffic';
+		try { route = await tryProfile('driving-traffic', departAt ? { depart_at: departAt } : {}); } catch (e) { console.log('[Mapbox Traffic] fallback:', e.message); }
+		if (!route) { route = await tryProfile('driving', {}); source = 'peak-model'; }
+		if (!route) return fallback;
+		const miles = route.distance / 1609.34;
+		const expected = (route.duration || 0) / 60;
+		const typical = route.duration_typical ? route.duration_typical / 60 : 0;
+		if (source === 'mapbox-traffic' && typical > 0) {
+			console.log(`[Mapbox Traffic] ${miles.toFixed(2)} mi normal ${typical.toFixed(0)} min expected ${expected.toFixed(0)} min depart ${departAt || 'now'}`);
+			return { miles, normalMinutes: typical, expectedMinutes: expected, trafficSource: source };
 		}
-		console.log(`[Mapbox Directions] No routes found.`);
-		return 10;
+		// No typical time: treat route time as normal, peak model adds delay.
+		const normal = typical || expected;
+		const delay = pricingEngine.peakTrafficDelayMinutes(normal, segment.date, segment.start_time || segment.time);
+		console.log(`[Mapbox Route] ${miles.toFixed(2)} mi normal ${normal.toFixed(0)} min peak-model delay ${delay.toFixed(0)} min`);
+		return { miles, normalMinutes: normal, expectedMinutes: normal + delay, trafficSource: delay > 0 ? 'peak-model' : 'none' };
 	} catch (error) {
-		console.log(`Mapbox Directions error:`, error.message);
-		return 10;
+		console.log('Mapbox Directions error:', error.message);
+		return fallback;
 	}
 };
 
@@ -298,7 +321,7 @@ const processTripSegments = async (tripData) => {
 
 		// Calculate multi-stop road distance
 		const waypoints = [pickupCoords, ...processedStops.map(s => s.coords), dropoffCoords].filter(Boolean);
-		const distance = await getRoadDistanceMapbox(waypoints);
+		const route = await getRouteMapbox(waypoints, segment);
 
 		return {
 			...segment,
@@ -313,7 +336,10 @@ const processTripSegments = async (tripData) => {
 				latitude: dropoffCoords ? dropoffCoords.lat : 0,
 				longitude: dropoffCoords ? dropoffCoords.lng : 0
 			},
-			distance_miles: distance
+			distance_miles: route.miles,
+			route_normal_minutes: route.normalMinutes,
+			route_expected_minutes: route.expectedMinutes,
+			route_traffic_source: route.trafficSource
 		};
 	}));
 
@@ -356,6 +382,8 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 	const vehiclesWithPrice = await Promise.all(suitableVehicles.map(async (vehicle) => {
 		let totalPrice = 0;
 		let lastQuote = null;
+		let quotesTrafficAdjustment = 0;
+		let quotesTrafficDelay = 0;
 
 		for (const segment of processedTripData) {
 			if (!(options && options.skipLeadTime) && segment.date && (segment.start_time || segment.time) && isWithinLeadTime(segment.date, segment.start_time || segment.time)) { throw new Error(LEAD_TIME_MESSAGE); } const durationHours = parseDurationToHours(segment.duration);
@@ -367,6 +395,9 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 				bookingType: processedTripData.length > 1 && String(segment.trip_type || "").toLowerCase().includes("round") ? "One Way" : segment.trip_type,
 				distanceMiles: distanceMiles,
 				durationMinutes: durationMinutes,
+				normalDurationMinutes: segment.route_normal_minutes || 0,
+				expectedDurationMinutes: segment.route_expected_minutes || 0,
+				trafficSource: segment.route_traffic_source || 'none',
 				durationHours: durationHours,
 				pickupLocation: segment.pickup_location,
 				pickupTime: segment.start_time,
@@ -377,6 +408,8 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 			});
 
 			lastQuote = quote;
+			quotesTrafficAdjustment += quote.breakdown.trafficAdjustment || 0;
+			quotesTrafficDelay += quote.breakdown.trafficDelayMinutes || 0;
 			totalPrice += quote.breakdown.grandTotal;
 		}
 
@@ -392,6 +425,8 @@ const priceTripVehicles = async (processedTripData, loyaltyValidation, options =
 		// every real quote/booking flow).
 		const breakdown = lastQuote ? {
 			...lastQuote.breakdown,
+			trafficAdjustment: pricingEngine.round2(quotesTrafficAdjustment),
+			trafficDelayMinutes: quotesTrafficDelay,
 			calculatedGrandTotal: totalPrice,
 			originalGrandTotal: totalPrice,
 			discount: discountAmount,
@@ -445,6 +480,7 @@ exports.initiateBooking = async (tripData, loyaltyInput, options = {}) => {
 			success: true, 
 			booking_id: savedBooking._id, 
 			available_vehicles: vehiclesWithPrice,
+			route: processedTripData[0] ? { distance_miles: processedTripData[0].distance_miles, normal_minutes: processedTripData[0].route_normal_minutes, expected_minutes: processedTripData[0].route_expected_minutes, traffic_source: processedTripData[0].route_traffic_source } : null,
 			loyalty: { ...loyaltyValidation, note: loyalty.loyaltyNote(loyaltyValidation) },
 		};
 	} catch (error) {
@@ -477,6 +513,7 @@ exports.getQuote = async (tripData, loyaltyInput, options = {}) => {
 		return {
 			success: true,
 			available_vehicles: vehiclesWithPrice,
+			route: processedTripData[0] ? { distance_miles: processedTripData[0].distance_miles, normal_minutes: processedTripData[0].route_normal_minutes, expected_minutes: processedTripData[0].route_expected_minutes, traffic_source: processedTripData[0].route_traffic_source } : null,
 			loyalty: { ...loyaltyValidation, note: loyalty.loyaltyNote(loyaltyValidation) },
 		};
 	} catch (error) {
@@ -1043,3 +1080,5 @@ exports.deleteBooking = async (id) => {
 		return { success: false, message: error.message || error };
 	}
 };
+
+exports._traffic = { pickupDepartAtISO, getRouteMapbox };
