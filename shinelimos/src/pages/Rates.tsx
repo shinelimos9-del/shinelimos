@@ -6,7 +6,7 @@ import { FLEET_IMAGES } from "../utils/vehicleDisplay";
 const PRICES = [
   { name: "Business Sedan", price: "$160", image: FLEET_IMAGES.sedan, passengers: 3, luggage: 3 },
   { name: "Luxury SUV", price: "$190", image: FLEET_IMAGES.suv, passengers: 6, luggage: 5 },
-  { name: "First Class (Mercedes S-Class)", price: "$296.64", image: FLEET_IMAGES.first, passengers: 3, luggage: 3 },
+  { name: "First Class (Mercedes S-Class)", price: "$271.92", image: FLEET_IMAGES.first, passengers: 3, luggage: 3 },
   { name: "Sprinter Van", price: "$343.61", image: FLEET_IMAGES.sprinter, passengers: 14, luggage: 10 },
 ];
 const FAQ = {
@@ -18,7 +18,7 @@ const FAQ = {
       name: "How much does a limo cost in Washington, DC?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "With Shine Limos, a 2-hour all-in chauffeur booking in the Washington, DC area starts at $160 for a Business Sedan. Luxury SUV is $190, First Class is $296.64, and Sprinter Van is $343.61 for 2 hours all-in. Final pricing for your trip is confirmed in your instant quote.",
+        text: "With Shine Limos, a 2-hour all-in chauffeur booking in the Washington, DC area starts at $160 for a Business Sedan. Luxury SUV is $190, First Class is $271.92, and Sprinter Van is $343.61 for 2 hours all-in. Final pricing for your trip is confirmed in your instant quote.",
       },
     },
   ],
@@ -28,7 +28,7 @@ export default function Rates() {
     <main className="bg-black text-white">
       <SEO
         title="How Much Does a Limo Cost in Washington, DC? | Shine Limos Rates"
-        description="Shine Limos rates for Washington, DC and Northern Virginia: 2-hour all-in chauffeur prices from $160 Business Sedan, $190 Luxury SUV, $296.64 First Class, $343.61 Sprinter."
+        description="Shine Limos rates for Washington, DC and Northern Virginia: 2-hour all-in chauffeur prices from $160 Business Sedan, $190 Luxury SUV, $271.92 First Class, $343.61 Sprinter."
         keywords="limo cost washington dc, limo rates dc, chauffeur prices northern virginia"
       />
       <script
@@ -91,7 +91,7 @@ export default function Rates() {
           </h2>
           <p className="mt-3 text-white/70">
             A 2-hour all-in chauffeur booking starts at $160 for a Business
-            Sedan, $190 for a Luxury SUV, $296.64 for First Class, and $343.61
+            Sedan, $190 for a Luxury SUV, $271.92 for First Class, and $343.61
             for a Sprinter Van. Point-to-point airport and city trips are priced
             by route in the instant quote.
           </p>
