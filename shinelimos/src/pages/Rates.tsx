@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import SEO from "../components/SEO";
-import { COMPANY, FLEET } from "../data";
+import { COMPANY } from "../data";
+import { FLEET_IMAGES } from "../utils/vehicleDisplay";
 const PRICES = [
-  { name: "Business Sedan", price: "$160" },
-  { name: "Luxury SUV", price: "$190" },
-  { name: "First Class (Mercedes S-Class)", price: "$296.64" },
-  { name: "Sprinter Van", price: "$343.61" },
+  { name: "Business Sedan", price: "$160", image: FLEET_IMAGES.sedan, passengers: 3, luggage: 3 },
+  { name: "Luxury SUV", price: "$190", image: FLEET_IMAGES.suv, passengers: 6, luggage: 5 },
+  { name: "First Class (Mercedes S-Class)", price: "$296.64", image: FLEET_IMAGES.first, passengers: 3, luggage: 3 },
+  { name: "Sprinter Van", price: "$343.61", image: FLEET_IMAGES.sprinter, passengers: 14, luggage: 10 },
 ];
 const FAQ = {
   "@context": "https://schema.org",
@@ -48,14 +49,14 @@ export default function Rates() {
           with no obligation.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PRICES.map((item, i) => (
+          {PRICES.map((item) => (
             <article
               key={item.name}
               className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
             >
-              {FLEET[i] ? (
+              {item.image ? (
                 <img
-                  src={FLEET[i].image}
+                  src={item.image}
                   alt={item.name}
                   loading="lazy"
                   className="h-40 w-full object-contain bg-zinc-900 p-3"
@@ -67,12 +68,9 @@ export default function Rates() {
                   {item.price}
                 </p>
                 <p className="mt-1 text-sm text-white/60">2 hours, all-in</p>
-                {FLEET[i] ? (
-                  <p className="mt-3 text-sm text-white/60">
-                    Up to {FLEET[i].passengers} passengers, {FLEET[i].luggage}{" "}
-                    bags
-                  </p>
-                ) : null}
+                <p className="mt-3 text-sm text-white/60">
+                  Up to {item.passengers} passengers, {item.luggage} bags
+                </p>
                 <Link
                   to="/booking"
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-200"
