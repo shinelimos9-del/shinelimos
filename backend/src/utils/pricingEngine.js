@@ -239,6 +239,57 @@ function getNestedPrice(vehicle, fieldName) {
   return undefined;
 }
 
+
+/* Fixed price + live traffic adjustment: base price covers distance at
+   normal travel time. Expected delay beyond normal adds $1.00/min to the
+   one guaranteed all-in price, capped at +25% of the pre-traffic total.
+   Hourly (already time-billed) and admin explicit subtotals are exempt. */
+const TRAFFIC_RATE_PER_MIN = 1.00;
+const TRAFFIC_CAP_RATIO = 0.25;
+
+/* Peak-hour fallback model, used only when no live/typical traffic time is
+   available (e.g. Mapbox driving-traffic unavailable): weekday rush hours
+   add a share of normal time. Returns delay minutes. */
+function peakTrafficDelayMinutes(normalMinutes, pickupDate, pickupTime) {
+  const normal = safeNumber(normalMinutes, 0);
+  if (!normal || !pickupDate) return 0;
+  const d = new Date(String(pickupDate).slice(0, 10) + 'T12:00:00Z');
+  if (isNaN(d.getTime())) return 0;
+  const dow = d.getUTCDay();
+  if (dow === 0 || dow === 6) return 0;
+  const m = String(pickupTime || '').trim().toUpperCase().match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/);
+  if (!m) return 0;
+  let hour = parseInt(m[1], 10);
+  if (m[3] === 'PM' && hour !== 12) hour += 12;
+  if (m[3] === 'AM' && hour === 12) hour = 0;
+  const mins = hour * 60 + parseInt(m[2], 10);
+  let factor = 0;
+  if (mins >= 420 && mins < 570) factor = 0.30;       // 7:00-9:29 AM
+  else if (mins >= 960 && mins < 1140) factor = 0.40; // 4:00-6:59 PM
+  else if ((mins >= 390 && mins < 420) || (mins >= 570 && mins < 600) ||
+           (mins >= 930 && mins < 960) || (mins >= 1140 && mins < 1170)) factor = 0.15;
+  return round2(normal * factor);
+}
+
+function trafficAdjustmentFor(options, isHourly, isRoundTrip, hasExplicitSubtotal, preTrafficGrandTotal) {
+  const normal = safeNumber(options.normalDurationMinutes ?? options.typicalDurationMinutes, 0);
+  let expected = safeNumber(options.expectedDurationMinutes ?? options.trafficDurationMinutes, 0);
+  let source = options.trafficSource || (expected > 0 ? 'live' : 'none');
+  if (isHourly || hasExplicitSubtotal || !normal) {
+    return { normalMinutes: round2(normal), expectedMinutes: round2(expected || normal), delayMinutes: 0, adjustment: 0, capped: false, source: isHourly ? 'hourly' : source };
+  }
+  if (!expected) {
+    const peakDelay = peakTrafficDelayMinutes(normal, options.pickupDate, options.pickupTime);
+    expected = normal + peakDelay;
+    source = peakDelay > 0 ? 'peak-model' : 'none';
+  }
+  let delay = Math.max(0, Math.round(expected - normal));
+  if (isRoundTrip) delay *= 2;
+  const cap = round2(preTrafficGrandTotal * TRAFFIC_CAP_RATIO);
+  const adjustment = round2(Math.min(delay * TRAFFIC_RATE_PER_MIN, cap));
+  return { normalMinutes: round2(normal), expectedMinutes: round2(expected), delayMinutes: delay, adjustment, capped: adjustment < delay * TRAFFIC_RATE_PER_MIN, source };
+}
+
 /**
  * Main Pricing Engine Calculation Function
  *
@@ -412,9 +463,10 @@ function calculateQuote(options = {}) {
   const presentedBaseFare = round2(baseFare + foldedGratuityAndCardFee);
   const presentedSubtotal = round2(subtotal + foldedGratuityAndCardFee);
   const presentedSubtotalWithSurcharges = round2(subtotalWithSurcharges + foldedGratuityAndCardFee);
+  const traffic = trafficAdjustmentFor(options, isHourly, isRoundTrip, hasInitialBookingPrice, calculatedGrandTotal);
   const discountInput = safeNumber(options.discount, 0);
-  const discount = round2(Math.max(0, Math.min(calculatedGrandTotal, discountInput)));
-  const grandTotal = round2(Math.max(0, calculatedGrandTotal - discount));
+  const discount = round2(Math.max(0, Math.min(calculatedGrandTotal + traffic.adjustment, discountInput)));
+  const grandTotal = round2(Math.max(0, calculatedGrandTotal + traffic.adjustment - discount));
 
   return {
     vehicleTier: tierKey,
@@ -462,6 +514,13 @@ function calculateQuote(options = {}) {
       calculatedGrandTotal,
       originalGrandTotal: calculatedGrandTotal,
       discount,
+      trafficAdjustment: traffic.adjustment,
+      trafficDelayMinutes: traffic.delayMinutes,
+      trafficNormalMinutes: traffic.normalMinutes,
+      trafficExpectedMinutes: traffic.expectedMinutes,
+      trafficCapped: traffic.capped,
+      trafficSource: traffic.source,
+      preTrafficGrandTotal: calculatedGrandTotal,
       grandTotal,
     },
     formattedGrandTotal: grandTotal.toFixed(2),
@@ -472,6 +531,10 @@ module.exports = {
   VEHICLE_RATES,
   getVehicleTierKey,
   calculateQuote,
+  peakTrafficDelayMinutes,
+  trafficAdjustmentFor,
+  TRAFFIC_RATE_PER_MIN,
+  TRAFFIC_CAP_RATIO,
   round2,
   safeNumber,
   parseHours,
