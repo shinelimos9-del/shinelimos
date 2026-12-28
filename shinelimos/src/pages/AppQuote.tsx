@@ -7,6 +7,7 @@ import {
   Sparkles, UserPlus, Users, X,
 } from "lucide-react";
 import AddressSearch, { type AddressMeta } from "../components/AddressSearch";
+import LiveRouteMap from "../components/LiveRouteMap";
 import { useInstallPrompt } from "../components/InstallApp";
 import { COMPANY } from "../data";
 import { API_BASE_URL, getQuote, initiateBooking, finalizeBooking, requestPayment } from "../utils/api";
@@ -245,12 +246,16 @@ export default function AppQuote() {
         </header>
 
         <section className="relative min-h-[46dvh] shrink-0">
+          {pickup.lat != null && pickup.lng != null ? (
+            <div className="absolute inset-0"><LiveRouteMap pickup={pickup} dropoff={dropoff} tripType={tripType} duration={duration} height={350} badgeTop /></div>
+          ) : (<>
           <img src="/images/media-generation-photorealistic-black-mercedes-0-d375c845-bfe2-4c9e-a6ca-08adbee4a813.webp" alt="Black Mercedes-Benz chauffeur car in Washington DC" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-[#f7f5f0]" />
-          <div className="relative px-5 pb-16 pt-28 text-white">
+          </>)}
+          <div className={`relative px-5 pb-16 pt-28 text-white ${pickup.lat != null ? "pointer-events-none" : ""}`}>
             <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold backdrop-blur"><Sparkles className="h-3.5 w-3.5 text-amber-400" /> Quote first — no account needed</p>
-            <h1 className="font-serif text-4xl font-bold leading-[1.05] drop-shadow">Where to,<br />in style?</h1>
-            <p className="mt-2 max-w-[19rem] text-sm text-white/90 drop-shadow">Airport, city and hourly chauffeur rides with an all-in price before you book.</p>
+            {pickup.lat == null && <h1 className="font-serif text-4xl font-bold leading-[1.05] drop-shadow">Where to,<br />in style?</h1>}
+            {pickup.lat == null && <p className="mt-2 max-w-[19rem] text-sm text-white/90 drop-shadow">Airport, city and hourly chauffeur rides with an all-in price before you book.</p>}
           </div>
         </section>
 
@@ -359,6 +364,7 @@ export default function AppQuote() {
                       <button type="button" key={t} onClick={() => setTripType(t)} className={`rounded-full py-2.5 text-[13px] font-semibold capitalize ${tripType === t ? "bg-neutral-900 text-white" : "text-neutral-600"}`}>{t.replace("-", " ")}</button>
                     ))}
                   </div>
+                  {pickup.lat != null && <div className="mb-4 overflow-hidden rounded-3xl ring-1 ring-neutral-200"><LiveRouteMap pickup={pickup} dropoff={dropoff} tripType={tripType} duration={duration} height={200} /></div>}
                   <div className="relative space-y-3">
                     <div><span className={labelCls}>A · Pickup</span><AddressSearch value={pickup.address} showCurrentLocation hint={false} onChange={setLoc("pickup")} onTextChange={(v) => setLoc("pickup")(v)} placeholder="Pickup address or airport" inputClassName={`${inputCls} pr-11`} /></div>
 {needsDropoff && <button type="button" aria-label="Swap pickup and destination" onClick={swap} className="absolute right-3 top-[3.3rem] z-20 grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-white shadow-md ring-4 ring-white transition hover:bg-neutral-700"><ArrowUpDown className="h-4 w-4" /></button>}
@@ -411,6 +417,7 @@ export default function AppQuote() {
                     <button aria-label="Back to quote" onClick={() => setSheet("quote")} className="grid h-10 w-10 place-items-center rounded-full bg-neutral-100"><ArrowLeft className="h-5 w-5" /></button>
                     <div><h2 className="text-2xl font-bold">Choose your vehicle</h2><button type="button" onClick={() => setSortAsc((v: boolean) => !v)} className="mt-1 text-sm font-semibold text-amber-700">Sort by price {sortAsc ? "↑" : "↓"}</button><p className="text-sm text-neutral-500">{prettyDate(date, time)} · {passengers} passengers</p></div>
                   </div>
+                  <div className="mb-3 overflow-hidden rounded-3xl ring-1 ring-neutral-200"><LiveRouteMap pickup={pickup} dropoff={dropoff} tripType={tripType} duration={duration} height={230} /></div>
                   <p className="mb-4 truncate rounded-xl bg-neutral-50 px-3 py-2 text-sm text-neutral-600 ring-1 ring-neutral-200">{routeLabel}{quoteNote ? ` · ${quoteNote}` : ""}</p>
                   {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
                   <div className="space-y-3">
