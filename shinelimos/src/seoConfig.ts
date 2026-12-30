@@ -15,7 +15,7 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     description: "Christmas chauffeur Washington DC: our Christmas holiday car service DC and New Year's Eve chauffeur — book a black Cadillac Escalade for Christmas lights tours, New Year's Eve parties and dinners, airport travel and family nights in DC. Luxury SUV $190/2h all-in, free cancellation up to 24 hours, no hidden fees, and quoted prices honored. Call (202) 951-7172.",
     keywords: "christmas lights dc, christmas lights tour washington dc, new years eve limo dc, new years eve transportation washington dc, holiday limo dc, escalade rental dc, christmas party transportation dc",
   },
-  "about": {
+  "oath-day": {title:"Oath Day Chauffeur in Washington, DC — Jan 1–3, 2027 | Shine Limos", description:"Chauffeur service for families, staff and guests arriving Jan 1–2, 2027 for the Jan 3 swearing-in in Washington, DC. Airport pickup at DCA, IAD or BWI, hotel transfers and a full-day chauffeur for ceremony day. Sedan $160/2h, Luxury SUV $190/2h, Sprinter $343.61/2h all-in. Call (202) 951-7172.", keywords:"oath day chauffeur washington dc, swearing in chauffeur dc, capitol hill car service, congressional swearing in transportation, airport pickup washington dc january 3"}, "about": {
     title: "About Shine Limos | Premium Chauffeur Service in the DMV",
     description: "Experienced chauffeurs, late-model fleet, and on-time service. Learn about our premier black car and limo service across DC, VA, and MD.",
     keywords: "professional drivers, experienced team, customer satisfaction, luxury transportation company, safety standards"
