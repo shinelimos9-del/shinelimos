@@ -76,9 +76,9 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     keywords: "airport pickup, flight tracking, dca airport transportation, luxury airport transfer, flight monitoring"
   },
   "wedding-limo-service": {
-    title: "Wedding Limo Washington DC | Black Limo For Wedding",
-    description: "Black limo for wedding, wedding limo companies, luxury wedding transportation.",
-    keywords: "groom transportation, wedding chauffeur, elegant transportation, special event transportation, wedding limousine"
+    title: "Wedding Limo Service Washington DC, VA & MD | Shine Limos",
+    description: "Wedding limo service in Washington DC, Northern Virginia & Maryland — bridal party, guest shuttles, get-away car. Luxury SUV $190 all-in for 2 hours, free cancellation to 24h. Call (202) 951-7172.",
+    keywords: "wedding limo service washington dc, wedding car service northern virginia, wedding shuttle maryland, bridal party transportation dc, wedding guest shuttle, get away car wedding dc"
   },
   "party-bus-rental": {
     title: "Party Bus Limo Rental DC | Party Bus Tour",
@@ -111,18 +111,18 @@ export const SEO_CONFIG: Record<string, SEOData> = {
     keywords: "private dc tour, washington dc private tour, dc monuments tour, dc sightseeing tour by car, private tour washington dc, hire car for dc tour"
   },
   "washington-dc": {
-    title: "Washington DC Transportation Service | Washington DC Limo Company",
-    description: "Washington DC limo company, corporate transportation Washington DC, Georgetown car service.",
+    title: "Washington DC Limo & Black Car Service | Shine Limos",
+    description: "Black car and limo service in Washington DC — DCA/IAD airport transfers, hourly chauffeur, weddings and corporate travel. Luxury SUV $190 all-in for 2 hours. Call (202) 951-7172.",
     keywords: "hourly limo service washington dc, luxury car service dc, corporate transportation dc, executive ground transportation, city transportation, downtown transportation"
   },
   "alexandria-va": {
-    title: "Limo Alexandria VA | Airport Transportation Alexandria VA",
-    description: "Airport transportation Alexandria VA, airport car service Alexandria VA, luxury car service in Alexandria VA, transportation from BWI to Alexandria VA.",
+    title: "Alexandria VA Limo & Black Car Service | Shine Limos",
+    description: "Limo and black car service in Alexandria VA — Old Town weddings and events, DCA and IAD airport transfers, hourly chauffeur. Luxury SUV $190 all-in for 2 hours. Call (202) 951-7172.",
     keywords: "alexandria airport transportation, luxury car rental alexandria va, alexandria transportation company"
   },
   "arlington-va": {
-    title: "Limo Arlington VA | Airport Transportation Arlington VA",
-    description: "Airport transportation Arlington VA, sedan service Arlington VA, IAD airport to Arlington VA, shuttle from BWI to Arlington VA, airport limo service in Arlington VA.",
+    title: "Arlington VA Limo & Black Car Service | Shine Limos",
+    description: "Limo and black car service in Arlington VA — DCA and IAD airport transfers, weddings, corporate and hourly chauffeur service. Luxury SUV $190 all-in for 2 hours. Call (202) 951-7172.",
     keywords: "arlington airport transportation, hilton arlington airport shuttle"
   },
   "tysons-corner": {
