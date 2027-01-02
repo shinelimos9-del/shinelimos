@@ -22,7 +22,7 @@ export default function ServiceDetail() {
   // party-bus and luxury-car-rental are deliberately left without one.
   const rateAnswers: Record<string, string> = {
     "airport-limo-service":
-      "Airport transfers start at $85 for a sedan from Reagan National Airport (DCA), $99 from Dulles International Airport (IAD), and $125 from Baltimore/Washington International Airport (BWI). Luxury SUVs start at $115 from DCA, $135 from IAD, and $159 from BWI. Executive Sprinters start at $165 from DCA, $189 from IAD, and $215 from BWI. All rates are starting rates, with gratuity and fees folded into the one all-in price, and vary by exact pickup and drop-off location.",
+      "Airport transfers start at $76.50 for a sedan from Reagan National Airport (DCA), $89.10 from Dulles International Airport (IAD), and $112.50 from Baltimore/Washington International Airport (BWI). Luxury SUVs start at $103.50 from DCA, $121.50 from IAD, and $143.10 from BWI. Executive Sprinters start at $148.50 from DCA, $170.10 from IAD, and $193.50 from BWI. All rates are starting rates, with gratuity and fees folded into the one all-in price, and vary by exact pickup and drop-off location.",
     "wedding-limo-service":
       "Wedding transportation is $160 all-in for 2 hours in an Executive Sedan, $190 all-in for 2 hours in a Luxury SUV, $271.92 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in a Sprinter van — one all-in price with gratuity and fees included.",
     "black-car-service":

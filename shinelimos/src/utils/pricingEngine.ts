@@ -315,6 +315,16 @@ export function getNestedPrice(vehicle: any, fieldName: string): any {
    normal travel time. Expected delay beyond normal adds $1.00/min to the
    one guaranteed all-in price, capped at +25% of the pre-traffic total.
    Hourly (already time-billed) and admin explicit subtotals are exempt. */
+/* Transfer price test (Amjad, Jan 2, 2027): point-to-point / airport
+   transfer fares are 10% lower. The factor applies to the transfer fare
+   itself (base + mileage + time + minimum-fare adjustment, so minimum
+   fares scale too: sedan $94 -> $84.60, SUV $110 -> $99, First $125 ->
+   $112.50, Sprinter $250 -> $225 pre-fold) regardless of whether rates
+   come from admin DB records or tier defaults. Hourly bookings and
+   admin explicit subtotals are exempt; extras (meet & greet, stops,
+   waiting, child seats), surcharge percentages and the $1/min traffic
+   adjustment are unchanged. Revert = set factor back to 1.00. */
+export const TRANSFER_PRICE_FACTOR = 0.90;
 export const TRAFFIC_RATE_PER_MIN = 1.00;
 export const TRAFFIC_CAP_RATIO = 0.25;
 
@@ -429,7 +439,14 @@ export function calculateQuote(options: QuoteOptions = {}): QuoteResult {
     if (!isHourly && rawSubtotal < rates.minimumFare) {
       minimumFareAdjustment = round2(rates.minimumFare - rawSubtotal);
     }
-    mainBookingPrice = rawSubtotal + minimumFareAdjustment;
+    if (!isHourly) {
+      baseFare = round2(baseFare * TRANSFER_PRICE_FACTOR);
+      mileageCharge = round2(mileageCharge * TRANSFER_PRICE_FACTOR);
+      timeCharge = round2(timeCharge * TRANSFER_PRICE_FACTOR);
+      minimumFareAdjustment = round2(minimumFareAdjustment * TRANSFER_PRICE_FACTOR);
+      rawSubtotal = round2(baseFare + mileageCharge + timeCharge);
+    }
+    mainBookingPrice = round2(rawSubtotal + minimumFareAdjustment);
   }
 
   const isAirport = isAirportPickup(options.pickupLocation, options.flightInfo, options.occasion);

@@ -32,7 +32,7 @@ export default function AirportConversion() {
   const airportCode = slug.includes('reagan') ? 'DCA' : slug.includes('dulles') ? 'IAD' : slug.includes('bwi') ? 'BWI' : '';
   if (!airportCode) return null;
   const source = 'airport_' + slug;
-  const quote = quoteUrl({ airport: airportCode, source }); const transferPrice = airportCode === 'DCA' ? '$116.18' : airportCode === 'IAD' ? '$156.09' : '$184.58'; // Verified live Executive Sedan totals, airport to 1600 Pennsylvania Ave NW, Mon Dec 28 2026 10:00 AM.
+  const quote = quoteUrl({ airport: airportCode, source }); const transferPrice = airportCode === 'DCA' ? '$104.57' : airportCode === 'IAD' ? '$140.48' : '$166.12'; // Executive Sedan totals airport to 1600 Pennsylvania Ave NW after Jan 2 2027 -10% transfer test (DCA at scaled minimum fare; IAD/BWI = prior verified totals x 0.90).
   return (
     <>
     <section className="mx-auto max-w-5xl px-4 pb-16 pt-16" aria-label={airportCode + ' prices, trust and FAQ'}>
