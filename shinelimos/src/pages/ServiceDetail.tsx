@@ -58,8 +58,35 @@ export default function ServiceDetail() {
         <script type="application/ld+json">
           {JSON.stringify(serviceSchema)}
         </script>
+        {service.slug === "wedding-limo-service" && (
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                { "@type": "Question", name: "How much is wedding transportation in Washington DC?", acceptedAnswer: { "@type": "Answer", text: "Wedding transportation is $160 all-in for 2 hours in an Executive Sedan, $190 all-in for 2 hours in a Luxury SUV, $271.92 all-in for 2 hours in First Class, and $343.61 all-in for 2 hours in an Executive Sprinter. One all-in price, quoted before you book." } },
+                { "@type": "Question", name: "Can you shuttle wedding guests between the hotel and venue?", acceptedAnswer: { "@type": "Answer", text: "Yes. Sprinter and mini-bus shuttles move guests and the wedding party between hotel, ceremony and reception across Washington DC, Northern Virginia and Maryland. Call (202) 951-7172 for group pricing." } },
+                { "@type": "Question", name: "What is the cancellation policy for wedding bookings?", acceptedAnswer: { "@type": "Answer", text: "Cancellation is free up to 24 hours before pickup for all vehicles." } },
+                { "@type": "Question", name: "How far ahead should we book wedding transportation?", acceptedAnswer: { "@type": "Answer", text: "Book as early as you can for peak wedding dates so your vehicle and time are held. Same-day bookings are accepted with at least 1 hour's notice, subject to availability." } },
+              ],
+            })}
+          </script>
+        )}
       </Helmet>
       <PageHero image={service.hero} eyebrow="Service" title={service.title} subtitle={service.short} />
+
+      {service.slug === "wedding-limo-service" && (
+        <div className="px-6 py-8">
+          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row gap-3">
+            <GoldButton to="/booking?type=hourly&duration=2%20hours">
+              Get instant wedding quote <ArrowRight className="h-4 w-4" />
+            </GoldButton>
+            <GoldButton href="tel:+12029517172" variant="outline">
+              Call (202) 951-7172
+            </GoldButton>
+          </div>
+        </div>
+      )}
 
       {/* Intro */}
       <SectionBackground image="/images/pexels-photo-30096223.webp" overlay="dark" parallax className="py-20 px-6">
@@ -102,7 +129,7 @@ export default function ServiceDetail() {
                   <div className="font-serif-lux text-3xl text-white mt-1">Book in 60 seconds</div>
                   <p className="text-sm text-white/70 mt-2">Instant quote with no obligation.</p>
                   <div className="mt-4">
-                    <GoldButton to={service.slug === "dc-private-tour" ? "/booking?type=hourly&duration=2%20hours" : `/booking?type=${service.slug.includes("airport") ? "airport" : "one-way"}`}>
+                  <GoldButton to={service.slug === "dc-private-tour" || service.slug === "wedding-limo-service" ? "/booking?type=hourly&duration=2%20hours" : `/booking?type=${service.slug.includes("airport") ? "airport" : "one-way"}`}>
                       Reserve Now <ArrowRight className="h-4 w-4" />
                     </GoldButton>
                   </div>
@@ -474,6 +501,119 @@ export default function ServiceDetail() {
       )}
 
       <GoldDivider />
+
+      {/* Custom Wedding Details Section */}
+      {service.slug === "wedding-limo-service" && (
+        <>
+          <SectionBackground image="/images/pexels-photo-30096223.webp" overlay="dark" parallax className="py-20 px-6">
+            <div className="mx-auto max-w-6xl">
+              <Reveal>
+                <SectionHeading
+                  eyebrow="Wedding Packages"
+                  title={<>One all-in price, <em className="text-white not-italic">quoted before you book</em></>}
+                  subtitle="Hourly wedding charter from 2 hours. Your chauffeur stays with you between stops — ceremony, photos, reception — and road tolls are not charged."
+                />
+              </Reveal>
+              <Reveal delay={60}>
+                <div className="mt-10 glass rounded-2xl p-6 border border-white/10">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left text-[11px] tracking-widest text-white/40 uppercase border-b border-white/10">
+                          <th className="py-2 pr-3 font-medium">Vehicle</th>
+                          <th className="py-2 pr-3 font-medium">Best for</th>
+                          <th className="py-2 font-medium">2 hours, all-in</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-white/70">
+                        {[
+                          ["Executive Sedan — Mercedes-Benz E-Class or similar", "Couple or parents", "$160"],
+                          ["Luxury SUV — Cadillac Escalade ESV or similar", "Bridal party, get-away car", "$190"],
+                          ["First Class — Mercedes S-Class or similar", "The couple's car", "$271.92"],
+                          ["Executive Sprinter — Mercedes-Benz Sprinter or similar", "Wedding party and guest shuttle", "$343.61"],
+                        ].map(([vehicle, bestFor, price]) => (
+                          <tr key={vehicle} className="border-b border-white/5">
+                            <td className="py-2.5 pr-3 text-white">{vehicle}</td>
+                            <td className="py-2.5 pr-3">{bestFor}</td>
+                            <td className="py-2.5">{price}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-sm text-white/60 mt-4">Larger guest shuttles — mini buses and motor coach — are quoted by phone. Call <a className="text-white underline" href="tel:+12029517172">(202) 951-7172</a>. Free cancellation up to 24 hours before pickup.</p>
+                  <div className="mt-5 flex flex-col sm:flex-row gap-3">
+                    <GoldButton to="/booking?type=hourly&duration=2%20hours">Get instant quote <ArrowRight className="h-4 w-4" /></GoldButton>
+                    <GoldButton href="tel:+12029517172" variant="outline">Call (202) 951-7172</GoldButton>
+                  </div>
+                </div>
+              </Reveal>
+
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                <Reveal delay={60}>
+                  <div className="glass rounded-2xl p-6 border border-white/10 h-full">
+                    <h3 className="font-serif-lux text-xl text-white mb-4 border-b border-white/10 pb-2">How wedding day runs</h3>
+                    <ul className="space-y-2.5 text-sm text-white/70">
+                      {[
+                        "Tell us the timeline: getting-ready pickup, ceremony, photos, reception, get-away.",
+                        "Your chauffeur arrives early and waits — timeline slips do not strand anyone.",
+                        "Guest shuttles loop hotel to venue so guests arrive together and get home safely.",
+                        "Airport pickups for out-of-town family at DCA, IAD and BWI can be added to the same booking.",
+                      ].map((item) => (
+                        <li key={item} className="flex items-start gap-2.5"><Check className="h-4 w-4 text-white mt-0.5 shrink-0" /> {item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+                <Reveal delay={120}>
+                  <div className="glass rounded-2xl p-6 border border-white/10 h-full">
+                    <h3 className="font-serif-lux text-xl text-white mb-4 border-b border-white/10 pb-2">Wedding areas we serve</h3>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                      Washington DC, <Link className="text-white underline" to="/locations/arlington-va">Arlington</Link>, <Link className="text-white underline" to="/locations/alexandria-va">Alexandria</Link>, <Link className="text-white underline" to="/locations/tysons-corner">Tysons</Link> and McLean, Fairfax, Leesburg and Loudoun wine country, <Link className="text-white underline" to="/locations/bethesda-md">Bethesda</Link>, Rockville and Baltimore — venues, hotels and private estates across the DMV.
+                    </p>
+                    <p className="text-sm text-white/70 leading-relaxed mt-3">
+                      Planning more than the wedding day? See <Link className="text-white underline" to="/services/hourly-chauffeur-service">hourly chauffeur service</Link>, <Link className="text-white underline" to="/services/airport-limo-service">airport transfers</Link> for guests, and the <Link className="text-white underline" to="/services/dc-private-tour">DC private tour</Link> for visiting family.
+                    </p>
+                  </div>
+                </Reveal>
+              </div>
+
+              <Reveal delay={120}>
+                <div className="mt-6 glass rounded-2xl p-6 border border-white/10">
+                  <h3 className="font-serif-lux text-2xl text-white mb-5">Wedding questions</h3>
+                  <div className="space-y-5">
+                    <div>
+                      <h4 className="text-white font-medium">How much is wedding transportation in Washington DC?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Executive Sedan $160 all-in for 2 hours, Luxury SUV $190, First Class $271.92, Executive Sprinter $343.61 — one all-in price, quoted before you book. Longer charters and guest shuttles are quoted on the same all-in basis.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">Can you shuttle guests between the hotel and venue?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Yes — Sprinter and mini-bus shuttles for the wedding party and guests, looping between hotel, ceremony and reception. Call (202) 951-7172 for group pricing.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">What if the timeline runs late?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Your chauffeur is booked by the hour and waits at each stop. If the day runs long, tell your chauffeur and the time extends — no one is left at the venue.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">What is the cancellation policy?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">Cancellation is free up to 24 hours before pickup, for every vehicle.</p>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium">How far ahead should we book?</h4>
+                      <p className="text-sm text-white/70 mt-1 leading-relaxed">As early as you can for peak wedding dates, so your vehicle and time are held. Same-day bookings are accepted with at least 1 hour's notice, subject to availability.</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                    <GoldButton to="/booking?type=hourly&duration=2%20hours">Check your date <ArrowRight className="h-4 w-4" /></GoldButton>
+                    <GoldButton href="tel:+12029517172" variant="outline">Call (202) 951-7172</GoldButton>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </SectionBackground>
+          <GoldDivider />
+        </>
+      )}
 
       {/* Benefits */}
       <SectionBackground image="/images/pexels-photo-9411658.webp" overlay="dark" parallax className="py-20 px-6">

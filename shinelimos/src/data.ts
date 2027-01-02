@@ -232,26 +232,26 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "wedding-limo-service",
-    title: "Wedding Limo Service",
-    short: "Elegant transportation and a stunning wedding limousine for your perfect day.",
+    title: "Wedding Limo Service in Washington DC, Virginia & Maryland",
+    short: "Bridal party, guest shuttles and get-away car — one all-in price from $160 for 2 hours. Call (202) 951-7172.",
     hero: "/images/mercedes-s-class-removebg.png",
     intro:
-      "Flawless luxury wedding transportation for your perfect day in Washington DC. As one of the leading wedding limo companies, we provide an exquisite wedding limousine and elegant transportation for the entire bridal party. From black limo for wedding rentals to dedicated groom transportation and special event transportation, your wedding chauffeur ensures every detail is picture-perfect.",
+      "Wedding transportation across Washington DC, Northern Virginia and Maryland: the couple's car, bridal party transfers, guest shuttles between hotel, ceremony and reception, and a get-away car at the end of the night. Book by the hour from 2 hours, so your chauffeur waits through photos and timeline changes instead of watching a meter. One all-in price, quoted before you book — Luxury SUV $190 all-in for 2 hours, free cancellation up to 24 hours before pickup. Call (202) 951-7172 or get an instant quote online.",
     highlights: [
-      "Immaculately detailed luxury fleet",
-      "Attentive, suited wedding chauffeurs",
-      "Custom wedding party coordinating",
-      "Complimentary bottled water and ice"
+      "One all-in price — no separate gratuity or card fee added",
+      "Free cancellation up to 24 hours before pickup",
+      "Chauffeur waits during the ceremony and photos",
+      "Guest shuttles for family and wedding party"
     ],
     benefits: [
-      { title: "Photogenic Fleet", body: "Stunning luxury vehicles that serve as the perfect backdrop for wedding memories." },
-      { title: "Timeline Control", body: "Precision planning to ensure bride, groom, and wedding party arrive exactly on time." },
-      { title: "Guest Shuttles", body: "Seamless group transport options for family and guests to and from the venue." }
+      { title: "Bridal Party & Couple", body: "First Class (Mercedes S-Class or similar) for the couple, Luxury SUV (Cadillac Escalade ESV or similar) for the wedding party — clean, black and photo-ready." },
+      { title: "Guest Shuttles", body: "Sprinter and mini-bus shuttles move guests between hotel, ceremony and reception, so nobody drives after the party." },
+      { title: "Get-Away Car", body: "End the night with a chauffeur waiting at the venue door — hourly booking from 2 hours, as-directed, on your timeline." }
     ],
-    seoTitle: "Wedding Limo Washington DC & Luxury Wedding Transportation",
+    seoTitle: "Wedding Limo Service Washington DC, VA & MD | Shine Limos",
     seoDesc:
-      "Trust the top wedding limo companies for your big day. We provide special event transportation, a stunning wedding limousine, and dedicated groom transportation.",
-    vehicles: ["s-class", "cadillac-escalade", "lincoln-navigator", "sprinter-van", "24-28-passenger-mini-bus", "32-36-passenger-mini-bus"]
+      "Wedding limo service in Washington DC, Northern Virginia & Maryland — bridal party, guest shuttles, get-away car. Luxury SUV $190 all-in for 2 hours, free cancellation to 24h. Call (202) 951-7172.",
+    vehicles: ["cadillac-escalade", "s-class", "sprinter-van", "24-28-passenger-mini-bus", "32-36-passenger-mini-bus"]
   },
   {
     slug: "party-bus-rental",
