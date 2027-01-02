@@ -84,7 +84,7 @@ const FAQS = [{ question: "How much is a Christmas chauffeur in Washington DC?",
   {
     question: "What if my flight is delayed?",
     answer:
-      "Airport pickups include 60 minutes of wait time, so a delayed flight or slow baggage claim does not have to ruin your holiday travel. A DCA sedan transfer is $116.18.",
+      "Airport pickups include 60 minutes of wait time, so a delayed flight or slow baggage claim does not have to ruin your holiday travel. A DCA sedan transfer is $104.57.",
   },
   {
     question: "How do I book?",
@@ -252,7 +252,7 @@ export default function Christmas() {
               </p>
             </div>
             <div className="flex items-center gap-5">
-              <p className="font-serif-lux text-4xl font-semibold">$116.18</p>
+              <p className="font-serif-lux text-4xl font-semibold">$104.57</p>
               <Link
                 to="/booking"
                 className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
